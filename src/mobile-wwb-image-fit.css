@@ -554,3 +554,126 @@ html body .mobile-menu__link {
     transition: none !important;
   }
 }
+
+
+/* Phone portfolio: one complete artwork, native swipe and thumb-friendly controls. */
+@media (max-width: 700px) {
+  html body #what-we-build .wwb-services-grid {
+    position: relative !important;
+    box-sizing: border-box !important;
+    padding: 4px 0 8px !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+  html body #what-we-build .wwb-service-card {
+    box-sizing: border-box !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    scroll-snap-align: start !important;
+    transform: none !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+  html body #what-we-build .wwb-service-card .wwb-service-media {
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+    aspect-ratio: 3 / 4 !important;
+    padding: 5px !important;
+    border-radius: 16px !important;
+    background: #f2f5f2 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+  html body #what-we-build .wwb-service-card .wwb-service-media::after {
+    display: none !important;
+  }
+  html body #what-we-build .wwb-service-card .wwb-service-media img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    border-radius: 10px !important;
+    filter: none !important;
+  }
+  html body #what-we-build .wwb-service-index,
+  html body #what-we-build .wwb-service-view {
+    display: none !important;
+  }
+  html body #what-we-build .wwb-service-meta {
+    box-sizing: border-box !important;
+    padding: 12px 2px 4px !important;
+    gap: 10px !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+  html body #what-we-build .wwb-service-meta small {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    color: #526b60 !important;
+  }
+  html body #what-we-build .wwb-service-meta h3 {
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+  }
+  html body #what-we-build .wwb-service-arrow {
+    width: auto !important;
+    min-width: 78px !important;
+    height: 44px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    border-radius: 999px !important;
+    background: #174d3d !important;
+    color: #fff !important;
+    transform: none !important;
+    touch-action: manipulation !important;
+  }
+  html body #what-we-build .wwb-service-arrow::before {
+    content: 'View';
+    font-size: 12px;
+    font-weight: 650;
+  }
+  html body #what-we-build .wwb-services-mobile-nav {
+    position: static !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 10px !important;
+    padding: 8px 2px 0 !important;
+    border-top: 1px solid rgba(23,87,71,.12) !important;
+    pointer-events: auto !important;
+  }
+  html body #what-we-build .wwb-services-mobile-nav > span {
+    display: block !important;
+    color: #526b60 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
+  }
+  html body #what-we-build .wwb-services-mobile-nav > button {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    background: #174d3d !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body #what-we-build .wwb-services-mobile-nav > button:disabled {
+    opacity: .42 !important;
+    cursor: default !important;
+  }
+  html body #what-we-build .wwb-services-mobile-nav > button:focus-visible,
+  html body #what-we-build .wwb-service-arrow:focus-visible {
+    outline: 2px solid #174d3d !important;
+    outline-offset: 3px !important;
+  }
+}
