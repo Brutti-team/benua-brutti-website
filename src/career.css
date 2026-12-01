@@ -3605,3 +3605,145 @@
 @media (prefers-reduced-motion: reduce) {
   #career .career-teaser__copy, #career .career-teaser__panel, #career .career-role-preview { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+
+/* Careers landing: laptop/desktop refinement. Preserve the phone and tablet layout. */
+@media (min-width: 901px) {
+  #career .career-teaser__shell {
+    padding-block: clamp(46px, 5vw, 72px) !important;
+    gap: 26px !important;
+  }
+  #career .career-teaser__copy {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr) !important;
+    grid-template-areas: "meta meta" "heading lead" "heading actions" !important;
+    column-gap: clamp(28px, 4vw, 60px) !important;
+    row-gap: 12px !important;
+    align-items: center !important;
+    padding-bottom: 25px !important;
+  }
+  #career #career-teaser-title {
+    font-size: clamp(40px, 4.1vw, 61px) !important;
+    line-height: 1.03 !important;
+  }
+  #career .career-teaser__lead {
+    align-self: end !important;
+    max-width: 490px !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+  #career .career-teaser__actions {
+    align-self: start !important;
+    gap: 10px 14px !important;
+  }
+  #career .career-primary-button--teaser { min-height: 44px !important; }
+  #career .career-teaser__panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "head link" "roles roles";
+    align-items: end !important;
+    gap: 16px !important;
+  }
+  #career .career-teaser__panel-head {
+    grid-area: head;
+    padding: 0 !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+  #career .career-teaser__panel-head h3 {
+    font-size: clamp(24px, 2.2vw, 30px) !important;
+    line-height: 1.15 !important;
+  }
+  #career .career-teaser__panel-count { display: none !important; }
+  #career .career-teaser__view-all {
+    grid-area: link;
+    align-self: end !important;
+    margin: 0 !important;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    border: 1px solid rgba(23,87,71,.18) !important;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,.6) !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    transition: background .2s ease, color .2s ease !important;
+  }
+  #career .career-teaser__view-all:hover {
+    background: #175747 !important;
+    color: #fff !important;
+  }
+  #career .career-teaser__roles {
+    grid-area: roles;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 14px !important;
+  }
+  #career .career-role-preview,
+  #career .career-role-preview:hover,
+  #career .career-role-preview:focus-visible {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    grid-template-areas: "icon arrow" "copy copy" !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: start !important;
+    min-height: 152px !important;
+    padding: 16px !important;
+    gap: 12px 8px !important;
+    border-radius: 16px !important;
+  }
+  #career .career-role-preview {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(145deg, #fff, #f7f9f6) !important;
+    border-color: rgba(23,87,71,.12) !important;
+    box-shadow: 0 6px 18px rgba(18,45,34,.035) !important;
+  }
+  #career .career-role-preview:hover,
+  #career .career-role-preview:focus-visible {
+    background: #fff !important;
+    border-color: rgba(23,87,71,.32) !important;
+    box-shadow: 0 10px 24px rgba(18,45,34,.075) !important;
+  }
+  #career .career-role-preview__icon {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+    background: #e7ede8 !important;
+  }
+  #career .career-role-preview__copy small {
+    font-size: 10px !important;
+    letter-spacing: .06em !important;
+    margin-bottom: 5px !important;
+    line-height: 1.2 !important;
+  }
+  #career .career-role-preview__copy strong {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+  }
+  #career .career-role-preview__copy > span {
+    font-size: 13px !important;
+    margin-top: 4px !important;
+    line-height: 1.4 !important;
+  }
+  #career .career-role-preview__arrow-wrap {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  /* Keep the full section readable even on short laptop screens. */
+  #career .career-teaser__copy,
+  #career .career-teaser__panel,
+  #career .career-role-preview {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  #career .career-teaser__roles { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #career .career-role-preview,
+  #career .career-role-preview:hover,
+  #career .career-role-preview:focus-visible {
+    grid-template-columns: 40px minmax(0,1fr) 34px !important;
+    grid-template-areas: "icon copy arrow" !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    min-height: 94px !important;
+    gap: 12px !important;
+  }
+}
