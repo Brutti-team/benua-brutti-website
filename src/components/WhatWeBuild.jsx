@@ -219,61 +219,40 @@ export default function WhatWeBuild() {
   const [isSelesaSliderPaused, setIsSelesaSliderPaused] = useState(false)
 
   const servicesSliderRef = useRef(null)
-  const servicesScrollAnimationRef = useRef(null)
+  const [activeWorkIndex, setActiveWorkIndex] = useState(0)
+
+  const getNearestWork = (slider) => {
+    const cards = Array.from(slider.querySelectorAll('.wwb-service-card'))
+    if (!cards.length) return { cards, index: 0 }
+    const origin = cards[0].offsetLeft
+    let index = 0
+    let nearestDistance = Infinity
+    cards.forEach((card, i) => {
+      const distance = Math.abs(card.offsetLeft - origin - slider.scrollLeft)
+      if (distance < nearestDistance) {
+        nearestDistance = distance
+        index = i
+      }
+    })
+    return { cards, index }
+  }
+
+  const updateActiveWork = (event) => {
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      setActiveWorkIndex(getNearestWork(event.currentTarget).index)
+    }
+  }
 
   const scrollServices = (direction) => {
     const slider = servicesSliderRef.current
     if (!slider) return
-
-    const cards = Array.from(slider.querySelectorAll('.wwb-service-card'))
+    const { cards, index } = getNearestWork(slider)
     if (!cards.length) return
-
-    if (servicesScrollAnimationRef.current) {
-      window.cancelAnimationFrame(servicesScrollAnimationRef.current)
-    }
-
-    const currentLeft = slider.scrollLeft
-    let nearestIndex = 0
-    let nearestDistance = Number.POSITIVE_INFINITY
-
-    cards.forEach((card, index) => {
-      const distance = Math.abs(card.offsetLeft - currentLeft)
-      if (distance < nearestDistance) {
-        nearestDistance = distance
-        nearestIndex = index
-      }
+    const target = Math.max(0, Math.min(cards.length - 1, index + direction))
+    slider.scrollTo({
+      left: cards[target].offsetLeft - cards[0].offsetLeft,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     })
-
-    const targetIndex = Math.min(
-      cards.length - 1,
-      Math.max(0, nearestIndex + direction),
-    )
-    const maxScrollLeft = Math.max(0, slider.scrollWidth - slider.clientWidth)
-    const targetLeft = Math.min(maxScrollLeft, Math.max(0, cards[targetIndex].offsetLeft))
-    const startLeft = slider.scrollLeft
-    const distance = targetLeft - startLeft
-
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || Math.abs(distance) < 1) {
-      slider.scrollLeft = targetLeft
-      return
-    }
-
-    const duration = 520
-    const startedAt = performance.now()
-    const easeOutQuart = (progress) => 1 - Math.pow(1 - progress, 4)
-
-    const animate = (now) => {
-      const progress = Math.min(1, (now - startedAt) / duration)
-      slider.scrollLeft = startLeft + distance * easeOutQuart(progress)
-
-      if (progress < 1) {
-        servicesScrollAnimationRef.current = window.requestAnimationFrame(animate)
-      } else {
-        servicesScrollAnimationRef.current = null
-      }
-    }
-
-    servicesScrollAnimationRef.current = window.requestAnimationFrame(animate)
   }
 
   const previousSelesaSlide = () => {
@@ -343,6 +322,7 @@ export default function WhatWeBuild() {
           <div
             ref={servicesSliderRef}
             className="wwb-services-grid"
+            onScroll={updateActiveWork}
           >
             {physicalWorks.map((item, index) => (
               <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} />
@@ -350,11 +330,11 @@ export default function WhatWeBuild() {
           </div>
 
           <div className="wwb-services-mobile-nav" aria-label="Browse physical and creative works">
-            <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work">
+            <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work" disabled={activeWorkIndex === 0}>
               <ChevronLeft size={20} />
             </button>
-            <span>Browse</span>
-            <button type="button" onClick={() => scrollServices(1)} aria-label="Next work">
+            <span aria-live="polite">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')} · Swipe to browse</span>
+            <button type="button" onClick={() => scrollServices(1)} aria-label="Next work" disabled={activeWorkIndex === physicalWorks.length - 1}>
               <ChevronRight size={20} />
             </button>
           </div>
