@@ -148,6 +148,22 @@ function BruttiSite() {
 
   useEffect(() => {
     const applyRealAssets = () => {
+      // Keep the first home career teaser if a legacy mount adds another.
+      // Hide only duplicate sections; never remove React-managed nodes.
+      document.querySelectorAll('section#career.career-teaser').forEach((section, index) => {
+        if (index > 0) {
+          section.dataset.duplicateCareerTeaser = 'true'
+          section.hidden = true
+          section.inert = true
+          section.style.setProperty('display', 'none', 'important')
+        } else if (section.dataset.duplicateCareerTeaser === 'true') {
+          delete section.dataset.duplicateCareerTeaser
+          section.hidden = false
+          section.inert = false
+          section.style.removeProperty('display')
+        }
+      })
+
       const heroPhoto = document.querySelector('.hero__image')
       if (heroPhoto) {
         heroPhoto.src = asset('brutti team.webp')
