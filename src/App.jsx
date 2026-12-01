@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin, Menu, Phone, X } from 'lucide-react'
 import Counter from './components/Counter.jsx'
 import Reveal from './components/Reveal.jsx'
+import CareerTeaser from './components/CareerTeaser.jsx'
 import './contact-map.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
@@ -352,6 +353,8 @@ function App() {
       </section>
 
       <section id="catalogue" className="catalogue catalogue--anchor-only" aria-hidden="true" />
+
+      <CareerTeaser />
 
       <section id="contact" className="contact section-pad">
         <div className="page-shell contact__head">
