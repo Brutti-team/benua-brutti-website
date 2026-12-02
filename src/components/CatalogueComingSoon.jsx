@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
 import '../catalogue-coming-clean.css'
@@ -21,17 +21,98 @@ function coverPhoto(product) {
   return photo || null
 }
 
-function ProductPhoto({ product }) {
+function ProductPhoto({ product, onQuickView }) {
   const photo = coverPhoto(product)
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [photo?.url])
   return <div className="brutti-preview-photo">
-    {photo && !failed
-      ? <img src={photo.url} alt={product.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
-      : <span className="brutti-preview-placeholder"><Package size={28} strokeWidth={1.2} /><span>Image unavailable</span></span>}
+    <a className="brutti-preview-photo-link" href={catalogUrl + '/product/' + encodeURIComponent(product.id)} aria-label={'View ' + product.name}>
+      {photo && !failed
+        ? <img src={photo.url} alt={product.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        : <span className="brutti-preview-placeholder"><Package size={28} strokeWidth={1.2} /><span>Image unavailable</span></span>}
+    </a>
     {onSale(product) && <span className="brutti-preview-sale">Sale</span>}
-    <span className="brutti-preview-eye" aria-hidden="true"><Eye size={17} strokeWidth={1.7} /></span>
+    <button type="button" className="brutti-preview-eye" aria-label={'Quick view ' + product.name} aria-haspopup="dialog" onClick={onQuickView}><Eye size={17} strokeWidth={1.7} /></button>
   </div>
+}
+
+function QuickView({ product, category, onClose }) {
+  const dialogRef = useRef(null)
+  const [failed, setFailed] = useState(false)
+  const [details, setDetails] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const photo = coverPhoto(product)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const previous = document.activeElement
+    const overflow = document.body.style.overflow
+    dialog.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      if (dialog.open) dialog.close()
+      document.body.style.overflow = overflow
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
+    }
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    let active = true
+    const url = new URL(apiUrl + '/rest/v1/products')
+    url.search = new URLSearchParams({ select: 'materials,specifications', id: 'eq.' + product.id, status: 'eq.published', limit: '1' }).toString()
+    const timeout = window.setTimeout(() => controller.abort(), 8000)
+    fetch(url, { headers: { apikey: publicKey }, credentials: 'omit', signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Quick view HTTP ' + response.status)
+        return response.json()
+      })
+      .then(rows => { if (active) setDetails(Array.isArray(rows) ? rows[0] || null : null) })
+      .catch(error => { if (active && error.name !== 'AbortError') console.warn('Brutti quick view:', error.message) })
+      .finally(() => { window.clearTimeout(timeout); if (active) setLoading(false) })
+    return () => { active = false; controller.abort(); window.clearTimeout(timeout) }
+  }, [product.id])
+
+  const materials = typeof details?.materials === 'string' ? details.materials.trim() : ''
+  const finishing = Array.isArray(details?.specifications)
+    ? details.specifications.find(row => typeof row?.name === 'string' && /^finishing$/i.test(row.name.trim()) && typeof row.value === 'string' && row.value.trim())?.value
+    : null
+  const materialLines = materials.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+  return (
+    <dialog ref={dialogRef} className="brutti-quick-view" aria-labelledby="brutti-quick-view-title"
+      onCancel={event => { event.preventDefault(); onClose() }}
+      onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+      <div className="brutti-quick-panel">
+        <div className="brutti-quick-photo">
+          {photo && !failed ? <img src={photo.url} alt={product.name} onError={() => setFailed(true)} /> : <span className="brutti-preview-placeholder"><Package size={32} /><span>Image unavailable</span></span>}
+        </div>
+        <div className="brutti-quick-info">
+          <button type="button" autoFocus className="brutti-quick-close" aria-label="Close quick view" onClick={onClose}><X size={20} /></button>
+          <span className="brutti-quick-kicker">Quick view</span>
+          <span className="brutti-quick-category">{category}</span>
+          <h2 id="brutti-quick-view-title">{product.name}</h2>
+          <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
+          <div className="brutti-quick-materials" aria-live="polite">
+            <strong>Materials</strong>
+            {loading ? <p>Loading materials…</p> : <>
+              {materialLines.map((line, index) => {
+                const match = line.match(/^([^:]{1,35}):\s*(.*)$/)
+                return <p key={index}>{match ? <><strong>{match[1]}:</strong> {match[2]}</> : line}</p>
+              })}
+              {finishing && !materialLines.some(line => /^finishing\s*:/i.test(line)) && <p><strong>Finishing:</strong> {finishing}</p>}
+              {!materials && !finishing && <p>See product details for more information.</p>}
+            </>}
+          </div>
+          <div className="brutti-quick-price">
+            {product.price != null && <span>Starting from</span>}
+            {onSale(product) && <del>RM {money.format(Number(product.original_price))}</del>}
+            <strong>{priceLabel(product)}</strong>
+          </div>
+          <a className="brutti-quick-details" href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>View product details <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </dialog>
+  )
 }
 
 function ProductCarousel({ products, categoryNames }) {
@@ -44,6 +125,7 @@ function ProductCarousel({ products, categoryNames }) {
   const [focused, setFocused] = useState(false)
   const [touching, setTouching] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [quickProduct, setQuickProduct] = useState(null)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [tabVisible, setTabVisible] = useState(() => !document.hidden)
   const maxIndex = Math.max(0, products.length - visibleCount)
@@ -106,10 +188,10 @@ function ProductCarousel({ products, categoryNames }) {
   }, [])
 
   useEffect(() => {
-    if (!maxIndex || !isVisible || !tabVisible || hovered || focused || touching || paused || reducedMotion) return
+    if (!maxIndex || !isVisible || !tabVisible || hovered || focused || touching || paused || reducedMotion || quickProduct) return
     const timer = window.setTimeout(() => goTo(activeIndex + 1, true), 3000)
     return () => window.clearTimeout(timer)
-  }, [activeIndex, maxIndex, isVisible, tabVisible, hovered, focused, touching, paused, reducedMotion])
+  }, [activeIndex, maxIndex, isVisible, tabVisible, hovered, focused, touching, paused, reducedMotion, quickProduct])
 
   return (
     <div
@@ -128,9 +210,9 @@ function ProductCarousel({ products, categoryNames }) {
     >
       <div className="brutti-preview-carousel-stage">
         <div className="brutti-preview-track" ref={trackRef} onScroll={updateIndex}>
-          {products.map(product => <a className="brutti-preview-card" key={product.id} href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>
-            <ProductPhoto product={product} />
-            <div className="brutti-preview-info">
+          {products.map(product => <article className="brutti-preview-card" key={product.id}>
+            <ProductPhoto product={product} onQuickView={() => setQuickProduct(product)} />
+            <a className="brutti-preview-info" href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>
               <div className="brutti-preview-meta">
                 <span className="brutti-preview-category">{categoryNames[product.category_id] || 'Collection'}</span>
                 <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
@@ -143,8 +225,8 @@ function ProductCarousel({ products, categoryNames }) {
                   <strong>{priceLabel(product)}</strong>
                 </div>
               </div>
-            </div>
-          </a>)}
+            </a>
+          </article>)}
         </div>
         {maxIndex > 0 && <>
           <button type="button" className="brutti-preview-arrow brutti-preview-arrow--prev" aria-label="Previous products" onClick={() => goTo(activeIndex - 1, true)}><ChevronLeft size={19} /></button>
@@ -162,6 +244,7 @@ function ProductCarousel({ products, categoryNames }) {
         ><span /></button>)}
         {!reducedMotion && <button type="button" className="brutti-preview-pause" aria-label={paused ? 'Resume auto-slide' : 'Pause auto-slide'} onClick={() => setPaused(value => !value)}>{paused ? <Play size={13} /> : <Pause size={13} />}</button>}
       </div>}
+      {quickProduct && <QuickView key={quickProduct.id} product={quickProduct} category={categoryNames[quickProduct.category_id] || 'Collection'} onClose={() => setQuickProduct(null)} />}
     </div>
   )
 }
@@ -272,12 +355,16 @@ export default function CatalogueComingSoon() {
           .brutti-preview-arrow:focus-visible,.brutti-preview-dot:focus-visible,.brutti-preview-pause:focus-visible { outline:2px solid #175747; outline-offset:2px; }
           @media(max-width:740px) { .brutti-preview-track { gap:10px; } .brutti-preview-track > .brutti-preview-card { flex-basis:calc((100% - 10px) / 2); } .brutti-preview-arrow { top:calc((100cqw - 10px) * .1875 + 3px); width:31px; height:31px; } .brutti-preview-arrow--prev { left:6px; } .brutti-preview-arrow--next { right:6px; } .brutti-preview-dot { min-width:16px; } }
           .brutti-preview-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; text-decoration:none; color:#183d2d !important; border:1px solid rgba(255,255,255,.88); background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,244,235,.88)); box-shadow:0 10px 26px rgba(24,61,45,.065); transition:transform .22s ease,box-shadow .22s ease; }
-          a.brutti-preview-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(24,61,45,.12); }
+          .brutti-preview-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(24,61,45,.12); }
           .brutti-preview-card:focus-visible,.brutti-preview-link:focus-visible { outline:2px solid #183d2d; outline-offset:3px; }
           .brutti-preview-photo { aspect-ratio:4/3; position:relative; overflow:hidden; background:#eae7df; }
+          .brutti-preview-photo-link { display:block; width:100%; height:100%; }
+          a.brutti-preview-info { text-decoration:none; color:inherit; }
+          .brutti-preview-eye { cursor:pointer; padding:0; }
+          .brutti-preview-eye:focus-visible,.brutti-preview-photo-link:focus-visible,a.brutti-preview-info:focus-visible { outline:2px solid #175747; outline-offset:-3px; }
           .brutti-preview-photo img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .35s ease; }
           .brutti-preview-eye { position:absolute; right:9px; bottom:9px; width:33px; height:33px; display:grid; place-items:center; border-radius:11px; border:1px solid rgba(255,255,255,.85); background:rgba(250,251,247,.88); color:#315846; box-shadow:0 3px 12px rgba(24,61,45,.09); transition:background .22s,color .22s; }
-          @media (hover:hover) { a.brutti-preview-card:hover .brutti-preview-photo img { transform:scale(1.035); } a.brutti-preview-card:hover .brutti-preview-eye { color:white; background:#183d2d; } }
+          @media (hover:hover) { .brutti-preview-card:hover .brutti-preview-photo img { transform:scale(1.035); } .brutti-preview-card:hover .brutti-preview-eye { color:white; background:#183d2d; } }
           .brutti-preview-placeholder { display:flex; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:8px; color:#686e65; font-size:11px; }
           .brutti-preview-sale { position:absolute; top:9px; left:9px; color:#fff; background:#a44d3c; padding:5px 9px; border-radius:999px; font-size:10px; font-weight:650; }
           .brutti-preview-info { padding:16px 14px 17px; flex:1; display:flex; flex-direction:column; gap:16px; }
@@ -295,12 +382,32 @@ export default function CatalogueComingSoon() {
           .brutti-preview-price-label { color:#728078; font-size:10px; font-weight:550; white-space:nowrap; }
           .brutti-preview-price strong { color:#244638; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
           .brutti-preview-original-price { color:#8a7765; font-size:10px; }
+          .brutti-quick-view { position:fixed; inset:0; margin:auto; padding:0; width:min(920px,calc(100% - 40px)); max-width:none; max-height:calc(100dvh - 40px); overflow:auto; border:0; border-radius:20px; background:#f3f7f2; color:#244638; box-shadow:0 24px 80px rgba(0,0,0,.28); font-family:inherit; }
+          .brutti-quick-view::backdrop { background:rgba(12,30,23,.58); backdrop-filter:blur(7px); }
+          .brutti-quick-panel { display:grid; grid-template-columns:1fr 1fr; min-height:420px; }
+          .brutti-quick-photo { position:relative; min-height:100%; background:#eae7df; }
+          .brutti-quick-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+          .brutti-quick-info { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:32px 34px; min-width:0; background:linear-gradient(140deg,#f8faf6,#edf3ec); }
+          .brutti-quick-close { position:absolute; right:16px; top:16px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.85); border:0; display:grid; place-items:center; color:#244638; cursor:pointer; }
+          .brutti-quick-kicker { padding-right:34px; color:#637a6e; font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.14em; }
+          .brutti-quick-category { color:#8a7765; font-size:12px; font-weight:650; margin-top:6px; }
+          .brutti-quick-info h2 { color:#244638; font-family:inherit; font-size:clamp(23px,2.4vw,30px); font-weight:750; line-height:1.16; letter-spacing:-.025em; margin:0; overflow-wrap:anywhere; }
+          .brutti-quick-info .brutti-preview-availability { font-size:12px; margin-top:3px; }
+          .brutti-quick-materials { width:100%; padding:15px 16px; border-radius:14px; background:#e6eee5; font-size:13px; line-height:1.5; margin:6px 0; }
+          .brutti-quick-materials p { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+          .brutti-quick-price { display:flex; flex-direction:column; gap:4px; width:100%; border-top:1px solid rgba(36,70,56,.17); padding-top:12px; margin-top:auto; }
+          .brutti-quick-price span,.brutti-quick-price del { font-size:11px; color:#687970; }
+          .brutti-quick-price strong { font-size:23px; line-height:1.2; }
+          .brutti-quick-details { width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; border-radius:10px; background:#315f4e; color:white !important; font-size:13px; font-weight:700; text-decoration:none; }
+          .brutti-quick-details:hover { background:#175747; }
+          .brutti-quick-close:focus-visible,.brutti-quick-details:focus-visible { outline:2px solid #175747; outline-offset:3px; }
+          @media(max-width:700px) { .brutti-quick-view { width:min(440px,calc(100% - 24px)); max-height:calc(100dvh - 24px); } .brutti-quick-panel { grid-template-columns:1fr; min-height:0; } .brutti-quick-photo { min-height:0; aspect-ratio:4/3; } .brutti-quick-info { padding:22px; } .brutti-quick-close { top:8px; right:8px; } }
           .brutti-preview-message { padding:24px; border:1px solid rgba(24,61,45,.12); border-radius:14px; color:#4b514c; font-size:14px; background:rgba(255,255,255,.6); }
           .brutti-preview-message button { background:none; color:#183d2d; border:0; padding:0; text-decoration:underline; font:inherit; cursor:pointer; }
           .brutti-preview-skeleton { color:#676e64 !important; font-size:12px; }
           @media(max-width:740px) { .brutti-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .brutti-preview-card { border-radius:15px; } .brutti-preview-info { padding:11px 10px 13px; gap:11px; } .brutti-preview-product-heading { gap:6px; } .brutti-preview-product-heading h4 { font-size:12px; } .brutti-preview-price { padding-top:6px; } .brutti-preview-price strong { font-size:12px; } .brutti-preview-category,.brutti-preview-availability,.brutti-preview-price-label { font-size:9px; } .brutti-preview-eye { width:29px; height:29px; } .brutti-preview-link { padding:9px 11px; font-size:11px; } .brutti-preview-heading { gap:8px; margin-bottom:18px; } }
           @media(max-width:380px) { .brutti-preview-product-heading { grid-template-columns:1fr; } .brutti-preview-price { max-width:none; text-align:right; } }
-          @media(prefers-reduced-motion:reduce) { .brutti-preview-card,.brutti-preview-photo img,.brutti-preview-eye { transition:none; } a.brutti-preview-card:hover,a.brutti-preview-card:hover .brutti-preview-photo img { transform:none; } }
+          @media(prefers-reduced-motion:reduce) { .brutti-preview-card,.brutti-preview-photo img,.brutti-preview-eye { transition:none; } .brutti-preview-card:hover,.brutti-preview-card:hover .brutti-preview-photo img { transform:none; } }
         `}</style>
       </section>
       <ImpactReportTeaser />
