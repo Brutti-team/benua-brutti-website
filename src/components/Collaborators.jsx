@@ -106,13 +106,25 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
     if (!row) return undefined
 
     let initialized = false
+    let loopWidth = 0
+    let remainder = 0
+    lastFrameRef.current = 0
 
     const prepareLoop = () => {
-      const half = row.scrollWidth / 2
-      if (!half) return
+      const track = row.firstElementChild
+      const first = track?.children[0]
+      const duplicate = track?.children[files.length]
+      if (!first || !duplicate) return
+
+      // Measure the repeat distance, excluding the outer track padding.
+      loopWidth = duplicate.offsetLeft - first.offsetLeft
+      if (loopWidth <= 0 || row.scrollWidth - row.clientWidth < loopWidth) {
+        loopWidth = 0
+        return
+      }
 
       if (!initialized && reverse) {
-        row.scrollLeft = half
+        row.scrollLeft = loopWidth
       }
 
       initialized = true
@@ -125,23 +137,23 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
       const delta = Math.min(timestamp - lastFrameRef.current, 40)
       lastFrameRef.current = timestamp
 
-      const half = row.scrollWidth / 2
-
       if (
-        half > 0 &&
+        loopWidth > 0 &&
         timestamp >= pauseUntilRef.current &&
         !dragState.current.active
       ) {
-        const movement = (speed * delta) / 1000
-        row.scrollLeft += reverse ? -movement : movement
+        // Browsers may round scrollLeft to whole pixels. Carry fractional
+        // movement across frames so slow and reverse rows never stall.
+        remainder += (speed * delta) / 1000
+        const movement = Math.floor(remainder)
+        remainder -= movement
 
-        if (!reverse && row.scrollLeft >= half) {
-          row.scrollLeft -= half
+        if (movement > 0) {
+          const next = row.scrollLeft + (reverse ? -movement : movement)
+          row.scrollLeft = ((next % loopWidth) + loopWidth) % loopWidth
         }
-
-        if (reverse && row.scrollLeft <= 0) {
-          row.scrollLeft += half
-        }
+      } else {
+        remainder = 0
       }
 
       frameRef.current = window.requestAnimationFrame(animate)
@@ -157,7 +169,7 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
       resizeObserver.disconnect()
     }
-  }, [reverse, speed])
+  }, [files.length, reverse, speed])
 
   const handlePointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
