@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
 import '../catalogue-coming-clean.css'
@@ -36,6 +36,72 @@ function ProductPhoto({ product, onQuickView }) {
   </div>
 }
 
+// Same safe plain-text formatting convention as the public Catalog.
+const materialMarkers = ['***', '**', '~~', '++', '==', '*']
+function materialInline(text) {
+  const nodes = []
+  let buffer = ''
+  let i = 0
+  const flush = () => { if (buffer) { nodes.push(buffer); buffer = '' } }
+  while (i < text.length) {
+    const mark = materialMarkers.find(mark => {
+      if (!text.startsWith(mark, i)) return false
+      const from = i + mark.length
+      if (from >= text.length || /\s/.test(text[from])) return false
+      const end = text.indexOf(mark, from)
+      return end > from && !/\s/.test(text[end - 1])
+    })
+    if (!mark) { buffer += text[i++]; continue }
+    const from = i + mark.length
+    const end = text.indexOf(mark, from)
+    const children = materialInline(text.slice(from, end))
+    flush()
+    const key = mark + i
+    if (mark === '***') nodes.push(<strong key={key}><em>{children}</em></strong>)
+    else if (mark === '**') nodes.push(<strong key={key}>{children}</strong>)
+    else if (mark === '*') nodes.push(<em key={key}>{children}</em>)
+    else if (mark === '~~') nodes.push(<s key={key}>{children}</s>)
+    else if (mark === '++') nodes.push(<u key={key}>{children}</u>)
+    else nodes.push(...children)
+    i = end + mark.length
+  }
+  flush()
+  return nodes
+}
+function QuickMaterials({ value }) {
+  const blocks = []
+  for (const raw of value.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line) continue
+    const heading = line.match(/^##\s+(.+)$/)
+    const bullet = line.match(/^(?:•|[-*])\s+(.*)$/)
+    const number = line.match(/^\d{1,3}[.)]\s+(.*)$/)
+    const style = heading ? 'heading' : bullet ? 'bullet' : number ? 'numbered' : 'plain'
+    const item = (heading?.[1] ?? bullet?.[1] ?? number?.[1] ?? line).trim()
+    if (!item) continue
+    if (blocks[blocks.length - 1]?.style === style) blocks[blocks.length - 1].items.push(item)
+    else blocks.push({ style, items: [item] })
+  }
+  const item = text => {
+    const label = text.match(/^([^:\n]{2,28}):\s+(.+)$/)
+    return label && !label[1].includes('*') ? <><strong>{label[1]}:</strong> {materialInline(label[2])}</> : materialInline(text)
+  }
+  return <div className="brutti-quick-material-content">{blocks.map((block, index) => {
+    if (block.style === 'bullet' || block.style === 'numbered') {
+      const List = block.style === 'bullet' ? 'ul' : 'ol'
+      return <List key={index}>{block.items.map((line, i) => <li key={i}>{item(line)}</li>)}</List>
+    }
+    return block.items.map((line, i) => block.style === 'heading' ? <h4 key={index + '-' + i}>{item(line)}</h4> : <p key={index + '-' + i}>{item(line)}</p>)
+  })}</div>
+}
+function quickPhotoStyle(photo) {
+  const crop = photo?.crop || (photo?.id === '53a4e2d4-0faa-4964-9529-839c20de1c56' ? { x:50,y:58,zoom:1.15 } : null)
+  if (!crop) return undefined
+  const clamp = (value, min, max, fallback) => Number.isFinite(value) ? Math.min(max, Math.max(min,value)) : fallback
+  const x = clamp(crop.x,0,100,50), y = clamp(crop.y,0,100,50), zoom = clamp(crop.zoom,1,2.5,1)
+  return { objectPosition: x + '% ' + y + '%', transformOrigin: x + '% ' + y + '%', transform:'scale(' + zoom + ')' }
+}
+
 function QuickView({ product, category, onClose }) {
   const dialogRef = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -60,7 +126,7 @@ function QuickView({ product, category, onClose }) {
     const controller = new AbortController()
     let active = true
     const url = new URL(apiUrl + '/rest/v1/products')
-    url.search = new URLSearchParams({ select: 'materials,specifications', id: 'eq.' + product.id, status: 'eq.published', limit: '1' }).toString()
+    url.search = new URLSearchParams({ select: 'description,materials,specifications', id: 'eq.' + product.id, status: 'eq.published', limit: '1' }).toString()
     const timeout = window.setTimeout(() => controller.abort(), 8000)
     fetch(url, { headers: { apikey: publicKey }, credentials: 'omit', signal: controller.signal })
       .then(response => {
@@ -73,18 +139,22 @@ function QuickView({ product, category, onClose }) {
     return () => { active = false; controller.abort(); window.clearTimeout(timeout) }
   }, [product.id])
 
+  const description = typeof details?.description === 'string' ? details.description.trim() : ''
   const materials = typeof details?.materials === 'string' ? details.materials.trim() : ''
-  const finishing = Array.isArray(details?.specifications)
-    ? details.specifications.find(row => typeof row?.name === 'string' && /^finishing$/i.test(row.name.trim()) && typeof row.value === 'string' && row.value.trim())?.value
-    : null
-  const materialLines = materials.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+  const primary = []
+  for (const row of Array.isArray(details?.specifications) ? details.specifications : []) {
+    if (row?.kind === 'section') break
+    if (row) primary.push(row)
+  }
+  const finishing = primary.find(row => !row.kind && typeof row.name === 'string' && row.name.trim().toLowerCase() === 'finishing' && !row.quantity && !row.description?.trim() && typeof row.value === 'string')?.value?.trim()
+
   return (
     <dialog ref={dialogRef} className="brutti-quick-view" aria-labelledby="brutti-quick-view-title"
       onCancel={event => { event.preventDefault(); onClose() }}
       onClick={event => { if (event.target === event.currentTarget) onClose() }}>
       <div className="brutti-quick-panel">
         <div className="brutti-quick-photo">
-          {photo && !failed ? <img src={photo.url} alt={product.name} onError={() => setFailed(true)} /> : <span className="brutti-preview-placeholder"><Package size={32} /><span>Image unavailable</span></span>}
+          {photo && !failed ? <img src={photo.url} alt={photo.alt || product.name} style={quickPhotoStyle(photo)} onError={() => setFailed(true)} /> : <span className="brutti-preview-placeholder"><Package size={32} /><span>Image unavailable</span></span>}
         </div>
         <div className="brutti-quick-info">
           <button type="button" autoFocus className="brutti-quick-close" aria-label="Close quick view" onClick={onClose}><X size={20} /></button>
@@ -92,23 +162,20 @@ function QuickView({ product, category, onClose }) {
           <span className="brutti-quick-category">{category}</span>
           <h2 id="brutti-quick-view-title">{product.name}</h2>
           <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
-          <div className="brutti-quick-materials" aria-live="polite">
-            <strong>Materials</strong>
-            {loading ? <p>Loading materials…</p> : <>
-              {materialLines.map((line, index) => {
-                const match = line.match(/^([^:]{1,35}):\s*(.*)$/)
-                return <p key={index}>{match ? <><strong>{match[1]}:</strong> {match[2]}</> : line}</p>
-              })}
-              {finishing && !materialLines.some(line => /^finishing\s*:/i.test(line)) && <p><strong>Finishing:</strong> {finishing}</p>}
-              {!materials && !finishing && <p>See product details for more information.</p>}
-            </>}
-          </div>
+          {description && <p className="brutti-quick-description">{description}</p>}
+          {loading && <p className="brutti-quick-description" role="status">Loading materials…</p>}
+          {materials && <div className="brutti-quick-materials"><strong className="brutti-quick-section-label">Materials</strong><QuickMaterials value={materials} /></div>}
+          {finishing && <div className="brutti-quick-materials"><strong className="brutti-quick-section-label">Finishing</strong><QuickMaterials value={finishing} /></div>}
           <div className="brutti-quick-price">
-            {product.price != null && <span>Starting from</span>}
-            {onSale(product) && <del>RM {money.format(Number(product.original_price))}</del>}
-            <strong>{priceLabel(product)}</strong>
+            <div className="brutti-quick-price-line">
+              <div className="brutti-quick-current" data-enquiry={product.price == null}>
+                {product.price != null && <span>Starting from</span>}
+                <strong>{priceLabel(product)}</strong>
+              </div>
+              {onSale(product) && <><del>RM {money.format(Number(product.original_price))}</del><span className="brutti-quick-discount">{Math.round((1 - Number(product.price) / Number(product.original_price)) * 100)}% off</span></>}
+            </div>
           </div>
-          <a className="brutti-quick-details" href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>View product details <ArrowUpRight size={17} /></a>
+          <a className="brutti-quick-details" href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>View product details <ArrowRight size={17} /></a>
         </div>
       </div>
     </dialog>
@@ -382,26 +449,46 @@ export default function CatalogueComingSoon() {
           .brutti-preview-price-label { color:#728078; font-size:10px; font-weight:550; white-space:nowrap; }
           .brutti-preview-price strong { color:#244638; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
           .brutti-preview-original-price { color:#8a7765; font-size:10px; }
-          .brutti-quick-view { position:fixed; inset:0; margin:auto; padding:0; width:min(920px,calc(100% - 40px)); max-width:none; max-height:calc(100dvh - 40px); overflow:auto; border:0; border-radius:20px; background:#f3f7f2; color:#244638; box-shadow:0 24px 80px rgba(0,0,0,.28); font-family:inherit; }
-          .brutti-quick-view::backdrop { background:rgba(12,30,23,.58); backdrop-filter:blur(7px); }
-          .brutti-quick-panel { display:grid; grid-template-columns:1fr 1fr; min-height:420px; }
-          .brutti-quick-photo { position:relative; min-height:100%; background:#eae7df; }
-          .brutti-quick-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-          .brutti-quick-info { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:32px 34px; min-width:0; background:linear-gradient(140deg,#f8faf6,#edf3ec); }
-          .brutti-quick-close { position:absolute; right:16px; top:16px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.85); border:0; display:grid; place-items:center; color:#244638; cursor:pointer; }
-          .brutti-quick-kicker { padding-right:34px; color:#637a6e; font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.14em; }
-          .brutti-quick-category { color:#8a7765; font-size:12px; font-weight:650; margin-top:6px; }
-          .brutti-quick-info h2 { color:#244638; font-family:inherit; font-size:clamp(23px,2.4vw,30px); font-weight:750; line-height:1.16; letter-spacing:-.025em; margin:0; overflow-wrap:anywhere; }
-          .brutti-quick-info .brutti-preview-availability { font-size:12px; margin-top:3px; }
-          .brutti-quick-materials { width:100%; padding:15px 16px; border-radius:14px; background:#e6eee5; font-size:13px; line-height:1.5; margin:6px 0; }
-          .brutti-quick-materials p { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
-          .brutti-quick-price { display:flex; flex-direction:column; gap:4px; width:100%; border-top:1px solid rgba(36,70,56,.17); padding-top:12px; margin-top:auto; }
-          .brutti-quick-price span,.brutti-quick-price del { font-size:11px; color:#687970; }
-          .brutti-quick-price strong { font-size:23px; line-height:1.2; }
-          .brutti-quick-details { width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; border-radius:10px; background:#315f4e; color:white !important; font-size:13px; font-weight:700; text-decoration:none; }
-          .brutti-quick-details:hover { background:#175747; }
-          .brutti-quick-close:focus-visible,.brutti-quick-details:focus-visible { outline:2px solid #175747; outline-offset:3px; }
-          @media(max-width:700px) { .brutti-quick-view { width:min(440px,calc(100% - 24px)); max-height:calc(100dvh - 24px); } .brutti-quick-panel { grid-template-columns:1fr; min-height:0; } .brutti-quick-photo { min-height:0; aspect-ratio:4/3; } .brutti-quick-info { padding:22px; } .brutti-quick-close { top:8px; right:8px; } }
+          /* Match public Catalog quick-view final styling, isolated from site typography. */
+          html body dialog.brutti-quick-view { box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0; width:min(920px,calc(100vw - 48px)) !important; max-width:none; max-height:calc(100dvh - 48px) !important; overflow:auto; scrollbar-width:none; border:0 !important; outline:0; border-radius:20px; background:linear-gradient(145deg,#fcfdfb,#eef4ef); color:#244634; box-shadow:0 28px 90px rgba(16,38,25,.24); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+          .brutti-quick-view::-webkit-scrollbar { display:none; }
+          .brutti-quick-view::backdrop { background:rgba(19,36,27,.46); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+          .brutti-quick-view[open] { animation:bruttiQuickIn .2s ease-out both; }
+          @keyframes bruttiQuickIn { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+          .brutti-quick-panel { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:min(460px,calc(100dvh - 48px)); align-items:stretch; }
+          .brutti-quick-photo { position:relative; min-height:0; min-width:0; overflow:hidden; background:#e5ede5; }
+          html body .brutti-quick-view .brutti-quick-photo img { position:absolute; inset:0; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; object-fit:cover !important; display:block; border-radius:0 !important; filter:none; }
+          .brutti-quick-info { box-sizing:border-box; position:static; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:0; padding:32px 34px 30px; min-width:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+          .brutti-quick-close { position:absolute; z-index:2; right:16px; top:16px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.76); border:0; display:grid; place-items:center; color:#365541; box-shadow:0 2px 12px rgba(25,48,32,.07); cursor:pointer; padding:0; }
+          .brutti-quick-kicker { margin:0 42px 16px 0; color:#617c69; font:650 10px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.14em; }
+          .brutti-quick-category { color:#947456; font:600 12px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin:0 0 6px; }
+          html body dialog.brutti-quick-view .brutti-quick-info h2#brutti-quick-view-title { color:#244634 !important; font:650 27px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important; letter-spacing:-.017em !important; margin:0 0 10px !important; padding:0 !important; overflow-wrap:anywhere; text-transform:none !important; }
+          html body .brutti-quick-view .brutti-preview-availability { margin:0 0 12px; font:500 12px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important; min-height:24px; padding:2px 0; gap:6px; }
+          .brutti-quick-view .brutti-preview-availability[data-availability="made-to-order"] { color:#315d92; }
+          .brutti-quick-description { margin:0 0 16px !important; color:#62756a; font:450 13px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important; overflow-wrap:anywhere; }
+          .brutti-quick-materials { box-sizing:border-box; width:100%; padding:14px 16px; border-radius:12px; background:rgba(225,237,227,.63); margin:0 0 16px; }
+          .brutti-quick-section-label { display:block; color:#345541; margin-bottom:7px; font:650 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+          .brutti-quick-material-content { color:#485d50; font:450 13px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; overflow-wrap:anywhere; }
+          html body .brutti-quick-material-content :is(p,li,h4) { font:inherit !important; color:inherit !important; margin:0 0 6px !important; white-space:normal; }
+          .brutti-quick-material-content strong { color:#294c38; font-weight:700; }
+          .brutti-quick-material-content :is(ul,ol) { margin:0 0 6px; padding-left:18px; list-style-position:outside; }
+          .brutti-quick-material-content ul { list-style-type:disc; }
+          .brutti-quick-material-content ol { list-style-type:decimal; }
+          .brutti-quick-material-content li { display:list-item; }
+          html body .brutti-quick-material-content > :last-child { margin-bottom:0 !important; }
+          .brutti-quick-price { display:flex; flex-direction:column; gap:5px; width:100%; border-top:1px solid rgba(65,101,79,.13); padding-top:12px; margin-top:4px; }
+          .brutti-quick-price-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; }
+          .brutti-quick-current { display:flex; flex-direction:column; gap:3px; color:#244d38; }
+          .brutti-quick-current > span { font:500 11px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#62796a; }
+          .brutti-quick-current > strong { color:#244d38; font:650 22px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important; letter-spacing:-.017em; font-variant-numeric:lining-nums tabular-nums; }
+          .brutti-quick-current[data-enquiry="true"] > strong { font-size:17px !important; font-weight:600 !important; }
+          .brutti-quick-price del { font-size:12px; color:#687970; }
+          .brutti-quick-discount { color:#a13732; font-size:12px; font-weight:650; }
+          .brutti-quick-details { box-sizing:border-box; width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding:10px 16px; border-radius:10px; background:linear-gradient(125deg,rgba(255,255,255,.12),rgba(255,255,255,.025)),rgba(30,78,53,.88); border:1px solid rgba(62,113,84,.24); color:white !important; font:600 13px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(30,70,48,.10); backdrop-filter:blur(14px) saturate(115%); transition:background .2s,box-shadow .2s; }
+          .brutti-quick-details:hover { background:linear-gradient(125deg,rgba(255,255,255,.19),rgba(255,255,255,.06)),rgba(30,78,53,.94); }
+          .brutti-quick-close:focus-visible,.brutti-quick-details:focus-visible { outline:2px solid #578c67; outline-offset:3px; }
+          @media(max-width:700px) { html body dialog.brutti-quick-view { width:calc(100vw - 24px) !important; max-height:calc(100dvh - 24px) !important; border-radius:15px; } .brutti-quick-panel { grid-template-columns:minmax(0,1fr); min-height:0; } .brutti-quick-photo { height:clamp(220px,64vw,350px); } .brutti-quick-info { padding:24px; } html body dialog.brutti-quick-view .brutti-quick-info h2#brutti-quick-view-title { font-size:24px !important; } .brutti-quick-materials { margin-bottom:14px; padding:14px; } .brutti-quick-price { margin-top:0; } }
+          @media(prefers-reduced-motion:reduce) { .brutti-quick-view[open] { animation:none; } .brutti-quick-details { transition:none; } }
           .brutti-preview-message { padding:24px; border:1px solid rgba(24,61,45,.12); border-radius:14px; color:#4b514c; font-size:14px; background:rgba(255,255,255,.6); }
           .brutti-preview-message button { background:none; color:#183d2d; border:0; padding:0; text-decoration:underline; font:inherit; cursor:pointer; }
           .brutti-preview-skeleton { color:#676e64 !important; font-size:12px; }
