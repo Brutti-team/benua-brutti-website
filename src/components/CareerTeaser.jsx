@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, BriefcaseBusiness, Cog, Hammer, GraduationCap, MapPin } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, Cog, Hammer, GraduationCap } from 'lucide-react'
 import '../career.css'
 
 const roles = [
@@ -46,10 +46,6 @@ export default function CareerTeaser() {
             <span className="career-teaser__eyebrow">
               <span aria-hidden="true" />
               Careers at Brutti
-            </span>
-            <span className="career-teaser__location">
-              <MapPin size={13} aria-hidden="true" />
-              Kota Kinabalu, Sabah
             </span>
           </div>
 
