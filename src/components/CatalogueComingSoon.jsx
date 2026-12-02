@@ -247,11 +247,11 @@ export default function CatalogueComingSoon() {
           .brutti-preview-wrap { width:min(100%,960px); margin:0 auto; }
           .brutti-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px; }
           .brutti-preview-heading h3 { margin:0; font-size:clamp(17px,2vw,23px); color:#183d2d; font-weight:600; letter-spacing:-.025em; }
-          .brutti-preview-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid rgba(23,87,71,.17); border-radius:999px; padding:10px 15px; font-size:12px; font-weight:600; color:#175747 !important; background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(228,239,230,.58)); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 12px rgba(24,61,45,.07); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); text-decoration:none; white-space:nowrap; transition:background .22s ease,border-color .22s ease,box-shadow .22s ease; }
-          .brutti-preview-link:hover { background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(218,233,222,.82)); border-color:rgba(23,87,71,.29); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(24,61,45,.11); }
+          .brutti-preview-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid rgba(23,87,71,.7); border-radius:999px; padding:10px 15px; font-size:12px; font-weight:600; color:#fff !important; background:linear-gradient(145deg,#32745c 0%,#175747 52%,#123e30 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 5px 14px rgba(24,61,45,.20); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); text-decoration:none; white-space:nowrap; transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease; }
+          .brutti-preview-link:hover { background:linear-gradient(145deg,#43876c 0%,#22644e 52%,#175747 100%); border-color:rgba(23,87,71,.85); box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 20px rgba(24,61,45,.24); transform:translateY(-1px); }
           .brutti-preview-link svg { transition:transform .22s ease; }
           .brutti-preview-link:hover svg { transform:translate(2px,-2px); }
-          @media(prefers-reduced-motion:reduce) { .brutti-preview-link,.brutti-preview-link svg { transition:none; } .brutti-preview-link:hover svg { transform:none; } }
+          @media(prefers-reduced-motion:reduce) { .brutti-preview-link,.brutti-preview-link svg { transition:none; } .brutti-preview-link:hover,.brutti-preview-link:hover svg { transform:none; } }
           .brutti-preview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
           .brutti-preview-carousel { position:relative; container-type:inline-size; }
           .brutti-preview-carousel-stage { position:relative; }
