@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Eye, Package } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
 import '../catalogue-coming-clean.css'
@@ -34,6 +34,138 @@ function ProductPhoto({ product }) {
   </div>
 }
 
+function ProductCarousel({ products, categoryNames }) {
+  const trackRef = useRef(null)
+  const carouselRef = useRef(null)
+  const [visibleCount, setVisibleCount] = useState(4)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [touching, setTouching] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [tabVisible, setTabVisible] = useState(() => !document.hidden)
+  const maxIndex = Math.max(0, products.length - visibleCount)
+
+  const stepWidth = () => {
+    const track = trackRef.current
+    const first = track?.children[0]
+    const second = track?.children[1]
+    return first && second ? second.offsetLeft - first.offsetLeft : 0
+  }
+
+  const updateIndex = () => {
+    const track = trackRef.current
+    const step = stepWidth()
+    if (track && step > 0) setActiveIndex(Math.min(maxIndex, Math.max(0, Math.round(track.scrollLeft / step))))
+  }
+
+  const goTo = (index, wrap = false) => {
+    const track = trackRef.current
+    if (!track || maxIndex === 0) return
+    const target = index < 0 ? maxIndex : index > maxIndex ? 0 : index
+    const step = stepWidth()
+    if (!step) return
+    track.scrollTo({ left: target * step, behavior: reducedMotion || (wrap && (index < 0 || index > maxIndex)) ? 'instant' : 'smooth' })
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const syncSize = () => {
+      const count = window.matchMedia('(max-width:740px)').matches ? 2 : 4
+      const last = Math.max(0, products.length - count)
+      setVisibleCount(count)
+      const step = stepWidth()
+      setActiveIndex(step ? Math.min(last, Math.max(0, Math.round(track.scrollLeft / step))) : 0)
+    }
+    syncSize()
+    const observer = new ResizeObserver(syncSize)
+    observer.observe(track)
+    window.addEventListener('resize', syncSize)
+    return () => { observer.disconnect(); window.removeEventListener('resize', syncSize) }
+  }, [products.length])
+
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel) return
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: 0.2 })
+    observer.observe(carousel)
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setReducedMotion(media.matches)
+    const syncTab = () => setTabVisible(!document.hidden)
+    syncMotion()
+    media.addEventListener('change', syncMotion)
+    document.addEventListener('visibilitychange', syncTab)
+    return () => {
+      observer.disconnect()
+      media.removeEventListener('change', syncMotion)
+      document.removeEventListener('visibilitychange', syncTab)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!maxIndex || !isVisible || !tabVisible || hovered || focused || touching || paused || reducedMotion) return
+    const timer = window.setTimeout(() => goTo(activeIndex + 1, true), 4000)
+    return () => window.clearTimeout(timer)
+  }, [activeIndex, maxIndex, isVisible, tabVisible, hovered, focused, touching, paused, reducedMotion])
+
+  return (
+    <div
+      ref={carouselRef}
+      className="brutti-preview-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Furniture collection"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+      onTouchStart={() => setTouching(true)}
+      onTouchEnd={() => setTouching(false)}
+      onTouchCancel={() => setTouching(false)}
+    >
+      <div className="brutti-preview-carousel-stage">
+        <div className="brutti-preview-track" ref={trackRef} onScroll={updateIndex}>
+          {products.map(product => <a className="brutti-preview-card" key={product.id} href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>
+            <ProductPhoto product={product} />
+            <div className="brutti-preview-info">
+              <div className="brutti-preview-meta">
+                <span className="brutti-preview-category">{categoryNames[product.category_id] || 'Collection'}</span>
+                <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
+              </div>
+              <div className="brutti-preview-product-heading">
+                <h4>{product.name}</h4>
+                <div className="brutti-preview-price">
+                  {product.price != null && product.price_basis === 'starting-from' && <span className="brutti-preview-price-label">Starting from</span>}
+                  {onSale(product) && <del className="brutti-preview-original-price">RM {money.format(Number(product.original_price))}</del>}
+                  <strong>{priceLabel(product)}</strong>
+                </div>
+              </div>
+            </div>
+          </a>)}
+        </div>
+        {maxIndex > 0 && <>
+          <button type="button" className="brutti-preview-arrow brutti-preview-arrow--prev" aria-label="Previous products" onClick={() => goTo(activeIndex - 1, true)}><ChevronLeft size={19} /></button>
+          <button type="button" className="brutti-preview-arrow brutti-preview-arrow--next" aria-label="Next products" onClick={() => goTo(activeIndex + 1, true)}><ChevronRight size={19} /></button>
+        </>}
+      </div>
+      {maxIndex > 0 && <div className="brutti-preview-pagination" role="group" aria-label="Collection slides">
+        {Array.from({ length: maxIndex + 1 }, (_, index) => <button
+          type="button"
+          key={index}
+          className="brutti-preview-dot"
+          aria-label={'Show products starting at ' + (index + 1)}
+          aria-current={activeIndex === index ? 'true' : undefined}
+          onClick={() => goTo(index)}
+        ><span /></button>)}
+        {!reducedMotion && <button type="button" className="brutti-preview-pause" aria-label={paused ? 'Resume auto-slide' : 'Pause auto-slide'} onClick={() => setPaused(value => !value)}>{paused ? <Play size={13} /> : <Pause size={13} />}</button>}
+      </div>}
+    </div>
+  )
+}
+
 export default function CatalogueComingSoon() {
   const [products, setProducts] = useState([])
   const [categoryNames, setCategoryNames] = useState({})
@@ -58,7 +190,7 @@ export default function CatalogueComingSoon() {
       .then(rows => {
         if (!Array.isArray(rows)) throw new Error('Unexpected catalog response')
         if (!active) return
-        setProducts(rows.filter(p => p.status === 'published').sort((a,b) => priority(a)-priority(b)).slice(0,4))
+        setProducts(rows.filter(p => p.status === 'published').sort((a,b) => priority(a)-priority(b)).slice(0,12))
         setState('ready')
         // Category labels are optional metadata; never block the product cards.
         const categoryUrl = new URL(apiUrl + '/rest/v1/categories')
@@ -103,25 +235,7 @@ export default function CatalogueComingSoon() {
             {state === 'loading' && <div className="brutti-preview-grid" role="status" aria-label="Loading furniture collection">
               {[0,1,2,3].map(i => <div key={i} className="brutti-preview-card brutti-preview-skeleton"><div className="brutti-preview-photo" /><div className="brutti-preview-info"><span>Loading…</span></div></div>)}
             </div>}
-            {state === 'ready' && products.length > 0 && <div className="brutti-preview-grid">
-              {products.map(product => <a className="brutti-preview-card" key={product.id} href={catalogUrl + '/product/' + encodeURIComponent(product.id)}>
-                <ProductPhoto product={product} />
-                <div className="brutti-preview-info">
-                  <div className="brutti-preview-meta">
-                    <span className="brutti-preview-category">{categoryNames[product.category_id] || 'Collection'}</span>
-                    <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
-                  </div>
-                  <div className="brutti-preview-product-heading">
-                    <h4>{product.name}</h4>
-                    <div className="brutti-preview-price">
-                      {product.price != null && product.price_basis === 'starting-from' && <span className="brutti-preview-price-label">Starting from</span>}
-                      {onSale(product) && <del className="brutti-preview-original-price">RM {money.format(Number(product.original_price))}</del>}
-                      <strong>{priceLabel(product)}</strong>
-                    </div>
-                  </div>
-                </div>
-              </a>)}
-            </div>}
+            {state === 'ready' && products.length > 0 && <ProductCarousel products={products} categoryNames={categoryNames} />}
             {state === 'ready' && products.length === 0 && <p className="brutti-preview-message">Explore our catalog for the latest collection.</p>}
             {state === 'error' && <div className="brutti-preview-message" role="status">The collection could not be loaded right now. <button type="button" onClick={() => setAttempt(n => n + 1)}>Try again</button> or visit the full catalog.</div>}
           </div>
@@ -136,6 +250,23 @@ export default function CatalogueComingSoon() {
           .brutti-preview-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid #183d2d; border-radius:999px; padding:10px 15px; font-size:12px; font-weight:600; color:#fff !important; background:#183d2d; text-decoration:none; white-space:nowrap; }
           .brutti-preview-link:hover { background:#28543e; }
           .brutti-preview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+          .brutti-preview-carousel { position:relative; container-type:inline-size; }
+          .brutti-preview-carousel-stage { position:relative; }
+          .brutti-preview-track { position:relative; display:flex; gap:14px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; padding:3px 0 14px; margin-top:-3px; }
+          .brutti-preview-track::-webkit-scrollbar { display:none; }
+          .brutti-preview-track > .brutti-preview-card { flex:0 0 calc((100% - 42px) / 4); scroll-snap-align:start; }
+          .brutti-preview-arrow { position:absolute; z-index:3; top:calc((100cqw - 42px) * .09375 + 3px); transform:translateY(-50%); width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.9); border-radius:50%; background:rgba(251,252,248,.93); color:#175747; box-shadow:0 4px 14px rgba(24,61,45,.17); cursor:pointer; padding:0; transition:background .2s,color .2s; }
+          .brutti-preview-arrow--prev { left:10px; }
+          .brutti-preview-arrow--next { right:10px; }
+          .brutti-preview-arrow:hover { background:#175747; color:#fff; }
+          .brutti-preview-pagination { display:flex; align-items:center; justify-content:center; gap:1px; margin-top:1px; }
+          .brutti-preview-dot,.brutti-preview-pause { display:grid; place-items:center; padding:0; height:26px; min-width:19px; border:0; background:transparent; color:#476357; cursor:pointer; }
+          .brutti-preview-dot span { display:block; width:6px; height:6px; border-radius:999px; background:#b7c3b8; transition:width .2s,background .2s; }
+          .brutti-preview-dot[aria-current="true"] span { width:17px; background:#175747; }
+          .brutti-preview-dot[aria-current="true"] { min-width:25px; }
+          .brutti-preview-pause { margin-left:5px; width:26px; border-radius:50%; }
+          .brutti-preview-arrow:focus-visible,.brutti-preview-dot:focus-visible,.brutti-preview-pause:focus-visible { outline:2px solid #175747; outline-offset:2px; }
+          @media(max-width:740px) { .brutti-preview-track { gap:10px; } .brutti-preview-track > .brutti-preview-card { flex-basis:calc((100% - 10px) / 2); } .brutti-preview-arrow { top:calc((100cqw - 10px) * .1875 + 3px); width:31px; height:31px; } .brutti-preview-arrow--prev { left:6px; } .brutti-preview-arrow--next { right:6px; } .brutti-preview-dot { min-width:16px; } }
           .brutti-preview-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; text-decoration:none; color:#183d2d !important; border:1px solid rgba(255,255,255,.88); background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,244,235,.88)); box-shadow:0 10px 26px rgba(24,61,45,.065); transition:transform .22s ease,box-shadow .22s ease; }
           a.brutti-preview-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(24,61,45,.12); }
           .brutti-preview-card:focus-visible,.brutti-preview-link:focus-visible { outline:2px solid #183d2d; outline-offset:3px; }
