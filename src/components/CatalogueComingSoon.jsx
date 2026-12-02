@@ -138,7 +138,7 @@ function ProductCarousel({ products, categoryNames }) {
               <div className="brutti-preview-product-heading">
                 <h4>{product.name}</h4>
                 <div className="brutti-preview-price">
-                  {product.price != null && product.price_basis === 'starting-from' && <span className="brutti-preview-price-label">Starting from</span>}
+                  {product.price != null && <span className="brutti-preview-price-label">Starting from</span>}
                   {onSale(product) && <del className="brutti-preview-original-price">RM {money.format(Number(product.original_price))}</del>}
                   <strong>{priceLabel(product)}</strong>
                 </div>
