@@ -362,7 +362,7 @@ export default function CatalogueComingSoon() {
           <div className="catalogue-coming__intro">
             <p className="eyebrow catalogue-coming__eyebrow">Brutti Catalog</p>
             <h2 id="catalogue-coming-title">Explore our <em>collection.</em></h2>
-            <p className="catalogue-coming__lead">Discover thoughtfully crafted furniture from Benua Brutti, designed for everyday living.</p>
+            <p className="catalogue-coming__lead">Discover thoughtfully crafted furniture from Brutti, designed for everyday living.</p>
           </div>
           <div className="brutti-preview-wrap">
             <div className="brutti-preview-heading">
