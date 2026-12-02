@@ -205,13 +205,3 @@ html body main #our-journey.story .story__content h2 em {
     box-shadow: 0 9px 20px rgba(13, 68, 49, .13) !important;
   }
 }
-
-/* Align only the Our Story body paragraphs; keep the eyebrow and heading unchanged. */
-html body main #our-journey.story .story__content p:not(.eyebrow) {
-  text-align: justify !important;
-  text-align-last: left !important;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  text-wrap: wrap !important;
-}
