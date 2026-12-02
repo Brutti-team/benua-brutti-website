@@ -20,7 +20,8 @@ const physicalWorks = [
   { title: 'Builders & Partner Event', image: asset('what-we-build/builders & partner event.webp'), tag: 'Events' },
 ]
 
-const physicalWorkPreviews = physicalWorks.map((item) => item.image)
+const workThumbnail = (image, width) =>
+  image.replace('/what-we-build/', '/what-we-build/thumbs/').replace(/\.webp$/i, '-' + width + '.webp')
 
 const selesaSlides = [
   { image: asset('selesaai home page.jpg'), alt: 'SelesaAI homepage' },
@@ -52,11 +53,20 @@ function ServiceCard({ item, index, onOpen }) {
         aria-label={`View ${item.title} image`}
       >
         <img
-          src={physicalWorkPreviews[index] || item.image}
+          src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)}
+          srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
+          sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 25vw"
           alt={`Benua Brutti ${item.title}`}
           loading="lazy"
           decoding="async"
-          fetchPriority="low"
+          fetchPriority="auto"
+          onError={(event) => {
+            const image = event.currentTarget
+            if (image.dataset.originalFallback === 'true') return
+            image.dataset.originalFallback = 'true'
+            image.removeAttribute('srcset')
+            image.src = item.image
+          }}
         />
         <span className="wwb-service-index">{String(index + 1).padStart(2, '0')}</span>
         <span className="wwb-service-view"><Maximize2 size={14} /> View</span>
@@ -219,6 +229,8 @@ export default function WhatWeBuild() {
   const [isSelesaSliderPaused, setIsSelesaSliderPaused] = useState(false)
 
   const servicesSliderRef = useRef(null)
+  const selesaSliderRef = useRef(null)
+  const [isSelesaVisible, setIsSelesaVisible] = useState(false)
   const [activeWorkIndex, setActiveWorkIndex] = useState(0)
 
   const getNearestWork = (slider) => {
@@ -264,21 +276,24 @@ export default function WhatWeBuild() {
   }
 
   useEffect(() => {
-    selesaSlides.forEach((slide) => {
-      const image = new Image()
-      image.src = slide.image
-    })
+    const slider = selesaSliderRef.current
+    if (!slider) return undefined
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsSelesaVisible(entry.isIntersecting)
+    }, { threshold: 0.1 })
+    observer.observe(slider)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
-    if (isSelesaPreviewOpen || isSelesaSliderPaused || selesaSlides.length <= 1) return undefined
+    if (!isSelesaVisible || isSelesaPreviewOpen || isSelesaSliderPaused || selesaSlides.length <= 1) return undefined
 
     const interval = window.setInterval(() => {
       setSelesaSlideIndex((current) => (current + 1) % selesaSlides.length)
     }, 3800)
 
     return () => window.clearInterval(interval)
-  }, [isSelesaPreviewOpen, isSelesaSliderPaused])
+  }, [isSelesaVisible, isSelesaPreviewOpen, isSelesaSliderPaused])
 
   useEffect(() => {
     if (!isSelesaPreviewOpen) return undefined
@@ -380,6 +395,7 @@ export default function WhatWeBuild() {
 
             <div className="wwb-selesa-showcase__preview">
               <div
+                ref={selesaSliderRef}
                 className="wwb-selesa-slider"
                 onMouseEnter={() => setIsSelesaSliderPaused(true)}
                 onMouseLeave={() => setIsSelesaSliderPaused(false)}

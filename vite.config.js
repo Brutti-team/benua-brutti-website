@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, readdir, copyFile } from 'node:fs/promises'
+import sharp from 'sharp'
 import { join } from 'node:path'
 
 const sitePages = [
@@ -162,7 +163,36 @@ function bruttiAppPageSeo() {
   }
 }
 
+// Generate lightweight card images at build time; full-size artwork stays intact.
+function bruttiWorkThumbnails() {
+  return {
+    name: 'brutti-work-thumbnails',
+    apply: 'build',
+    async closeBundle() {
+      const source = join(process.cwd(), 'public', 'assets', 'what-we-build')
+      const destination = join(process.cwd(), 'dist', 'assets', 'what-we-build', 'thumbs')
+      await mkdir(destination, { recursive: true })
+      const files = (await readdir(source)).filter((file) => /\.webp$/i.test(file))
+      for (const file of files) {
+        for (const width of [480, 800]) {
+          const output = join(destination, file.replace(/\.webp$/i, '-' + width + '.webp'))
+          try {
+            await sharp(join(source, file))
+              .rotate()
+              .resize({ width, withoutEnlargement: true })
+              .webp({ quality: 80 })
+              .toFile(output)
+          } catch (error) {
+            console.warn('Thumbnail fallback for ' + file + ': ' + error.message)
+            await copyFile(join(source, file), output)
+          }
+        }
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo()],
+  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails()],
   base: '/',
 })
