@@ -241,12 +241,12 @@ export default function CatalogueComingSoon() {
           </div>
         </div>
         <style>{`
-          .brutti-live-catalog .catalogue-coming__intro { width:min(100%, 960px); }
+          .brutti-live-catalog .catalogue-coming__intro { width:min(100%, 960px); margin-bottom:12px; }
           @media(min-width:741px) { .brutti-live-catalog .catalogue-coming__intro .catalogue-coming__lead { max-width:100%; } }
           .brutti-live-catalog .catalogue-coming__intro h2 em { animation:none !important; background:none !important; color:#a8613c !important; }
           .brutti-live-catalog .catalogue-coming__intro h2 em::after { display:none; }
           .brutti-preview-wrap { width:min(100%,960px); margin:0 auto; }
-          .brutti-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px; }
+          .brutti-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 10px; }
           .brutti-preview-heading h3 { margin:0; font-size:clamp(17px,2vw,23px); color:#183d2d; font-weight:600; letter-spacing:-.025em; }
           .brutti-preview-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid rgba(23,87,71,.7); border-radius:999px; padding:10px 15px; font-size:12px; font-weight:600; color:#fff !important; background:linear-gradient(145deg,#32745c 0%,#175747 52%,#123e30 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 5px 14px rgba(24,61,45,.20); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); text-decoration:none; white-space:nowrap; transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease; }
           .brutti-preview-link:hover { background:linear-gradient(145deg,#43876c 0%,#22644e 52%,#175747 100%); border-color:rgba(23,87,71,.85); box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 20px rgba(24,61,45,.24); transform:translateY(-1px); }
