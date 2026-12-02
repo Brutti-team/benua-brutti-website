@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
@@ -105,40 +105,28 @@ function quickPhotoStyle(photo) {
 function QuickView({ product, category, onClose }) {
   const dialogRef = useRef(null)
   const [failed, setFailed] = useState(false)
-  const [details, setDetails] = useState(null)
-  const [loading, setLoading] = useState(true)
   const photo = coverPhoto(product)
 
-  useEffect(() => {
+  // All public preview fields are already loaded with the cards. Open before paint.
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
     const previous = document.activeElement
-    const overflow = document.body.style.overflow
+    const body = document.body
+    const overflow = body.style.overflow
+    const paddingRight = body.style.paddingRight
+    const scrollbar = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
+    if (scrollbar) body.style.paddingRight = (parseFloat(getComputedStyle(body).paddingRight) + scrollbar) + 'px'
+    body.style.overflow = 'hidden'
     dialog.showModal()
-    document.body.style.overflow = 'hidden'
     return () => {
       if (dialog.open) dialog.close()
-      document.body.style.overflow = overflow
+      body.style.overflow = overflow
+      body.style.paddingRight = paddingRight
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
     }
   }, [])
 
-  useEffect(() => {
-    const controller = new AbortController()
-    let active = true
-    const url = new URL(apiUrl + '/rest/v1/products')
-    url.search = new URLSearchParams({ select: 'description,materials,specifications', id: 'eq.' + product.id, status: 'eq.published', limit: '1' }).toString()
-    const timeout = window.setTimeout(() => controller.abort(), 8000)
-    fetch(url, { headers: { apikey: publicKey }, credentials: 'omit', signal: controller.signal })
-      .then(response => {
-        if (!response.ok) throw new Error('Quick view HTTP ' + response.status)
-        return response.json()
-      })
-      .then(rows => { if (active) setDetails(Array.isArray(rows) ? rows[0] || null : null) })
-      .catch(error => { if (active && error.name !== 'AbortError') console.warn('Brutti quick view:', error.message) })
-      .finally(() => { window.clearTimeout(timeout); if (active) setLoading(false) })
-    return () => { active = false; controller.abort(); window.clearTimeout(timeout) }
-  }, [product.id])
-
+  const details = product
   const description = typeof details?.description === 'string' ? details.description.trim() : ''
   const materials = typeof details?.materials === 'string' ? details.materials.trim() : ''
   const primary = []
@@ -163,7 +151,6 @@ function QuickView({ product, category, onClose }) {
           <h2 id="brutti-quick-view-title">{product.name}</h2>
           <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
           {description && <p className="brutti-quick-description">{description}</p>}
-          {loading && <p className="brutti-quick-description" role="status">Loading materials…</p>}
           {materials && <div className="brutti-quick-materials"><strong className="brutti-quick-section-label">Materials</strong><QuickMaterials value={materials} /></div>}
           {finishing && <div className="brutti-quick-materials"><strong className="brutti-quick-section-label">Finishing</strong><QuickMaterials value={finishing} /></div>}
           <div className="brutti-quick-price">
@@ -328,7 +315,7 @@ export default function CatalogueComingSoon() {
     setState('loading')
     const url = new URL(apiUrl + '/rest/v1/products')
     url.search = new URLSearchParams({
-      select: 'id,name,category_id,status,price,price_basis,original_price,availability,images,created_at',
+      select: 'id,name,category_id,status,price,price_basis,original_price,availability,images,created_at,description,materials,specifications',
       status: 'eq.published',
       order: 'created_at.desc'
     }).toString()
@@ -453,8 +440,8 @@ export default function CatalogueComingSoon() {
           html body dialog.brutti-quick-view { box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0; width:min(920px,calc(100vw - 48px)) !important; max-width:none; max-height:calc(100dvh - 48px) !important; overflow:auto; scrollbar-width:none; border:0 !important; outline:0; border-radius:20px; background:linear-gradient(145deg,#fcfdfb,#eef4ef); color:#244634; box-shadow:0 28px 90px rgba(16,38,25,.24); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
           .brutti-quick-view::-webkit-scrollbar { display:none; }
           .brutti-quick-view::backdrop { background:rgba(19,36,27,.46); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-          .brutti-quick-view[open] { animation:bruttiQuickIn .2s ease-out both; }
-          @keyframes bruttiQuickIn { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+          html body dialog.brutti-quick-view[open] { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+          html body dialog.brutti-quick-view::backdrop { animation:none !important; transition:none !important; }
           .brutti-quick-panel { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:min(460px,calc(100dvh - 48px)); align-items:stretch; }
           .brutti-quick-photo { position:relative; min-height:0; min-width:0; overflow:hidden; background:#e5ede5; }
           html body .brutti-quick-view .brutti-quick-photo img { position:absolute; inset:0; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; object-fit:cover !important; display:block; border-radius:0 !important; filter:none; }
