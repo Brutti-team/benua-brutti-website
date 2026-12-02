@@ -242,6 +242,7 @@ export default function CatalogueComingSoon() {
         </div>
         <style>{`
           .brutti-live-catalog .catalogue-coming__intro { width:min(100%, 960px); }
+          @media(min-width:741px) { .brutti-live-catalog .catalogue-coming__intro .catalogue-coming__lead { max-width:100%; } }
           .brutti-live-catalog .catalogue-coming__intro h2 em { animation:none !important; background:none !important; color:#a8613c !important; }
           .brutti-live-catalog .catalogue-coming__intro h2 em::after { display:none; }
           .brutti-preview-wrap { width:min(100%,960px); margin:0 auto; }
