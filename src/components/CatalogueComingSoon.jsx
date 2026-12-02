@@ -107,7 +107,7 @@ function ProductCarousel({ products, categoryNames }) {
 
   useEffect(() => {
     if (!maxIndex || !isVisible || !tabVisible || hovered || focused || touching || paused || reducedMotion) return
-    const timer = window.setTimeout(() => goTo(activeIndex + 1, true), 2300)
+    const timer = window.setTimeout(() => goTo(activeIndex + 1, true), 3000)
     return () => window.clearTimeout(timer)
   }, [activeIndex, maxIndex, isVisible, tabVisible, hovered, focused, touching, paused, reducedMotion])
 
