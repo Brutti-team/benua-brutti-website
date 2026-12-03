@@ -340,22 +340,35 @@
 }
 
 
-/* Phone only: put the primary report CTA after the book, without changing desktop. */
-.impact-teaser .impact-teaser__button--mobile {
-  display: none !important;
-}
+/* Phone-only section spacing: avoid stacking the generic section padding
+   with the teaser shell's own top/bottom padding. */
 @media (max-width: 700px) {
-  html body .impact-teaser .impact-teaser__button--desktop {
-    display: none !important;
+  html body #catalogue-coming-soon > section.catalogue-coming.brutti-live-catalog.section-pad {
+    padding-bottom: 30px !important;
   }
-  html body .impact-teaser .impact-teaser__shell {
+
+  html body #impact-report.impact-teaser.section-pad {
+    min-height: 0 !important;
+    padding-top: 32px !important;
+    padding-bottom: 36px !important;
+  }
+
+  html body #impact-report.impact-teaser > .impact-teaser__shell {
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    align-content: start !important;
     row-gap: 26px !important;
   }
-  html body .impact-teaser .impact-teaser__button--mobile {
+
+  html body #impact-report.impact-teaser .impact-teaser__eyebrow {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  html body #impact-report.impact-teaser .impact-teaser__button--after-book {
     display: inline-flex !important;
-    box-sizing: border-box !important;
     width: 100% !important;
-    min-height: 48px !important;
     margin: 0 !important;
     justify-self: stretch !important;
   }
