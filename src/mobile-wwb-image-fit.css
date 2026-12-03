@@ -141,7 +141,13 @@
     border-radius: 12px !important;
   }
 
+  html body main #contact.contact > .contact__grid {
+    margin-top: 16px !important;
+    row-gap: 16px !important;
+  }
+
   html body main #contact.contact > .showroom {
+    margin-top: 16px !important;
     border-radius: 12px !important;
   }
 }
@@ -176,8 +182,8 @@
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
     grid-template-rows: auto !important;
     align-items: stretch !important;
-    gap: 8px !important;
-    padding: 9px !important;
+    gap: 12px !important;
+    padding: 11px !important;
   }
 
   html body main #contact.contact .location-card__content {
