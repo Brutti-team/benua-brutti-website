@@ -481,6 +481,23 @@ export default function CatalogueComingSoon() {
           .brutti-preview-skeleton { color:#676e64 !important; font-size:12px; }
           @media(max-width:740px) { .brutti-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .brutti-preview-card { border-radius:15px; } .brutti-preview-info { padding:11px 10px 13px; gap:11px; } .brutti-preview-product-heading { gap:6px; } .brutti-preview-product-heading h4 { font-size:12px; } .brutti-preview-price { padding-top:6px; } .brutti-preview-price strong { font-size:12px; } .brutti-preview-category,.brutti-preview-availability,.brutti-preview-price-label { font-size:9px; } .brutti-preview-eye { width:29px; height:29px; } .brutti-preview-link { padding:9px 11px; font-size:11px; } .brutti-preview-heading { gap:8px; margin-bottom:18px; } }
           @media(max-width:380px) { .brutti-preview-product-heading { grid-template-columns:1fr; } .brutti-preview-price { max-width:none; text-align:right; } }
+          /* Expand only the website's desktop collection; preserve mobile and quick view. */
+          @media(min-width:901px) {
+            .brutti-live-catalog .catalogue-coming__shell { width:min(1200px,calc(100% - 64px)) !important; }
+            .brutti-live-catalog .catalogue-coming__intro,
+            .brutti-live-catalog .brutti-preview-wrap { width:100%; max-width:1200px; }
+          }
+          @media(min-width:1100px) {
+            .brutti-live-catalog .catalogue-coming__intro h2 { font-size:clamp(68px,5.2vw,76px) !important; max-width:100% !important; }
+            .brutti-live-catalog .catalogue-coming__lead { font-size:17px; }
+            .brutti-live-catalog .brutti-preview-heading h3 { font-size:25px; }
+            .brutti-preview-card .brutti-preview-info { padding:18px 16px 20px; }
+            .brutti-preview-card .brutti-preview-product-heading h4,
+            .brutti-preview-card .brutti-preview-price strong { font-size:15px; }
+            .brutti-preview-card .brutti-preview-category,
+            .brutti-preview-card .brutti-preview-availability,
+            .brutti-preview-card .brutti-preview-price-label { font-size:11px; }
+          }
           @media(prefers-reduced-motion:reduce) { .brutti-preview-card,.brutti-preview-photo img,.brutti-preview-eye { transition:none; } .brutti-preview-card:hover,.brutti-preview-card:hover .brutti-preview-photo img { transform:none; } }
         `}</style>
       </section>
