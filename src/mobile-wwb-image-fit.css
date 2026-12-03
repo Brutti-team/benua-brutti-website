@@ -104,8 +104,7 @@
 /* Phone-only contact spacing: keep the headline, phone CTA and workshop card
    comfortably inside the screen edges without changing desktop/tablet. */
 @media (max-width: 620px) {
-  html body main #contact.contact .contact__head,
-  html body main #contact.contact .contact__grid {
+  html body main #contact.contact .contact__head {
     box-sizing: border-box !important;
     padding-left: 18px !important;
     padding-right: 18px !important;
@@ -117,6 +116,33 @@
 
   html body main #contact.contact .contact__phone {
     max-width: 100% !important;
+  }
+}
+
+/* Align both location card borders exactly with the showroom image on phones. */
+@media (max-width: 700px) {
+  html body main #contact.contact > .contact__grid,
+  html body main #contact.contact > .showroom {
+    box-sizing: border-box !important;
+    width: calc(100% - 28px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  html body main #contact.contact > .contact__grid > .location-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+    border-radius: 12px !important;
+  }
+
+  html body main #contact.contact > .showroom {
+    border-radius: 12px !important;
   }
 }
 
