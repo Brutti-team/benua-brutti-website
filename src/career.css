@@ -4286,7 +4286,9 @@
   inset:0 0 0 38% !important;
   width:auto !important;
   height:auto !important;
-  background:linear-gradient(0deg,rgba(17,54,43,.28),transparent 52%),var(--career-role-photo) center right / cover no-repeat !important;
+  background:linear-gradient(0deg,rgba(17,54,43,.18),transparent 52%),var(--career-role-photo) right center / contain no-repeat !important;
+  background-size:100% 100%,auto 100% !important;
+  background-repeat:no-repeat !important;
   opacity:1 !important;
   filter:none !important;
   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 64%) !important;
