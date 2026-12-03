@@ -338,3 +338,25 @@
     opacity: 1 !important;
   }
 }
+
+
+/* Phone only: put the primary report CTA after the book, without changing desktop. */
+.impact-teaser .impact-teaser__button--mobile {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  html body .impact-teaser .impact-teaser__button--desktop {
+    display: none !important;
+  }
+  html body .impact-teaser .impact-teaser__shell {
+    row-gap: 26px !important;
+  }
+  html body .impact-teaser .impact-teaser__button--mobile {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+  }
+}

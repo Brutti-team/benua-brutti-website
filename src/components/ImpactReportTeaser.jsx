@@ -73,7 +73,7 @@ export default function ImpactReportTeaser() {
           </motion.div>
 
           <motion.a
-            className="impact-teaser__button"
+            className="impact-teaser__button impact-teaser__button--desktop"
             href="/impact/"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -119,6 +119,12 @@ export default function ImpactReportTeaser() {
             Open report <ArrowUpRight size={14} aria-hidden="true" />
           </span>
         </motion.a>
+
+        <a className="impact-teaser__button impact-teaser__button--mobile" href="/impact/">
+          <BookOpen size={18} aria-hidden="true" />
+          <span>Read the Impact Report</span>
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
       </div>
     </section>
   )
