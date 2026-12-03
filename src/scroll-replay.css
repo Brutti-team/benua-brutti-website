@@ -6,9 +6,8 @@
   opacity: 1 !important;
   filter: none !important;
   transform: translate3d(0, 14px, 0) scale(.998) !important;
-  transition: transform .68s cubic-bezier(.22,1,.36,1) !important;
+  transition: transform .36s cubic-bezier(.22,1,.36,1) !important;
   transition-delay: var(--scroll-delay, 0ms) !important;
-  will-change: transform;
 }
 
 .scroll-replay.is-scroll-visible {

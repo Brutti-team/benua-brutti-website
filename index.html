@@ -11,6 +11,8 @@
   gtag('config', 'G-3F6KP50DLQ');
 </script>
     <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#183d2d" />
     <meta name="application-name" content="Brutti™" />
@@ -20,8 +22,9 @@
       (() => {
         const path = window.location.pathname.replace(/\/+$/, '') || '/'
         let hero = null
+        const homeHeroSrcset = ''
 
-        if (path === '/') hero = '/assets/brutti%20team.webp'
+        if (path === '/') hero = homeHeroSrcset ? '/assets/brutti-hero-1280.webp' : '/assets/brutti%20team.webp'
         if (path === '/journey') hero = '/assets/our-journey-web.jpg'
         if (!hero) return
 
@@ -29,6 +32,10 @@
         preload.rel = 'preload'
         preload.as = 'image'
         preload.href = hero
+        if (path === '/' && homeHeroSrcset) {
+          preload.setAttribute('imagesrcset', homeHeroSrcset)
+          preload.setAttribute('imagesizes', '100vw')
+        }
         preload.setAttribute('fetchpriority', 'high')
         document.head.appendChild(preload)
       })()

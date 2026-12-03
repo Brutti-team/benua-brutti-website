@@ -108,6 +108,8 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
     let initialized = false
     let loopWidth = 0
     let remainder = 0
+    let visible = false
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
     lastFrameRef.current = 0
 
     const prepareLoop = () => {
@@ -156,10 +158,24 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
         remainder = 0
       }
 
-      frameRef.current = window.requestAnimationFrame(animate)
+      frameRef.current = visible && !document.hidden && !motionPreference.matches ? window.requestAnimationFrame(animate) : null
     }
 
-    frameRef.current = window.requestAnimationFrame(animate)
+    const syncAnimation = () => {
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current)
+      frameRef.current = null
+      lastFrameRef.current = 0
+      if (visible && !document.hidden && !motionPreference.matches) {
+        frameRef.current = window.requestAnimationFrame(animate)
+      }
+    }
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      syncAnimation()
+    })
+    visibilityObserver.observe(row)
+    document.addEventListener('visibilitychange', syncAnimation)
+    motionPreference.addEventListener('change', syncAnimation)
 
     const resizeObserver = new ResizeObserver(prepareLoop)
     resizeObserver.observe(row)
@@ -168,6 +184,10 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
       window.cancelAnimationFrame(initialFrame)
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
       resizeObserver.disconnect()
+      visibilityObserver.disconnect()
+      document.removeEventListener('visibilitychange', syncAnimation)
+      motionPreference.removeEventListener('change', syncAnimation)
+      frameRef.current = null
     }
   }, [files.length, reverse, speed])
 

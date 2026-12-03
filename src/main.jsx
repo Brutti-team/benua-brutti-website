@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { createPortal } from 'react-dom'
 import App from './App.jsx'
 import Collaborators from './components/Collaborators.jsx'
 import JourneyPage from './components/JourneyPage.jsx'
-import ImpactReportPage from './components/ImpactReportPage.jsx'
+import './impact-report-sedco-native.css'
+import './impact-report-tweaks.css'
+import './impact-report-nav-home.css'
 import CareerPage from './components/CareerPage.jsx'
 import WhatWeBuild from './components/WhatWeBuild.jsx'
 import CatalogueComingSoon from './components/CatalogueComingSoon.jsx'
@@ -47,6 +49,8 @@ import './contact-phone-size.css'
 import './impact-report-mobile-book.css'
 import './mobile-nav-saas.css'
 import './mobile-wwb-image-fit.css'
+
+const ImpactReportPage = lazy(() => import('./components/ImpactReportPage.jsx'))
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -164,18 +168,9 @@ function BruttiSite() {
         }
       })
 
-      const heroPhoto = document.querySelector('.hero__image')
-      if (heroPhoto) {
-        heroPhoto.src = asset('brutti team.webp')
-        heroPhoto.alt = 'Benua Brutti team'
-        heroPhoto.loading = 'eager'
-        heroPhoto.decoding = 'async'
-        heroPhoto.fetchPriority = 'high'
-      }
-
       const storyPhoto = document.querySelector('.story__photo-wrap img')
       if (storyPhoto) {
-        storyPhoto.src = asset('founders.jpg')
+        if (storyPhoto.getAttribute('src') !== asset('founders.jpg')) storyPhoto.src = asset('founders.jpg')
         storyPhoto.alt = 'Benua Brutti founder and co-founder'
         storyPhoto.loading = 'lazy'
         storyPhoto.decoding = 'async'
@@ -184,7 +179,7 @@ function BruttiSite() {
 
       const sharedShowroom = document.querySelector('.showroom img')
       if (sharedShowroom) {
-        sharedShowroom.src = asset('showroom-web.jpg')
+        if (sharedShowroom.getAttribute('src') !== asset('showroom-web.jpg')) sharedShowroom.src = asset('showroom-web.jpg')
         sharedShowroom.alt = 'Benua Brutti shared showroom'
         sharedShowroom.loading = 'lazy'
         sharedShowroom.decoding = 'async'
@@ -192,7 +187,7 @@ function BruttiSite() {
       }
 
       document.querySelectorAll('.brand img, .footer img[alt="Benua Brutti"]').forEach((logo) => {
-        logo.src = asset('logo-brutti-white.png')
+        if (logo.getAttribute('src') !== asset('logo-brutti-white.png')) logo.src = asset('logo-brutti-white.png')
         logo.classList.add('brutti-logo-img')
       })
 
@@ -256,11 +251,20 @@ function BruttiSite() {
     }
 
     applyRealAssets()
-    const observer = new MutationObserver(applyRealAssets)
-    observer.observe(document.body, { childList: true, subtree: true })
+    let frame = 0
+    const observer = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0
+        applyRealAssets()
+      })
+    })
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true })
 
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [view])
 
   useEffect(() => {
     const handleGmailCompose = (event) => {
@@ -348,8 +352,7 @@ function BruttiSite() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-scroll-visible')
-          } else {
-            entry.target.classList.remove('is-scroll-visible')
+            intersectionObserver.unobserve(entry.target)
           }
         })
       },
@@ -370,21 +373,28 @@ function BruttiSite() {
     }
 
     attachScrollReplay()
-    const mutationObserver = new MutationObserver(attachScrollReplay)
-    mutationObserver.observe(document.body, { childList: true, subtree: true })
+    let frame = 0
+    const mutationObserver = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0
+        attachScrollReplay()
+      })
+    })
+    mutationObserver.observe(document.getElementById('root'), { childList: true, subtree: true })
 
     return () => {
       intersectionObserver.disconnect()
       mutationObserver.disconnect()
+      cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [view])
 
   if (view === 'journey') {
     return <JourneyPage />
   }
 
   if (view === 'impact-report') {
-    return <ImpactReportPage />
+    return <Suspense fallback={<main aria-busy="true" role="status" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>Loading impact report…</main>}><ImpactReportPage /></Suspense>
   }
 
   if (view === 'career') {

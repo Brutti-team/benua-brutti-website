@@ -192,7 +192,29 @@ function bruttiWorkThumbnails() {
   }
 }
 
+// Responsive home hero: retain the original asset and generate smaller delivery copies.
+function bruttiResponsiveHero() {
+  const widths = [768, 1280, 1920]
+  const srcset = widths.map(width => '/assets/brutti-hero-' + width + '.webp ' + width + 'w').join(', ')
+  return {
+    name: 'brutti-responsive-hero',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace("const homeHeroSrcset = ''", 'const homeHeroSrcset = ' + JSON.stringify(srcset))
+    },
+    async closeBundle() {
+      const source = join(process.cwd(), 'public', 'assets', 'brutti team.webp')
+      const output = join(process.cwd(), 'dist', 'assets')
+      await mkdir(output, { recursive: true })
+      for (const width of widths) {
+        await sharp(source).rotate().resize({ width, withoutEnlargement: true })
+          .webp({ quality: 82 }).toFile(join(output, 'brutti-hero-' + width + '.webp'))
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails()],
+  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero()],
   base: '/',
 })

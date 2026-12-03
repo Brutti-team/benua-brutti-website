@@ -165,7 +165,9 @@ function App() {
         <div className="hero__image-wrap">
           <motion.img
             style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
-            src={asset('brutti team.webp')}
+            src={import.meta.env.PROD ? asset('brutti-hero-1280.webp') : asset('brutti team.webp')}
+            srcSet={import.meta.env.PROD ? [768, 1280, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
+            sizes="100vw"
             alt="Benua Brutti team"
             className="hero__image"
             loading="eager"
@@ -179,7 +181,7 @@ function App() {
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.7 }}
+            transition={{ delay: 0.05, duration: 0.4 }}
             className="eyebrow eyebrow--light"
           >
             Upcycled furniture · Sabah
@@ -187,14 +189,14 @@ function App() {
           <motion.h1
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             Furniture with<br />a <em>second life.</em>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.8 }}
+            transition={{ delay: 0.12, duration: 0.4 }}
             className="hero__intro"
           >
             We rescue pallet wood and turn it into functional, beautiful pieces. Built in Sabah and made to live longer.
@@ -202,7 +204,7 @@ function App() {
           <motion.button
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.75, duration: 0.7 }}
+            transition={{ delay: 0.16, duration: 0.35 }}
             className="hero__explore"
             onClick={() => scrollToId('impact')}
           >
