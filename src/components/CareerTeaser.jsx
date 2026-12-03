@@ -76,6 +76,7 @@ export default function CareerTeaser() {
               <motion.a
                 key={label}
                 className="career-role-preview"
+                data-career-role={label.toLowerCase()}
                 href="/career/"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}

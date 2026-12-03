@@ -4265,3 +4265,44 @@
   #career.career-teaser .career-teaser__copy::before,
   #career.career-teaser .career-teaser__copy::after { display: none !important; }
 }
+
+
+/* Subtle real workshop photographs, scoped to the homepage opportunity cards. */
+#career.career-teaser .career-role-preview[data-career-role] {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+#career.career-teaser .career-role-preview[data-career-role]::before {
+  display: block !important;
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 0 0 24% !important;
+  width: auto !important;
+  height: auto !important;
+  background: var(--career-role-photo) center right / cover no-repeat !important;
+  opacity: .24 !important;
+  border-radius: inherit !important;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 85%);
+  mask-image: linear-gradient(to right, transparent, #000 85%);
+  transform: none !important;
+  pointer-events: none;
+  z-index: -1 !important;
+  transition: opacity .2s ease;
+}
+#career.career-teaser .career-role-preview[data-career-role="internship"] { --career-role-photo: url('/assets/career-roles/internship.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="machinist"] { --career-role-photo: url('/assets/career-roles/machinist.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="operator"] { --career-role-photo: url('/assets/career-roles/operator.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="artisan"] { --career-role-photo: url('/assets/career-roles/artisan.webp'); }
+#career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__copy,.career-role-preview__icon,.career-role-preview__arrow-wrap) {
+  position: relative;
+  z-index: 1;
+}
+#career.career-teaser .career-role-preview[data-career-role]:hover::before,
+#career.career-teaser .career-role-preview[data-career-role]:focus-visible::before { opacity: .28 !important; }
+@media (max-width:700px) {
+  #career.career-teaser .career-role-preview[data-career-role]::before { inset: 0 0 0 45% !important; opacity: .18 !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #career.career-teaser .career-role-preview[data-career-role]::before { transition: none !important; }
+}
