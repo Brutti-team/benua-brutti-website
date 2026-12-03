@@ -517,3 +517,64 @@
     background: rgba(234,211,173,.65);
   }
 }
+
+
+/* Values: compact, collapsible card on phone only. */
+.vm-values__toggle {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .vm-values {
+    padding-bottom: 16px;
+  }
+  .vm-values__head {
+    position: relative;
+    padding-right: 48px;
+    min-height: 44px;
+  }
+  .vm-values__head[data-expanded="false"] {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .vm-values__toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .06);
+    color: #f7f8f4;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .vm-values__toggle:focus-visible {
+    outline: 2px solid #f7f8f4;
+    outline-offset: 3px;
+  }
+  .vm-values__toggle svg {
+    transition: transform .2s ease;
+  }
+  .vm-values__toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .vm-values__grid[data-expanded="false"] {
+    display: none;
+  }
+  .vm-values__grid[data-expanded="true"] {
+    grid-auto-rows: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-values__toggle svg {
+    transition: none;
+  }
+}

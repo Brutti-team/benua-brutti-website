@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, MapPin, Menu, Phone, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react'
 import Counter from './components/Counter.jsx'
 import Reveal from './components/Reveal.jsx'
 import CareerTeaser from './components/CareerTeaser.jsx'
@@ -26,6 +26,7 @@ function scrollToId(id) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [valuesOpen, setValuesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const heroRef = useRef(null)
@@ -263,15 +264,25 @@ function App() {
           </div>
 
           <Reveal className="vm-values" delay={0.08}>
-            <div className="vm-values__head">
+            <div className="vm-values__head" data-expanded={valuesOpen}>
               <div>
                 <span>03</span>
                 <p>Nilai</p>
               </div>
               <h3>Prinsip yang kami bawa dalam setiap karya.</h3>
+              <button
+                type="button"
+                className="vm-values__toggle"
+                aria-expanded={valuesOpen}
+                aria-controls="brutti-values-panel"
+                aria-label={valuesOpen ? 'Tutup nilai Brutti' : 'Buka nilai Brutti'}
+                onClick={() => setValuesOpen(open => !open)}
+              >
+                <ChevronDown size={20} aria-hidden="true" />
+              </button>
             </div>
 
-            <div className="vm-values__grid">
+            <div className="vm-values__grid" id="brutti-values-panel" data-expanded={valuesOpen}>
               <article className="vm-value">
                 <span>01</span>
                 <h4>Reka dengan Jiwa Raga</h4>
