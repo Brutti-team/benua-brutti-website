@@ -4132,7 +4132,7 @@
 }
 
 
-/* Home Careers — warm editorial showroom composition.
+/* Home Careers — warm editorial composition.
    Scoped to #career; keep the separate careers page and existing links intact. */
 #career.career-teaser {
   background: radial-gradient(ellipse at 90% 15%,rgba(179,146,105,.14),transparent 48%),
@@ -4215,36 +4215,13 @@
 }
 @media (min-width:901px) {
   #career.career-teaser .career-teaser__copy {
-    min-height: 220px !important;
-    grid-template-columns: minmax(0, .57fr) minmax(0,.43fr) !important;
-    grid-template-areas: "meta ." "heading ." !important;
-    padding: 20px 0 28px !important;
-    column-gap: 14px !important;
-  }
-  #career.career-teaser .career-teaser__copy::before {
-    display: block !important;
-    content: '' !important;
-    position: absolute !important;
-    inset: 0 0 12px auto !important;
-    width: 48% !important;
-    height: auto !important;
-    background: linear-gradient(90deg,rgba(248,245,239,.30),transparent 58%),
-      url('/assets/showroom.webp') center center / cover no-repeat !important;
-    border-radius: 110px 16px 16px 16px !important;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: none;
-    z-index: 0;
-  }
-  #career.career-teaser .career-teaser__copy::after {
-    display: block !important;
-    content: '' !important;
-    position: absolute !important;
-    inset: auto auto -1px 0 !important;
-    width: 48px !important;
-    height: 3px !important;
-    background: #175747 !important;
-    border-radius: 99px !important;
+    min-height: 0 !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-areas: "meta" "heading" !important;
+    justify-items: center !important;
+    text-align: center !important;
+    padding: 12px 0 28px !important;
+    row-gap: 14px !important;
   }
   #career.career-teaser .career-teaser__panel {
     grid-template-areas: "head link" "roles roles" !important;
@@ -4260,7 +4237,7 @@
 }
 @media (min-width:901px) and (max-height:650px) {
   #career.career-teaser .career-teaser__shell { gap: 17px !important; padding-block: 20px !important; }
-  #career.career-teaser .career-teaser__copy { min-height: 170px !important; padding-block: 10px 20px !important; }
+  #career.career-teaser .career-teaser__copy { min-height: 0 !important; padding-block: 10px 20px !important; }
   #career.career-teaser #career-teaser-title { font-size: clamp(35px,3.8vw,46px) !important; }
   #career.career-teaser .career-role-preview,
   #career.career-teaser .career-role-preview:hover,
@@ -4277,4 +4254,14 @@
 @media (prefers-reduced-motion:reduce) {
   #career.career-teaser .career-role-preview,
   #career.career-teaser .career-teaser__view-all { transition:none !important; }
+}
+
+/* Keep the career headline balanced without decorative photography. */
+@media (min-width:901px) {
+  #career.career-teaser .career-teaser__meta { justify-content: center !important; }
+  #career.career-teaser #career-teaser-title { max-width: 100% !important; text-align: center !important; }
+  #career.career-teaser #career-teaser-title br { display: none; }
+  #career.career-teaser #career-teaser-title em { display: inline-block; margin-inline-start: .17em; }
+  #career.career-teaser .career-teaser__copy::before,
+  #career.career-teaser .career-teaser__copy::after { display: none !important; }
 }
