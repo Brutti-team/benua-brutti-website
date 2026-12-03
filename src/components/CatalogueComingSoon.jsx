@@ -481,6 +481,29 @@ export default function CatalogueComingSoon() {
           .brutti-preview-skeleton { color:#676e64 !important; font-size:12px; }
           @media(max-width:740px) { .brutti-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .brutti-preview-card { border-radius:15px; } .brutti-preview-info { padding:11px 10px 13px; gap:11px; } .brutti-preview-product-heading { gap:6px; } .brutti-preview-product-heading h4 { font-size:12px; } .brutti-preview-price { padding-top:6px; } .brutti-preview-price strong { font-size:12px; } .brutti-preview-category,.brutti-preview-availability,.brutti-preview-price-label { font-size:9px; } .brutti-preview-eye { width:29px; height:29px; } .brutti-preview-link { padding:9px 11px; font-size:11px; } .brutti-preview-heading { gap:8px; margin-bottom:18px; } }
           @media(max-width:380px) { .brutti-preview-product-heading { grid-template-columns:1fr; } .brutti-preview-price { max-width:none; text-align:right; } }
+          /* Larger, readable two-card collection preview on phones. */
+          @media(max-width:740px) {
+            .brutti-live-catalog .catalogue-coming__shell { width:calc(100% - 28px) !important; max-width:none; }
+            .brutti-live-catalog .brutti-preview-wrap { width:100%; }
+            .brutti-live-catalog .brutti-preview-card { border-radius:17px; }
+            .brutti-live-catalog .brutti-preview-photo { aspect-ratio:1/1; }
+            .brutti-live-catalog .brutti-preview-arrow { top:calc((100cqw - 10px) * .25 + 3px); width:36px; height:36px; }
+            .brutti-live-catalog .brutti-preview-eye { width:36px; height:36px; }
+            .brutti-live-catalog .brutti-preview-info { padding:12px 11px 14px; gap:10px; }
+            .brutti-live-catalog .brutti-preview-meta { flex-wrap:wrap; justify-content:flex-start; gap:4px 8px; }
+            .brutti-live-catalog .brutti-preview-category { max-width:100%; font-size:11px; }
+            .brutti-live-catalog .brutti-preview-availability { font-size:11px; }
+            .brutti-live-catalog .brutti-preview-product-heading { grid-template-columns:minmax(0,1fr); gap:8px; flex:1; }
+            .brutti-live-catalog .brutti-preview-product-heading h4 { font-size:15px; line-height:1.3; }
+            .brutti-live-catalog .brutti-preview-price { max-width:none; align-self:end; padding-top:8px; text-align:right; }
+            .brutti-live-catalog .brutti-preview-price strong { font-size:15px; }
+            .brutti-live-catalog .brutti-preview-price-label { font-size:11px; }
+            .brutti-live-catalog .brutti-preview-heading h3 { font-size:17px; }
+            .brutti-live-catalog .brutti-preview-link { min-height:40px; font-size:12px; padding:9px 12px; }
+          }
+          @media(max-width:360px) {
+            .brutti-live-catalog .brutti-preview-heading { flex-wrap:wrap; }
+          }
           /* Balanced desktop composition; retain the existing mobile and quick-view layout. */
           @media(min-width:901px) {
             .brutti-live-catalog .catalogue-coming__shell { width:min(1120px,calc(100% - 80px)) !important; }
