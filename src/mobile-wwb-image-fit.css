@@ -171,9 +171,49 @@
     line-height: 1.35 !important;
   }
 
+  /* Side-by-side phone layout: address left, interactive map right. */
+  html body main #contact.contact > .contact__grid > .location-card {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 9px !important;
+  }
+
+  html body main #contact.contact .location-card__content {
+    min-width: 0 !important;
+    padding: 2px 0 !important;
+    justify-content: center !important;
+    overflow-wrap: break-word !important;
+  }
+
   html body main #contact.contact .location-card__map {
-    height: 96px !important;
-    min-height: 96px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 118px !important;
+    min-width: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+  }
+
+  html body main #contact.contact .location-card__map-link {
+    left: 5px !important;
+    bottom: 14px !important;
+    max-width: calc(100% - 10px) !important;
+    box-sizing: border-box !important;
+    padding: 0 6px !important;
+    min-height: 28px !important;
+    font-size: 8px !important;
+    letter-spacing: .025em !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+  }
+
+  html body main #contact.contact .location-card__map-link svg {
+    width: 11px !important;
+    height: 11px !important;
+    flex: 0 0 11px !important;
   }
 }
 
