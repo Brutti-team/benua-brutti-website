@@ -54,19 +54,6 @@ export default function CareerTeaser() {
             <br />
             <em>matter with us.</em>
           </h2>
-
-          <p className="career-teaser__lead">
-            Join a team that learns by doing, solves real problems and turns ideas
-            into work built to last.
-          </p>
-
-          <div className="career-teaser__actions">
-            <a className="career-primary-button career-primary-button--teaser" href="/career/">
-              <span>Explore careers</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <span className="career-teaser__microcopy">Built in Sabah · Made with purpose</span>
-          </div>
         </motion.div>
 
         <motion.div
