@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import '../impact-report-teaser.css'
@@ -5,6 +6,15 @@ import '../impact-report-teaser.css'
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
 export default function ImpactReportTeaser() {
+  // Render a single CTA in the correct DOM position for the current viewport.
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 900px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 900px)')
+    const sync = () => setIsPhone(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
   return (
     <section id="impact-report" className="impact-teaser section-pad" aria-labelledby="impact-teaser-title">
       <div className="impact-teaser__glow impact-teaser__glow--one" aria-hidden="true" />
@@ -72,8 +82,8 @@ export default function ImpactReportTeaser() {
             <span>Interactive book</span>
           </motion.div>
 
-          <motion.a
-            className="impact-teaser__button impact-teaser__button--desktop"
+          {!isPhone && <motion.a
+            className="impact-teaser__button"
             href="/impact/"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -85,7 +95,7 @@ export default function ImpactReportTeaser() {
             <BookOpen size={18} aria-hidden="true" />
             <span>Read the Impact Report</span>
             <ArrowUpRight size={17} aria-hidden="true" />
-          </motion.a>
+          </motion.a>}
         </motion.div>
 
         <motion.a
@@ -120,11 +130,11 @@ export default function ImpactReportTeaser() {
           </span>
         </motion.a>
 
-        <a className="impact-teaser__button impact-teaser__button--mobile" href="/impact/">
+        {isPhone && <a className="impact-teaser__button impact-teaser__button--after-book" href="/impact/" style={{ display: 'inline-flex', width: '100%', margin: 0, minHeight: 48, boxSizing: 'border-box' }}>
           <BookOpen size={18} aria-hidden="true" />
           <span>Read the Impact Report</span>
           <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
+        </a>}
       </div>
     </section>
   )
