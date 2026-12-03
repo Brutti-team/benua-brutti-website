@@ -4267,42 +4267,59 @@
 }
 
 
-/* Subtle real workshop photographs, scoped to the homepage opportunity cards. */
-#career.career-teaser .career-role-preview[data-career-role] {
-  position: relative !important;
-  isolation: isolate;
-  overflow: hidden !important;
+/* Homepage careers — green impact-card treatment with full-color workshop photos. */
+#career.career-teaser .career-role-preview[data-career-role],
+#career.career-teaser .career-role-preview[data-career-role]:hover,
+#career.career-teaser .career-role-preview[data-career-role]:focus-visible {
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden !important;
+  border:1px solid rgba(23,87,71,.35) !important;
+  background:linear-gradient(120deg,#185b48,#174d3e) !important;
+  box-shadow:0 7px 20px rgba(18,61,46,.12) !important;
+  color:#fff !important;
 }
 #career.career-teaser .career-role-preview[data-career-role]::before {
-  display: block !important;
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 0 0 24% !important;
-  width: auto !important;
-  height: auto !important;
-  background: var(--career-role-photo) center right / cover no-repeat !important;
-  opacity: .24 !important;
-  border-radius: inherit !important;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 85%);
-  mask-image: linear-gradient(to right, transparent, #000 85%);
-  transform: none !important;
-  pointer-events: none;
-  z-index: -1 !important;
-  transition: opacity .2s ease;
+  display:block !important;
+  content:'' !important;
+  position:absolute !important;
+  inset:0 0 0 38% !important;
+  width:auto !important;
+  height:auto !important;
+  background:linear-gradient(0deg,rgba(17,54,43,.28),transparent 52%),var(--career-role-photo) center right / cover no-repeat !important;
+  opacity:1 !important;
+  filter:none !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 64%) !important;
+  mask-image:linear-gradient(to right,transparent 0%,#000 64%) !important;
+  border-radius:inherit !important;
+  transform:none !important;
+  pointer-events:none;
+  z-index:-1 !important;
 }
-#career.career-teaser .career-role-preview[data-career-role="internship"] { --career-role-photo: url('/assets/career-roles/internship.webp'); }
-#career.career-teaser .career-role-preview[data-career-role="machinist"] { --career-role-photo: url('/assets/career-roles/machinist.webp'); }
-#career.career-teaser .career-role-preview[data-career-role="operator"] { --career-role-photo: url('/assets/career-roles/operator.webp'); }
-#career.career-teaser .career-role-preview[data-career-role="artisan"] { --career-role-photo: url('/assets/career-roles/artisan.webp'); }
-#career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__copy,.career-role-preview__icon,.career-role-preview__arrow-wrap) {
-  position: relative;
-  z-index: 1;
+#career.career-teaser .career-role-preview[data-career-role="internship"] { --career-role-photo:url('/assets/career-roles/internship-color.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="machinist"] { --career-role-photo:url('/assets/career-roles/machinist-color.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="operator"] { --career-role-photo:url('/assets/career-roles/operator-color.webp'); }
+#career.career-teaser .career-role-preview[data-career-role="artisan"] { --career-role-photo:url('/assets/career-roles/artisan-color.webp'); }
+#career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__copy,.career-role-preview__icon,.career-role-preview__arrow-wrap) { position:relative; z-index:1; }
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy { max-width:76%; }
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy small,
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy strong,
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy > span {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:0 1px 5px rgba(6,39,26,.45);
 }
-#career.career-teaser .career-role-preview[data-career-role]:hover::before,
-#career.career-teaser .career-role-preview[data-career-role]:focus-visible::before { opacity: .28 !important; }
-@media (max-width:700px) {
-  #career.career-teaser .career-role-preview[data-career-role]::before { inset: 0 0 0 45% !important; opacity: .18 !important; }
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy > span { line-height:1.4 !important; }
+#career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__icon,.career-role-preview__arrow-wrap) {
+  background:rgba(15,65,48,.50) !important;
+  border:1px solid rgba(255,255,255,.24) !important;
+  color:#fff !important;
+  box-shadow:none !important;
 }
-@media (prefers-reduced-motion:reduce) {
-  #career.career-teaser .career-role-preview[data-career-role]::before { transition: none !important; }
+#career.career-teaser .career-role-preview[data-career-role]:hover,
+#career.career-teaser .career-role-preview[data-career-role]:focus-visible { box-shadow:0 10px 24px rgba(18,61,46,.22) !important; }
+#career.career-teaser .career-role-preview[data-career-role]:focus-visible { outline-offset:3px !important; }
+@media(max-width:700px) {
+  #career.career-teaser .career-role-preview[data-career-role]::before { inset:0 0 0 48% !important; }
+  #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy { max-width:100%; }
 }
