@@ -487,16 +487,18 @@ export default function CatalogueComingSoon() {
             .brutti-live-catalog .catalogue-coming__intro,
             .brutti-live-catalog .brutti-preview-wrap { width:100%; max-width:1200px; }
           }
+          @media(min-width:901px) {
+            .brutti-live-catalog .catalogue-coming__intro h2 { font-size:clamp(42px,4vw,52px) !important; max-width:100% !important; }
+            .brutti-live-catalog .catalogue-coming__lead { font-size:15px; }
+            .brutti-live-catalog .brutti-preview-heading h3 { font-size:20px; }
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-product-heading h4,
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-price strong { font-size:14px; }
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-category,
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-availability,
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-price-label { font-size:10px; }
+          }
           @media(min-width:1100px) {
-            .brutti-live-catalog .catalogue-coming__intro h2 { font-size:clamp(68px,5.2vw,76px) !important; max-width:100% !important; }
-            .brutti-live-catalog .catalogue-coming__lead { font-size:17px; }
-            .brutti-live-catalog .brutti-preview-heading h3 { font-size:25px; }
             .brutti-preview-card .brutti-preview-info { padding:18px 16px 20px; }
-            .brutti-preview-card .brutti-preview-product-heading h4,
-            .brutti-preview-card .brutti-preview-price strong { font-size:15px; }
-            .brutti-preview-card .brutti-preview-category,
-            .brutti-preview-card .brutti-preview-availability,
-            .brutti-preview-card .brutti-preview-price-label { font-size:11px; }
           }
           @media(prefers-reduced-motion:reduce) { .brutti-preview-card,.brutti-preview-photo img,.brutti-preview-eye { transition:none; } .brutti-preview-card:hover,.brutti-preview-card:hover .brutti-preview-photo img { transform:none; } }
         `}</style>
