@@ -146,29 +146,34 @@
   }
 }
 
-/* Phone-only contact cards: enlarge location labels, names and addresses for
-   both Workshop and Shared Showroom while keeping the desktop layout intact. */
-@media (max-width: 620px) {
+/* Final mobile contact typography: compact, readable and consistent.
+   Remove the former enlarged typography override; retain card/image alignment. */
+@media (max-width: 700px) {
   html body main #contact.contact .location-card__content > span {
-    font-size: 12px !important;
-    font-weight: 760 !important;
+    font-size: 9px !important;
+    font-weight: 750 !important;
     line-height: 1.2 !important;
-    letter-spacing: .15em !important;
+    letter-spacing: .12em !important;
   }
 
   html body main #contact.contact .location-card__content h3 {
-    margin: 11px 0 12px !important;
-    font-size: 21px !important;
+    margin: 5px 0 4px !important;
+    font-size: 16px !important;
     font-weight: 650 !important;
-    line-height: 1.12 !important;
+    line-height: 1.2 !important;
     letter-spacing: -.025em !important;
   }
 
   html body main #contact.contact .location-card__content p {
     margin: 0 !important;
-    font-size: 15.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.52 !important;
+    font-size: 12px !important;
+    font-weight: 450 !important;
+    line-height: 1.35 !important;
+  }
+
+  html body main #contact.contact .location-card__map {
+    height: 96px !important;
+    min-height: 96px !important;
   }
 }
 
