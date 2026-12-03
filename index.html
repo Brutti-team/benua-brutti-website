@@ -354,11 +354,37 @@
           max-width: 34px !important;
           max-height: 34px !important;
         }
+        /* Keep all social badges centered in the same row, even on touch devices. */
+        html body .footer .footer__social-links > a:nth-child(n) {
+          position: relative !important;
+          display: grid !important;
+          place-items: center !important;
+          align-self: center !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          transform: none !important;
+        }
+        html body .footer .footer__social-links > a[href*="instagram.com"] {
+          overflow: hidden !important;
+          background: none !important;
+        }
         html body .footer .footer__social-links > a[href*="instagram.com"] img {
-          width: 32px !important;
-          height: 32px !important;
-          max-width: 32px !important;
-          max-height: 32px !important;
+          position: absolute !important;
+          inset: 50% auto auto 50% !important;
+          display: block !important;
+          width: 39px !important;
+          height: 39px !important;
+          min-width: 39px !important;
+          min-height: 39px !important;
+          max-width: none !important;
+          max-height: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border: 0 !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          transform: translate(-50%, -50%) !important;
+          border-radius: 0 !important;
         }
         html body .footer .footer__backtop {
           margin: 12px 0 0 !important;
