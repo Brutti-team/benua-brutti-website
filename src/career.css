@@ -4163,6 +4163,11 @@
   color: #a8613c !important;
   -webkit-text-fill-color: #a8613c !important;
   background: none !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: .96em !important;
+  letter-spacing: -.035em !important;
 }
 #career.career-teaser .career-teaser__meta { position: relative; z-index: 1; }
 #career.career-teaser .career-teaser__panel-head h3 {
