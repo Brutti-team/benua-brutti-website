@@ -40,7 +40,7 @@ export default function CareerTeaser() {
           className="career-teaser__copy"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="career-teaser__meta">
@@ -55,7 +55,7 @@ export default function CareerTeaser() {
               style={{ display: 'inline-block', maxWidth: '100%' }}
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               Build things that
@@ -65,7 +65,7 @@ export default function CareerTeaser() {
               style={{ display: 'inline-block', maxWidth: '100%' }}
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               matter with us.
@@ -77,7 +77,7 @@ export default function CareerTeaser() {
           className="career-teaser__panel"
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
+          viewport={{ once: false, amount: 0.12 }}
           transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="career-teaser__panel-head">
@@ -97,7 +97,7 @@ export default function CareerTeaser() {
                 href="/career/"
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
+                viewport={{ once: false, amount: 0.18 }}
                 transition={{
                   duration: reduceMotion ? 0 : 0.48,
                   delay: reduceMotion ? 0 : index * 0.065,
