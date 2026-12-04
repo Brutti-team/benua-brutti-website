@@ -4,10 +4,10 @@ import '../career.css'
 
 const roles = [
   {
-    label: 'Internship',
-    eyebrow: 'Learn by making',
-    meta: 'Students & fresh talent',
-    icon: GraduationCap,
+    label: 'Artisan',
+    eyebrow: 'Craft with character',
+    meta: 'Hands-on making',
+    icon: Hammer,
   },
   {
     label: 'Machinist',
@@ -22,10 +22,10 @@ const roles = [
     icon: Cog,
   },
   {
-    label: 'Artisan',
-    eyebrow: 'Craft with character',
-    meta: 'Hands-on making',
-    icon: Hammer,
+    label: 'Internship',
+    eyebrow: 'Learn by making',
+    meta: 'Students & fresh talent',
+    icon: GraduationCap,
   },
 ]
 
