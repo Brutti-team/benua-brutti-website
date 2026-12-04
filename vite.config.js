@@ -214,7 +214,30 @@ function bruttiResponsiveHero() {
   }
 }
 
+// Restore the narrow Machinist photo once before serving/building the site.
+// Use the existing Sharp dependency, preserve the source and original framing.
+function bruttiMachinistPhoto() {
+  return {
+    name: 'brutti-machinist-photo',
+    async configResolved(config) {
+      const folder = join(config.publicDir, 'assets', 'career-roles')
+      const source = join(folder, 'machinist-work.webp')
+      const output = join(folder, 'machinist-work-restored.webp')
+      try {
+        await sharp(source)
+          .resize({ width: 654, kernel: sharp.kernel.lanczos3 })
+          .sharpen({ sigma: 1.4, m1: 0.6, m2: 3.2, x1: 2, y2: 15, y3: 15 })
+          .webp({ quality: 95 })
+          .toFile(output)
+      } catch (error) {
+        console.warn('Machinist image restoration fallback: ' + error.message)
+        await copyFile(source, output)
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero()],
+  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero(), bruttiMachinistPhoto()],
   base: '/',
 })
