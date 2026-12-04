@@ -197,7 +197,7 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            Furniture with<br />a <em>second life.</em>
+            Brutti<sup style={{ fontSize: '0.28em', lineHeight: 0, verticalAlign: 'super', marginLeft: '0.12em' }}>™</sup><br />Sdn Bhd
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}
