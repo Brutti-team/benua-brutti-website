@@ -1,0 +1,30 @@
+/* Persistent current-section indicator, independent of hover. */
+html body .nav .nav__links > a {
+  position:relative !important;
+}
+html body .nav .nav__links > a::after {
+  content:'' !important;
+  display:block !important;
+  position:absolute !important;
+  inset:auto 10px 2px 10px !important;
+  width:auto !important;
+  height:2px !important;
+  border-radius:999px;
+  background:currentColor !important;
+  opacity:0;
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .22s ease, opacity .22s ease;
+  pointer-events:none;
+}
+html body .nav .nav__links > a.is-current::after,
+html body .nav .nav__links > a[aria-current]::after {
+  opacity:1;
+  transform:scaleX(1);
+}
+html body .nav .nav__links > a.is-current {
+  opacity:1 !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html body .nav .nav__links > a::after { transition:none; }
+}

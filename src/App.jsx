@@ -49,12 +49,16 @@ function App() {
       frame = null
       const marker = Math.min(window.innerHeight * 0.38, 320)
       let current = 'home'
+      let closestTop = -Infinity
 
       trackedIds.forEach((id) => {
         const section = getLandingSection(id)
-        if (!section) return
+        if (!section || section.getClientRects().length === 0) return
         const rect = section.getBoundingClientRect()
-        if (rect.top <= marker) current = id
+        if (rect.top <= marker && rect.top >= closestTop) {
+          closestTop = rect.top
+          current = id
+        }
       })
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
@@ -124,6 +128,8 @@ function App() {
             <a
               key={item.id}
               href={item.href}
+              className={activeSection === item.id ? 'is-current' : undefined}
+              aria-current={activeSection === item.id ? (item.id === 'home' ? 'page' : 'location') : undefined}
               onClick={(event) => openNavItem(event, item)}
             >
               {item.label}

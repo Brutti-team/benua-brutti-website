@@ -211,3 +211,10 @@ body.static-page img { display: block; max-width: 100%; }
   .sp-grid-3 { grid-template-columns: 1fr; }
   .sp-card, .sp-contact-card { padding: 26px; }
 }
+
+/* Keep the current route visibly marked in the static page navigation. */
+.sp-nav__links a[aria-current='page'] {
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:6px;
+}

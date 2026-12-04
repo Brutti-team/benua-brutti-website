@@ -49,6 +49,7 @@ import './contact-phone-size.css'
 import './impact-report-mobile-book.css'
 import './mobile-nav-saas.css'
 import './mobile-wwb-image-fit.css'
+import './nav-active-indicator.css'
 
 const ImpactReportPage = lazy(() => import('./components/ImpactReportPage.jsx'))
 
