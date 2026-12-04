@@ -4371,17 +4371,3 @@
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
   mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
 }
-/* The Machinist source is unusually narrow; use a wider portrait window
-   with a short edge fade rather than zooming it to the entire landscape card. */
-#career.career-teaser .career-role-preview[data-career-role="machinist"]::before {
-  inset:0 0 auto 0 !important;
-  margin-inline:auto !important;
-  width:78% !important;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%),linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%) !important;
-  -webkit-mask-composite:source-in !important;
-  mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%),linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%) !important;
-  mask-composite:intersect !important;
-}
-@media (max-width:700px) {
-  #career.career-teaser .career-role-preview[data-career-role="machinist"]::before { width:100% !important; }
-}
