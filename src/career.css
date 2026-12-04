@@ -4384,3 +4384,19 @@
   background-position:center 64% !important;
   filter:brightness(1.14) contrast(.91) saturate(1.02) !important;
 }
+
+/* Compact desktop career cards — preserve square photo framing. */
+@media (min-width:1051px) {
+  #career.career-teaser .career-teaser__panel {
+    width:88% !important;
+    max-width:1100px !important;
+    margin-inline:auto !important;
+  }
+  #career.career-teaser .career-role-preview[data-career-role],
+  #career.career-teaser .career-role-preview[data-career-role]:hover,
+  #career.career-teaser .career-role-preview[data-career-role]:focus-visible {
+    aspect-ratio:1 / 1 !important;
+    min-height:0 !important;
+    padding:14px !important;
+  }
+}
