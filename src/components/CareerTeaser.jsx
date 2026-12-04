@@ -18,7 +18,7 @@ const roles = [
   {
     label: 'Operator',
     eyebrow: 'Production support',
-    meta: 'Machine operation & workflow',
+    meta: 'Machine operation',
     icon: Cog,
   },
   {
