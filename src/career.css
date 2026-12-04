@@ -4378,3 +4378,8 @@
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.92) 76%,rgba(0,0,0,.32) 87%,transparent 95%) !important;
   mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.92) 76%,rgba(0,0,0,.32) 87%,transparent 95%) !important;
 }
+
+/* Artisan photo: balance exposure with the other workshop photos. */
+#career.career-teaser .career-role-preview[data-career-role="artisan"]::before {
+  filter:brightness(1.22) contrast(1.04) saturate(1.03) !important;
+}
