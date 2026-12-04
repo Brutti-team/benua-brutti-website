@@ -4378,7 +4378,9 @@
   mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.92) 76%,rgba(0,0,0,.32) 87%,transparent 95%) !important;
 }
 
-/* Artisan photo: balance exposure with the other workshop photos. */
+/* Artisan photo: slightly closer framing while preserving the card fade and exposure. */
 #career.career-teaser .career-role-preview[data-career-role="artisan"]::before {
+  background-size:120% auto !important;
+  background-position:center 64% !important;
   filter:brightness(1.08) contrast(1.01) saturate(1.02) !important;
 }
