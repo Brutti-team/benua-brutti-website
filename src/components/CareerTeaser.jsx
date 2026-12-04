@@ -51,9 +51,25 @@ export default function CareerTeaser() {
           </div>
 
           <h2 id="career-teaser-title">
-            Build things that
+            <motion.span
+              style={{ display: 'inline-block', maxWidth: '100%' }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Build things that
+            </motion.span>
             <br />
-            <em>matter with us.</em>
+            <motion.em
+              style={{ display: 'inline-block', maxWidth: '100%' }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              matter with us.
+            </motion.em>
           </h2>
         </motion.div>
 
