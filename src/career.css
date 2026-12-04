@@ -4293,14 +4293,14 @@
   content:'' !important;
   position:absolute !important;
   inset:0 0 0 auto !important;
-  width:43% !important;
+  width:48% !important;
   height:100% !important;
   max-width:none !important;
   background:var(--career-role-photo) center center / cover no-repeat !important;
   opacity:1 !important;
   filter:none !important;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 100%) !important;
-  mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 100%) !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.92) 18%,#000 100%) !important;
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.92) 18%,#000 100%) !important;
   border-radius:0 !important;
   transform:none !important;
   pointer-events:none;
@@ -4313,7 +4313,7 @@
 #career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__copy,.career-role-preview__icon,.career-role-preview__arrow-wrap) { position:relative; z-index:1; }
 #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy {
   align-self:end !important;
-  max-width:57% !important;
+  max-width:52% !important;
   min-width:0 !important;
   padding:5px 0 2px !important;
 }
@@ -4325,7 +4325,7 @@
   white-space:normal !important;
   text-shadow:0 1px 5px rgba(6,39,26,.85);
 }
-#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy small { font-size:9px !important; letter-spacing:.055em !important; }
+#career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy small { display:none !important; }
 #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy strong { font-size:19px !important; }
 #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy > span { font-size:12px !important; line-height:1.4 !important; }
 #career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__icon,.career-role-preview__arrow-wrap) {
@@ -4353,5 +4353,6 @@
     padding:14px !important;
     gap:10px !important;
   }
-  #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy { max-width:62% !important; }
+  #career.career-teaser .career-role-preview[data-career-role]::before { width:50% !important; }
+  #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__copy { max-width:56% !important; }
 }
