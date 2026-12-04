@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, BriefcaseBusiness, Cog, Hammer, GraduationCap } from 'lucide-react'
 import '../career.css'
 
@@ -30,6 +30,7 @@ const roles = [
 ]
 
 export default function CareerTeaser() {
+  const reduceMotion = useReducedMotion()
   return (
     <section id="career" className="career-teaser section-pad" aria-labelledby="career-teaser-title">
       <div className="career-teaser__ambient" aria-hidden="true" />
@@ -37,10 +38,10 @@ export default function CareerTeaser() {
       <div className="page-shell career-teaser__shell">
         <motion.div
           className="career-teaser__copy"
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.28 }}
-          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="career-teaser__meta">
             <span className="career-teaser__eyebrow">
@@ -58,10 +59,10 @@ export default function CareerTeaser() {
 
         <motion.div
           className="career-teaser__panel"
-          initial={{ opacity: 0, y: 26 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.22 }}
-          transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="career-teaser__panel-head">
             <div>
@@ -78,15 +79,14 @@ export default function CareerTeaser() {
                 className="career-role-preview"
                 data-career-role={label.toLowerCase()}
                 href="/career/"
-                initial={{ opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
+                viewport={{ once: true, amount: 0.18 }}
                 transition={{
-                  duration: 0.52,
-                  delay: 0.12 + index * 0.07,
+                  duration: reduceMotion ? 0 : 0.48,
+                  delay: reduceMotion ? 0 : index * 0.065,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ x: 3 }}
               >
                 <span className="career-role-preview__icon"><Icon size={19} /></span>
                 <span className="career-role-preview__copy">

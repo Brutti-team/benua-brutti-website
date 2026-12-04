@@ -4406,3 +4406,37 @@
     gap:12px !important;
   }
 }
+
+/* Career teaser — restrained interactive motion, independent of photo framing. */
+@media (prefers-reduced-motion:no-preference) {
+  #career.career-teaser .career-role-preview[data-career-role] {
+    transition:translate .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease !important;
+  }
+  #career.career-teaser .career-role-preview[data-career-role]::before {
+    transition:scale .55s cubic-bezier(.22,1,.36,1) !important;
+    transform-origin:center center !important;
+  }
+  #career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__icon,.career-role-preview__arrow-wrap) {
+    transition:translate .28s ease, background-color .28s ease, border-color .28s ease !important;
+  }
+  #career.career-teaser .career-teaser__view-all {
+    transition:translate .28s ease, box-shadow .28s ease !important;
+  }
+  #career.career-teaser .career-teaser__view-all svg { transition:translate .28s ease !important; }
+  @media (hover:hover) and (pointer:fine) {
+    #career.career-teaser .career-role-preview[data-career-role]:hover {
+      translate:0 -4px;
+      box-shadow:0 14px 28px rgba(18,61,46,.22) !important;
+      border-color:rgba(22,93,72,.8) !important;
+    }
+    #career.career-teaser .career-role-preview[data-career-role]:hover::before { scale:1.025; }
+    #career.career-teaser .career-role-preview[data-career-role]:hover .career-role-preview__arrow-wrap {
+      translate:2px -2px;
+      background:rgba(15,65,48,.9) !important;
+      border-color:rgba(255,255,255,.6) !important;
+    }
+    #career.career-teaser .career-teaser__view-all:hover { translate:0 -2px; }
+    #career.career-teaser .career-teaser__view-all:hover svg { translate:2px -2px; }
+  }
+  #career.career-teaser .career-role-preview[data-career-role]:active { translate:0 1px; }
+}
