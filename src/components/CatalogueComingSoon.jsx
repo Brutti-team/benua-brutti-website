@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useInView } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
@@ -304,6 +305,10 @@ function ProductCarousel({ products, categoryNames }) {
 }
 
 export default function CatalogueComingSoon() {
+  const titleRef = useRef(null)
+  const previewRef = useRef(null)
+  const titleInView = useInView(titleRef, { once: false, amount: 0.25 })
+  const previewInView = useInView(previewRef, { once: false, amount: 'some' })
   const [products, setProducts] = useState([])
   const [categoryNames, setCategoryNames] = useState({})
   const [state, setState] = useState('loading')
@@ -361,10 +366,10 @@ export default function CatalogueComingSoon() {
         <div className="page-shell catalogue-coming__shell">
           <div className="catalogue-coming__intro">
             <p className="eyebrow catalogue-coming__eyebrow">Brutti Catalog</p>
-            <h2 id="catalogue-coming-title">Explore our <em>collection.</em></h2>
+            <h2 id="catalogue-coming-title" ref={titleRef} className={titleInView ? 'collection-title-in-view' : undefined}>Explore our <em>collection.</em></h2>
             <p className="catalogue-coming__lead">Discover thoughtfully crafted furniture from Brutti, designed for everyday living.</p>
           </div>
-          <div className="brutti-preview-wrap">
+          <div ref={previewRef} className={'brutti-preview-wrap' + (previewInView ? ' collection-preview-in-view' : '')}>
             <div className="brutti-preview-heading">
               <h3>Discover our furniture</h3>
               <a className="brutti-preview-link" href={catalogUrl}>View full catalog <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -381,7 +386,48 @@ export default function CatalogueComingSoon() {
           .brutti-live-catalog .catalogue-coming__intro { width:min(100%, 960px); margin-bottom:12px; }
           @media(min-width:741px) { .brutti-live-catalog .catalogue-coming__intro .catalogue-coming__lead { max-width:100%; } }
           .brutti-live-catalog .catalogue-coming__intro h2 em { animation:none !important; background:none !important; color:#a8613c !important; }
-          .brutti-live-catalog .catalogue-coming__intro h2 em::after { display:none; }
+          /* Collection underline: a copper accent that draws again on re-entry. */
+          .brutti-live-catalog #catalogue-coming-title em::after {
+            display:block !important;
+            content:'';
+            position:absolute;
+            left:2%;
+            right:2%;
+            bottom:-3px;
+            height:2px;
+            border-radius:999px;
+            background:linear-gradient(90deg,#a8613c 0%,#c89470 76%,rgba(168,97,60,.45) 100%);
+            transform-origin:left center;
+            transform:scaleX(1);
+            opacity:.88;
+            animation:none !important;
+            pointer-events:none;
+          }
+          @keyframes bruttiCollectionDraw {
+            from { transform:scaleX(0); opacity:0; }
+            to { transform:scaleX(1); opacity:.88; }
+          }
+          @keyframes bruttiCollectionReveal {
+            from { opacity:0; translate:0 9px; }
+            to { opacity:1; translate:0 0; }
+          }
+          @media (prefers-reduced-motion:no-preference) {
+            .brutti-live-catalog #catalogue-coming-title.collection-title-in-view { animation:bruttiCollectionReveal .52s cubic-bezier(.22,1,.36,1) both !important; }
+            .brutti-live-catalog #catalogue-coming-title.collection-title-in-view em::after { animation:bruttiCollectionDraw .95s .16s cubic-bezier(.22,1,.36,1) both !important; }
+            .brutti-live-catalog .collection-preview-in-view .brutti-preview-heading { animation:bruttiCollectionReveal .4s ease-out both; }
+            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card { animation:bruttiCollectionReveal .48s cubic-bezier(.22,1,.36,1) both; }
+            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+2) { animation-delay:.055s; }
+            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+3) { animation-delay:.11s; }
+            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+4) { animation-delay:.165s; }
+          }
+          @media (prefers-reduced-motion:reduce) {
+            .brutti-live-catalog #catalogue-coming-title em::after { transform:none !important; opacity:.88; }
+          }
+          @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+            .brutti-live-catalog .brutti-preview-card .brutti-preview-eye { transition:background .22s,color .22s,translate .25s ease,box-shadow .25s ease; }
+            .brutti-live-catalog .brutti-preview-card:hover .brutti-preview-eye { translate:0 -2px; box-shadow:0 5px 15px rgba(24,61,45,.22); }
+            .brutti-live-catalog .brutti-preview-card:hover { box-shadow:0 13px 25px rgba(24,61,45,.15); }
+          }
           .brutti-preview-wrap { width:min(100%,960px); margin:0 auto; }
           .brutti-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 22px; }
           .brutti-preview-heading h3 { margin:0; font-size:clamp(17px,2vw,23px); color:#183d2d; font-weight:600; letter-spacing:-.025em; }
