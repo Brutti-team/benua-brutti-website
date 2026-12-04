@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, BriefcaseBusiness, Cog, Hammer, GraduationCap } from 'lucide-react'
 import '../career.css'
@@ -31,6 +32,7 @@ const roles = [
 
 export default function CareerTeaser() {
   const reduceMotion = useReducedMotion()
+  const [photoCycles, setPhotoCycles] = useState({})
   return (
     <section id="career" className="career-teaser section-pad" aria-labelledby="career-teaser-title">
       <div className="career-teaser__ambient" aria-hidden="true" />
@@ -92,12 +94,15 @@ export default function CareerTeaser() {
             {roles.map(({ label, eyebrow, meta, icon: Icon }, index) => (
               <motion.a
                 key={label}
-                className="career-role-preview"
+                className={`career-role-preview${photoCycles[label] ? (photoCycles[label] % 2 ? ' career-photo-motion-a' : ' career-photo-motion-b') : ''}`}
                 data-career-role={label.toLowerCase()}
                 href="/career/"
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.18 }}
+                onViewportEnter={() => {
+                  if (!reduceMotion) setPhotoCycles(previous => ({ ...previous, [label]: (previous[label] || 0) + 1 }))
+                }}
                 transition={{
                   duration: reduceMotion ? 0 : 0.48,
                   delay: reduceMotion ? 0 : index * 0.065,

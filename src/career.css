@@ -4449,3 +4449,21 @@
   }
   #career.career-teaser .career-role-preview[data-career-role]:active { translate:0 1px; }
 }
+
+/* Automatic photo motion on viewport entry, without requiring hover. */
+@keyframes careerPhotoDriftA {
+  0%,100% { scale:1; }
+  48% { scale:1.065; }
+}
+@keyframes careerPhotoDriftB {
+  0%,100% { scale:1; }
+  48% { scale:1.065; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #career.career-teaser .career-role-preview[data-career-role].career-photo-motion-a::before {
+    animation:careerPhotoDriftA 3.6s .2s ease-in-out 1 !important;
+  }
+  #career.career-teaser .career-role-preview[data-career-role].career-photo-motion-b::before {
+    animation:careerPhotoDriftB 3.6s .2s ease-in-out 1 !important;
+  }
+}
