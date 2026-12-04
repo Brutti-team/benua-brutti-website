@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useInView } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Eye, Package, Pause, Play, X } from 'lucide-react'
 import ImpactReportTeaser from './ImpactReportTeaser.jsx'
 import CareerTeaser from './CareerTeaser.jsx'
@@ -304,11 +303,34 @@ function ProductCarousel({ products, categoryNames }) {
   )
 }
 
+// Replay on each new viewport entry without remounting the product carousel.
+function useCollectionReplay(ref, enterAt = 0.3, exitAt = 0.15) {
+  const [cycle, setCycle] = useState(0)
+  useEffect(() => {
+    const element = ref.current
+    if (!element || typeof IntersectionObserver === 'undefined') return
+    let armed = true
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const ratio = entry.intersectionRatio
+        if (!entry.isIntersecting || ratio <= exitAt) armed = true
+        if (entry.isIntersecting && ratio >= enterAt && armed) {
+          armed = false
+          setCycle(value => value + 1)
+        }
+      }
+    }, { threshold: [0, exitAt, enterAt, 1] })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, enterAt, exitAt])
+  return cycle === 0 ? '' : cycle % 2 === 1 ? ' collection-replay-a' : ' collection-replay-b'
+}
+
 export default function CatalogueComingSoon() {
   const titleRef = useRef(null)
   const previewRef = useRef(null)
-  const titleInView = useInView(titleRef, { once: false, amount: 0.25 })
-  const previewInView = useInView(previewRef, { once: false, amount: 'some' })
+  const titleReplay = useCollectionReplay(titleRef, 0.3, 0.15)
+  const previewReplay = useCollectionReplay(previewRef, 0.25, 0.12)
   const [products, setProducts] = useState([])
   const [categoryNames, setCategoryNames] = useState({})
   const [state, setState] = useState('loading')
@@ -364,12 +386,12 @@ export default function CatalogueComingSoon() {
         <div className="catalogue-coming__ambient catalogue-coming__ambient--one" aria-hidden="true" />
         <div className="catalogue-coming__ambient catalogue-coming__ambient--two" aria-hidden="true" />
         <div className="page-shell catalogue-coming__shell">
-          <div className="catalogue-coming__intro">
+          <div ref={titleRef} className="catalogue-coming__intro">
             <p className="eyebrow catalogue-coming__eyebrow">Brutti Catalog</p>
-            <h2 id="catalogue-coming-title" ref={titleRef} className={titleInView ? 'collection-title-in-view' : undefined}>Explore our <em>collection.</em></h2>
+            <h2 id="catalogue-coming-title" className={titleReplay.trim()}>Explore our <em>collection.</em></h2>
             <p className="catalogue-coming__lead">Discover thoughtfully crafted furniture from Brutti, designed for everyday living.</p>
           </div>
-          <div ref={previewRef} className={'brutti-preview-wrap' + (previewInView ? ' collection-preview-in-view' : '')}>
+          <div ref={previewRef} className={'brutti-preview-wrap' + previewReplay}>
             <div className="brutti-preview-heading">
               <h3>Discover our furniture</h3>
               <a className="brutti-preview-link" href={catalogUrl}>View full catalog <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -411,14 +433,25 @@ export default function CatalogueComingSoon() {
             from { opacity:0; translate:0 9px; }
             to { opacity:1; translate:0 0; }
           }
+          /* Alternating keyframe names explicitly restart even after a rapid scroll. */
+          @keyframes bruttiCollectionDrawAgain {
+            from { transform:scaleX(0); opacity:0; }
+            to { transform:scaleX(1); opacity:.88; }
+          }
+          @keyframes bruttiCollectionRevealAgain {
+            from { opacity:0; translate:0 9px; }
+            to { opacity:1; translate:0 0; }
+          }
           @media (prefers-reduced-motion:no-preference) {
-            .brutti-live-catalog #catalogue-coming-title.collection-title-in-view { animation:bruttiCollectionReveal .52s cubic-bezier(.22,1,.36,1) both !important; }
-            .brutti-live-catalog #catalogue-coming-title.collection-title-in-view em::after { animation:bruttiCollectionDraw .95s .16s cubic-bezier(.22,1,.36,1) both !important; }
-            .brutti-live-catalog .collection-preview-in-view .brutti-preview-heading { animation:bruttiCollectionReveal .4s ease-out both; }
-            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card { animation:bruttiCollectionReveal .48s cubic-bezier(.22,1,.36,1) both; }
-            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+2) { animation-delay:.055s; }
-            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+3) { animation-delay:.11s; }
-            .brutti-live-catalog .collection-preview-in-view .brutti-preview-track > .brutti-preview-card:nth-child(4n+4) { animation-delay:.165s; }
+            .brutti-live-catalog .collection-replay-a { --collection-reveal:bruttiCollectionReveal; --collection-draw:bruttiCollectionDraw; }
+            .brutti-live-catalog .collection-replay-b { --collection-reveal:bruttiCollectionRevealAgain; --collection-draw:bruttiCollectionDrawAgain; }
+            .brutti-live-catalog #catalogue-coming-title:is(.collection-replay-a,.collection-replay-b) { animation:var(--collection-reveal) .52s cubic-bezier(.22,1,.36,1) both !important; }
+            .brutti-live-catalog #catalogue-coming-title:is(.collection-replay-a,.collection-replay-b) em::after { animation:var(--collection-draw) .95s .16s cubic-bezier(.22,1,.36,1) both !important; }
+            .brutti-live-catalog .brutti-preview-wrap:is(.collection-replay-a,.collection-replay-b) .brutti-preview-heading { animation:var(--collection-reveal) .4s ease-out both !important; }
+            .brutti-live-catalog .brutti-preview-wrap:is(.collection-replay-a,.collection-replay-b) .brutti-preview-track > .brutti-preview-card { animation:var(--collection-reveal) .48s cubic-bezier(.22,1,.36,1) both !important; }
+            .brutti-live-catalog .brutti-preview-wrap:is(.collection-replay-a,.collection-replay-b) .brutti-preview-track > .brutti-preview-card:nth-child(4n+2) { animation-delay:.055s !important; }
+            .brutti-live-catalog .brutti-preview-wrap:is(.collection-replay-a,.collection-replay-b) .brutti-preview-track > .brutti-preview-card:nth-child(4n+3) { animation-delay:.11s !important; }
+            .brutti-live-catalog .brutti-preview-wrap:is(.collection-replay-a,.collection-replay-b) .brutti-preview-track > .brutti-preview-card:nth-child(4n+4) { animation-delay:.165s !important; }
           }
           @media (prefers-reduced-motion:reduce) {
             .brutti-live-catalog #catalogue-coming-title em::after { transform:none !important; opacity:.88; }
