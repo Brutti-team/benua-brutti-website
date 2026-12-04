@@ -4307,7 +4307,7 @@
   z-index:-1 !important;
 }
 #career.career-teaser .career-role-preview[data-career-role="internship"] { --career-role-photo:url('/assets/career-roles/internship-work.webp?v=hd'); --career-photo-focus:49%; }
-#career.career-teaser .career-role-preview[data-career-role="machinist"] { --career-role-photo:url('/assets/career-roles/machinist-work.webp?v=hd'); --career-photo-focus:63%; }
+#career.career-teaser .career-role-preview[data-career-role="machinist"] { --career-role-photo:url('/assets/career-roles/machinist-work.webp?v=hd'); --career-photo-focus:51%; }
 #career.career-teaser .career-role-preview[data-career-role="operator"] { --career-role-photo:url('/assets/career-roles/operator-work.webp?v=hd'); --career-photo-focus:49%; }
 #career.career-teaser .career-role-preview[data-career-role="artisan"] { --career-role-photo:url('/assets/career-roles/artisan-work.webp?v=hd'); --career-photo-focus:71%; }
 #career.career-teaser .career-role-preview[data-career-role] :is(.career-role-preview__copy,.career-role-preview__icon,.career-role-preview__arrow-wrap) { position:relative; z-index:1; }
@@ -4370,4 +4370,11 @@
   height:100% !important;
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
   mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
+}
+/* Machinist: keep the head and hands in the same full-bleed frame.
+   Modest tonal correction only; the source is a narrow 327px image. */
+#career.career-teaser .career-role-preview[data-career-role="machinist"]::before {
+  filter:contrast(1.07) saturate(1.04) !important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.92) 76%,rgba(0,0,0,.32) 87%,transparent 95%) !important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.92) 76%,rgba(0,0,0,.32) 87%,transparent 95%) !important;
 }
