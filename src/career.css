@@ -4364,9 +4364,8 @@
   #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__arrow-wrap { align-self:start !important; margin-bottom:0 !important; }
 }
 
-/* Frame the three portrait photos around both the worker and the work surface.
-   Keep the existing Artisan treatment and card dimensions. */
-#career.career-teaser .career-role-preview:is([data-career-role="internship"],[data-career-role="machinist"],[data-career-role="operator"])::before {
+/* Use the same full-height photo and bottom fade across the career cards. */
+#career.career-teaser .career-role-preview:is([data-career-role="internship"],[data-career-role="machinist"],[data-career-role="operator"],[data-career-role="artisan"])::before {
   height:100% !important;
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
   mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.85) 78%,transparent 94%) !important;
@@ -4381,5 +4380,5 @@
 
 /* Artisan photo: balance exposure with the other workshop photos. */
 #career.career-teaser .career-role-preview[data-career-role="artisan"]::before {
-  filter:brightness(1.22) contrast(1.04) saturate(1.03) !important;
+  filter:brightness(1.08) contrast(1.01) saturate(1.02) !important;
 }
