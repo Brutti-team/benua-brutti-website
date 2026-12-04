@@ -4382,5 +4382,5 @@
 #career.career-teaser .career-role-preview[data-career-role="artisan"]::before {
   background-size:120% auto !important;
   background-position:center 64% !important;
-  filter:brightness(1.08) contrast(1.01) saturate(1.02) !important;
+  filter:brightness(1.14) contrast(.91) saturate(1.02) !important;
 }
