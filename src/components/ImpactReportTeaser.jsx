@@ -66,7 +66,7 @@ export default function ImpactReportTeaser() {
             viewport={{ once: false, amount: 0.65 }}
             transition={{ duration: 0.76, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
-            Explore how Benua Brutti gives recovered pallet wood a second life,
+            Explore how Brutti™ Sdn Bhd gives recovered pallet wood a second life,
             the work behind the numbers, and the people and ideas shaping our journey.
           </motion.p>
 
