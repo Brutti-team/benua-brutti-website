@@ -227,7 +227,7 @@ function BruttiSite() {
       const palletCard = impactStats[0]
       if (palletCard && !palletCard.querySelector('.impact-stat__visual--pallet')) {
         const palletImage = document.createElement('img')
-        palletImage.src = asset('pallet-web.jpg')
+        palletImage.src = asset('pallet.webp')
         palletImage.alt = 'Recovered pallet wood'
         palletImage.className = 'impact-stat__visual impact-stat__visual--pallet'
         palletImage.loading = 'lazy'
