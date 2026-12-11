@@ -65,16 +65,16 @@ function backHome() {
 }
 
 export default function CareerPage() {
-  const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Benua%20Brutti'
+  const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
 
   return (
     <main className="career-page">
       <header className="career-page__nav">
-        <button className="career-page__brand" onClick={backHome} aria-label="Back to Benua Brutti home">
+        <button className="career-page__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
           <img
             className="career-page__brand-logo brutti-logo-img"
             src={asset('logo-brutti-white.png')}
-            alt="Benua Brutti"
+            alt="Brutti™ Sdn Bhd"
             decoding="async"
           />
         </button>
@@ -241,11 +241,11 @@ export default function CareerPage() {
 
       <footer className="career-page__footer">
         <div className="career-page__footer-brand">
-          <button onClick={backHome} aria-label="Back to Benua Brutti home">
+          <button onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
             <img
               className="career-page__footer-logo brutti-logo-img"
               src={asset('logo-brutti-white.png')}
-              alt="Benua Brutti"
+              alt="Brutti™ Sdn Bhd"
               loading="lazy"
               decoding="async"
             />
@@ -253,7 +253,7 @@ export default function CareerPage() {
           <p>Furniture with a second life. · Crafted in Sabah.</p>
         </div>
         <div className="career-page__footer-meta">
-          <span>© {new Date().getFullYear()} Benua Brutti Sdn Bhd.</span>
+          <span>© {new Date().getFullYear()} Brutti™ Sdn Bhd.</span>
           <button className="career-page__footer-home" onClick={backHome}>
             Back to home <span aria-hidden="true">↑</span>
           </button>
