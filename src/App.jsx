@@ -113,11 +113,11 @@ function App() {
   return (
     <main>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-        <button className="brand" onClick={() => scrollToId('home')} aria-label="Benua Brutti home">
+        <button className="brand" onClick={() => scrollToId('home')} aria-label="Brutti™ Sdn Bhd home">
           <img
             className="brutti-logo-img"
             src={asset('logo-brutti-white.png')}
-            alt="Benua Brutti"
+            alt="Brutti™ Sdn Bhd"
             decoding="async"
             style={{ width: 92, height: 'auto', display: 'block', borderRadius: 4 }}
           />
@@ -174,7 +174,7 @@ function App() {
             src={import.meta.env.PROD ? asset('brutti-hero-1280.webp') : asset('brutti team.webp')}
             srcSet={import.meta.env.PROD ? [768, 1280, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
             sizes="100vw"
-            alt="Benua Brutti team"
+            alt="Brutti™ Sdn Bhd team"
             className="hero__image"
             loading="eager"
             decoding="async"
@@ -227,7 +227,7 @@ function App() {
           </Reveal>
           <Reveal delay={0.15} className="impact__copy">
             <p>
-              By upcycling pallet wood, Benua Brutti creates useful furniture while extending the life of materials that might otherwise go to waste.
+              By upcycling pallet wood, Brutti™ Sdn Bhd creates useful furniture while extending the life of materials that might otherwise go to waste.
             </p>
           </Reveal>
         </div>
@@ -328,7 +328,7 @@ function App() {
             >
               <img
                 src={asset('founders.jpg')}
-                alt="Benua Brutti founder and co-founder"
+                alt="Brutti™ Sdn Bhd founder and co-founder"
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"
@@ -390,12 +390,12 @@ function App() {
           <Reveal className="location-card">
             <div className="location-card__content">
               <span>01 · Workshop</span>
-              <h3>Benua Brutti</h3>
+              <h3>Brutti™ Sdn Bhd</h3>
               <p>Kilang 5,<br />Taman Industri Perabot<br />Kota Kinabalu Industrial Park (KKIP),<br />88450 Kota Kinabalu, Sabah.</p>
             </div>
             <div className="location-card__map">
               <iframe
-                title="Map location of Benua Brutti workshop"
+                title="Map location of Brutti™ Sdn Bhd workshop"
                 src="https://www.google.com/maps?q=Brutti%E2%84%A2+(Benua+Brutti+Sdn+Bhd)+Kilang+5+Taman+Industri+Perabot+KKIP+Kota+Kinabalu+Sabah&z=16&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -439,7 +439,7 @@ function App() {
         <div className="page-shell showroom">
           <motion.img
             src={asset('showroom-web.jpg')}
-            alt="Benua Brutti shared showroom"
+            alt="Brutti™ Sdn Bhd shared showroom"
             loading="lazy"
             decoding="async"
             fetchPriority="low"
@@ -458,7 +458,7 @@ function App() {
             <img
               className="brutti-logo-img"
               src={asset('logo-brutti-white.png')}
-              alt="Benua Brutti"
+              alt="Brutti™ Sdn Bhd"
               loading="lazy"
               decoding="async"
               style={{ width: 110, height: 'auto', marginBottom: 12, borderRadius: 4 }}
@@ -478,7 +478,7 @@ function App() {
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=hi@brutti.my"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Compose an email to Benua Brutti in Gmail"
+                aria-label="Compose an email to Brutti™ Sdn Bhd in Gmail"
               >
                 <span className="footer__email-icon" aria-hidden="true">
                   <img src={asset('gmail.png')} alt="" loading="lazy" decoding="async" />
@@ -495,7 +495,7 @@ function App() {
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=hr@brutti.my"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Compose an email to Benua Brutti HR in Gmail"
+                aria-label="Compose an email to Brutti™ Sdn Bhd HR in Gmail"
               >
                 <span className="footer__email-icon" aria-hidden="true">
                   <img src={asset('gmail.png')} alt="" loading="lazy" decoding="async" />
@@ -509,19 +509,19 @@ function App() {
             </div>
 
             <div className="footer__connect-bottom">
-              <div className="footer__social" aria-label="Benua Brutti social media">
+              <div className="footer__social" aria-label="Brutti™ Sdn Bhd social media">
                 <span className="footer__social-label">Follow Brutti</span>
                 <div className="footer__social-links">
-                  <a data-logo-applied="true" href="https://www.tiktok.com/@brutti.my?_r=1&_t=ZS-99FmWlcm2fQ" target="_blank" rel="noreferrer" aria-label="Benua Brutti on TikTok" title="TikTok">
+                  <a data-logo-applied="true" href="https://www.tiktok.com/@brutti.my?_r=1&_t=ZS-99FmWlcm2fQ" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on TikTok" title="TikTok">
                     <img className="footer__social-logo" src={asset('tiktok.jpg')} alt="TikTok logo" loading="lazy" decoding="async" />
                   </a>
-                  <a data-logo-applied="true" href="https://www.instagram.com/brutti.my?igsi=ZnU3dHVqOXRnZTJk" target="_blank" rel="noreferrer" aria-label="Benua Brutti on Instagram" title="Instagram">
+                  <a data-logo-applied="true" href="https://www.instagram.com/brutti.my?igsi=ZnU3dHVqOXRnZTJk" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Instagram" title="Instagram">
                     <img className="footer__social-logo" src={asset('ig.jpg')} alt="Instagram logo" loading="lazy" decoding="async" />
                   </a>
-                  <a data-logo-applied="true" href="https://www.facebook.com/share/1EfVN5HMJm/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Benua Brutti on Facebook" title="Facebook">
+                  <a data-logo-applied="true" href="https://www.facebook.com/share/1EfVN5HMJm/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Facebook" title="Facebook">
                     <img className="footer__social-logo" src={asset('fb.png')} alt="Facebook logo" loading="lazy" decoding="async" />
                   </a>
-                  <a data-logo-applied="true" href="https://www.threads.com/@brutti.my?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer" aria-label="Benua Brutti on Threads" title="Threads">
+                  <a data-logo-applied="true" href="https://www.threads.com/@brutti.my?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Threads" title="Threads">
                     <img className="footer__social-logo" src={asset('threads.png')} alt="Threads logo" loading="lazy" decoding="async" />
                   </a>
                 </div>
@@ -533,7 +533,7 @@ function App() {
             </div>
           </div>
         </div>
-        <div className="page-shell footer__bottom">© {new Date().getFullYear()} Benua Brutti. Crafted in Sabah.</div>
+        <div className="page-shell footer__bottom">© {new Date().getFullYear()} Brutti™ Sdn Bhd. Crafted in Sabah.</div>
       </footer>
     </main>
   )
