@@ -134,133 +134,106 @@ export default function CareerPage() {
         </div>
       </section>
 
-      <section id="why-us" className="career-page__why">
-        <div className="career-page__why-heading">
-          <p className="career-kicker">Why with us</p>
-          <h2>Do work that<br /><em>becomes real.</em></h2>
-        </div>
-        <div className="career-page__why-copy">
-          <p className="career-page__why-lead">
-            Brutti is a hands-on environment where ideas move from sketches and conversations into real furniture, spaces, systems and solutions.
-          </p>
-          <div className="career-page__why-points">
-            <span>01 · Learn through real projects</span>
-            <span>02 · Work across different disciplines</span>
-            <span>03 · Build useful things with visible impact</span>
+      <div className="recruitment">
+        <section id="why-us" className="recruitment__why" aria-labelledby="recruitment-why-title">
+          <figure className="recruitment__team">
+            <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
+            <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+          </figure>
+          <div className="recruitment__why-copy">
+            <span className="recruitment__eyebrow">01 / Why with us</span>
+            <h2 id="recruitment-why-title">Your work has <em>purpose.</em></h2>
+            <p>Brutti is a hands-on environment where ideas move from conversations into real projects. Bring your curiosity, learn alongside the team and see the results of your work.</p>
+            <div className="recruitment__reasons">
+              {[
+                { icon: Hammer, title: 'Real experience', text: 'Learn through practical projects.' },
+                { icon: Users, title: 'Different disciplines', text: 'Work alongside people with different skills.' },
+                { icon: Sparkles, title: 'Meaningful work', text: 'Make useful things with visible impact.' },
+              ].map(({ icon: Icon, title, text }) => (
+                <div key={title}><span className="recruitment__icon"><Icon size={19} aria-hidden="true" /></span><div><strong>{title}</strong><small>{text}</small></div></div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="culture" className="career-page__culture">
-        <div className="career-page__section-title">
-          <p className="career-kicker">Culture</p>
-          <h2>How we<br /><em>work together.</em></h2>
-        </div>
-        <div className="career-page__culture-grid">
-          {culture.map(({ title, description, icon: Icon }, index) => (
-            <article className="career-culture-card" key={title}>
-              <div className="career-culture-card__top">
-                <span>0{index + 1}</span>
-                <Icon size={20} />
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="achievement" className="career-page__achievement">
-        <div className="career-page__achievement-head">
-          <div>
-            <p className="career-kicker">Achievement</p>
-            <h2>Small steps.<br /><em>Real impact.</em></h2>
+        <section id="culture" className="recruitment__section" aria-labelledby="recruitment-culture-title">
+          <header className="recruitment__heading">
+            <div><span className="recruitment__eyebrow">02 / Our culture</span><h2 id="recruitment-culture-title">Good work starts <em>with people.</em></h2></div>
+            <p>Three values that shape the way we work, learn and build together.</p>
+          </header>
+          <div className="recruitment__culture-grid">
+            {culture.map(({ title, description, icon: Icon }, index) => (
+              <article className="recruitment__culture-card" key={title}>
+                <div className="recruitment__card-top"><span className="recruitment__icon"><Icon size={22} aria-hidden="true" /></span><small>0{index + 1}</small></div>
+                <h3>{title}</h3><p>{description}</p>
+              </article>
+            ))}
           </div>
-          <p>
-            Our work is rooted in extending the life of materials and turning what could become waste into something useful again.
-          </p>
-        </div>
-        <div className="career-page__achievement-grid">
-          {achievements.map((item, index) => (
-            <article className="career-achievement-card" key={item.label}>
-              <span>0{index + 1}</span>
-              <strong>{item.value}</strong>
-              <p>{item.label}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+        </section>
 
-      <section id="internship" className="career-page__internship">
-        <div className="career-page__internship-icon">
-          <GraduationCap size={26} />
-        </div>
-        <div className="career-page__internship-copy">
-          <p className="career-kicker">Internship programme</p>
-          <h2>Start by<br /><em>building with us.</em></h2>
-          <p>
-            Our internship programme is for students who want practical exposure beyond a classroom setting. Depending on current projects, interns may support workshop operations, content and creative work, business operations or digital initiatives.
-          </p>
-          <div className="career-page__internship-tags">
-            <span>Hands-on learning</span>
-            <span>Real project exposure</span>
-            <span>Multi-disciplinary team</span>
+        <section id="achievement" className="recruitment__impact" aria-label="Our collective impact">
+          <div><span className="recruitment__eyebrow">03 / Our impact</span><h2>Be part of something <em>meaningful.</em></h2></div>
+          <div className="recruitment__metrics">
+            {achievements.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
           </div>
-          <a className="career-primary-button" href={applyHref}>
-            <Mail size={17} />
-            <span>Apply for internship</span>
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </section>
+        </section>
 
-      <section id="openings" className="career-page__openings">
-        <div className="career-page__section-head">
-          <div>
-            <p className="career-kicker">Current opportunities</p>
-            <h2>Find where you<br /><em>could fit.</em></h2>
+        <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
+          <div className="recruitment__intern-copy">
+            <span className="recruitment__eyebrow">04 / Internship programme</span>
+            <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
+            <p>For students looking beyond the classroom. Depending on current projects, explore workshop operations, creative work, business operations and digital initiatives.</p>
+            <div className="recruitment__tags"><span>Hands-on learning</span><span>Real projects</span><span>Multi-disciplinary team</span></div>
+            <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
-          <p>
-            Role availability can change as projects and production needs evolve.
-            Send your CV or portfolio to our HR team for the latest details.
-          </p>
-        </div>
+          <img src={asset('career-roles/internship-work.webp')} alt="Practical work at Brutti" loading="lazy" decoding="async" />
+        </section>
 
-        <div className="career-page__grid">
-          {roles.map(({ title, tag, icon: Icon, description }, index) => (
-            <article className="career-opening-card" key={title}>
-              <div className="career-opening-card__top">
-                <span className="career-opening-card__number">0{index + 1}</span>
-                <span className="career-opening-card__icon"><Icon size={21} /></span>
-              </div>
-              <small>{tag}</small>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <a href={applyHref}>
-                Apply / enquire <ArrowUpRight size={14} />
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
+          <header className="recruitment__heading">
+            <div><span className="recruitment__eyebrow">05 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
+            <p>Role availability may change. Contact HR for current openings and details.</p>
+          </header>
+          <div className="recruitment__roles">
+            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map(title => {
+              const role = roles.find(item => item.title === title)
+              const photos = { Artisan: 'artisan-work.webp', Machinist: 'machinist-work.webp', Operator: 'operator-work.webp', 'Internship Programme': 'internship-work.webp' }
+              const Icon = role.icon
+              return (
+                <article className="recruitment__role" key={title}>
+                  <img src={asset('career-roles/' + photos[title])} alt="" loading="lazy" decoding="async" />
+                  <div className="recruitment__role-copy">
+                    <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
+                    <h3>{title}</h3><p>{role.description}</p>
+                    <a href={applyHref + '%20-%20' + encodeURIComponent(title)}>Apply / enquire <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+          <div className="recruitment__general">
+            <span className="recruitment__icon"><BriefcaseBusiness size={21} aria-hidden="true" /></span>
+            <div><h3>Don't see your role?</h3><p>Send a general application for future opportunities.</p></div>
+            <a className="recruitment__button" href={applyHref + '%20-%20General%20Application'}>General application <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </section>
 
-      <section id="apply" className="career-page__apply">
-        <div>
-          <p className="career-kicker">Interested?</p>
-          <h2>Tell us what<br /><em>you can bring.</em></h2>
-        </div>
-        <div className="career-page__apply-copy">
-          <p>
-            Email your CV, portfolio or a short introduction to our HR team.
-            Mention the role you are interested in so we can review your application more easily.
-          </p>
-          <a className="career-primary-button career-primary-button--light" href={applyHref}>
-            <Mail size={17} />
-            <span>hr@brutti.my</span>
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </section>
+        <section className="recruitment__section recruitment__steps-section" aria-labelledby="recruitment-steps-title">
+          <header className="recruitment__heading">
+            <div><span className="recruitment__eyebrow">06 / How to apply</span><h2 id="recruitment-steps-title">Ready to <em>get started?</em></h2></div>
+          </header>
+          <ol className="recruitment__steps">
+            <li><span>01</span><h3>Prepare your CV</h3><p>Include your experience, skills and portfolio if relevant.</p></li>
+            <li><span>02</span><h3>Choose your role</h3><p>Mention the position you are interested in and email HR.</p></li>
+            <li><span>03</span><h3>Application review</h3><p>Our team will review your profile and contact you if there is a suitable match.</p></li>
+          </ol>
+        </section>
+
+        <section id="apply" className="recruitment__apply">
+          <div><span className="recruitment__eyebrow">Let's work together</span><h2>Tell us what <em>you can bring.</em></h2><p>Send your CV, portfolio or a short introduction to our HR team.</p></div>
+          <a className="recruitment__button recruitment__button--cream" href={applyHref}><Mail size={18} aria-hidden="true" /> hr@brutti.my <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </section>
+      </div>
 
       <footer className="career-page__footer">
         <div className="career-page__footer-brand">
