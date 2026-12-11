@@ -306,8 +306,8 @@ export default function ImpactReportPage() {
   return (
     <main className="impact-report-page">
       <header className="impact-report-nav">
-        <button className="impact-report-nav__brand" onClick={backHome} aria-label="Back to Benua Brutti home">
-          <img src={`${import.meta.env.BASE_URL}assets/logo-brutti-white.png`} alt="Benua Brutti" />
+        <button className="impact-report-nav__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
+          <img src={`${import.meta.env.BASE_URL}assets/logo-brutti-white.png`} alt="Brutti™ Sdn Bhd" />
         </button>
 
         <button className="impact-report-nav__back" onClick={backHome}>
