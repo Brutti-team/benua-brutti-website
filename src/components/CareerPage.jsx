@@ -92,22 +92,45 @@ export default function CareerPage() {
         <a href="#apply">Email</a>
       </nav>
 
-      <section className="career-page__hero">
+      <section className="career-page__hero" aria-labelledby="career-hero-title">
         <div className="career-page__hero-inner">
-          <p className="career-kicker">Join the team · Sabah</p>
-          <h1>
-            Make, learn and<br />
-            <em>grow with Brutti.</em>
-          </h1>
-          <p>
-            We build furniture, spaces, practical solutions and new ideas from Sabah.
-            If you enjoy hands-on work, learning fast and building with purpose, there may be a place for you here.
-          </p>
-          <a className="career-primary-button" href={applyHref}>
-            <Mail size={17} />
-            <span>Send Your Application</span>
-            <ArrowUpRight size={15} />
-          </a>
+          <div className="career-hero__layout">
+            <div className="career-hero__copy">
+              <p className="career-kicker">Join our team · Sabah</p>
+              <h1 id="career-hero-title">Build your future<em>with Brutti.</em></h1>
+              <p className="career-hero__description">
+                Create meaningful work, develop your skills and grow with our team.
+                We turn practical ideas into furniture, spaces and solutions right here in Sabah.
+              </p>
+              <div className="career-hero__actions">
+                <a className="career-primary-button" href="#openings">
+                  <span>Explore Opportunities</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+                <a className="career-hero__secondary" href={applyHref}>
+                  <Mail size={16} aria-hidden="true" />
+                  <span>Send Your Application</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <figure className="career-hero__visual">
+              <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work in the workshop" decoding="async" fetchPriority="high" />
+              <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
+            </figure>
+          </div>
+          <div className="career-hero__benefits" aria-label="Why join Brutti">
+            {[
+              { label: 'Hands-on Experience', detail: 'Learn through real projects', icon: Hammer },
+              { label: 'Learn & Grow', detail: 'Develop practical skills', icon: Sparkles },
+              { label: 'Team Culture', detail: 'Build together', icon: Users },
+            ].map(({ label, detail, icon: Icon }) => (
+              <div className="career-hero__benefit" key={label}>
+                <span className="career-hero__benefit-icon"><Icon size={20} aria-hidden="true" /></span>
+                <div><strong>{label}</strong><small>{detail}</small></div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

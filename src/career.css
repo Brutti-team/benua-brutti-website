@@ -4481,3 +4481,168 @@
     animation:careerPhotoLightB 1.25s .25s ease-out 1 both !important;
   }
 }
+
+
+/* Dedicated career recruitment hero — existing Brutti photo and brand palette. */
+.career-page .career-page__hero {
+  min-height: auto;
+  padding: clamp(38px, 5vw, 78px) clamp(24px, 5vw, 78px);
+}
+.career-page .career-page__hero-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.career-page .career-page__hero-inner::after { content: none; }
+.career-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+}
+.career-hero__copy { min-width: 0; }
+.career-page__hero .career-hero__copy h1 {
+  font-size: clamp(44px, 5.2vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: initial;
+}
+.career-page__hero .career-hero__copy h1 em { margin-top: .06em; }
+.career-page__hero .career-hero__copy .career-kicker { margin-bottom: 20px; }
+.career-page__hero .career-hero__copy .career-hero__description {
+  max-width: 540px;
+  margin: 21px 0 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: rgba(255,255,255,.78);
+}
+.career-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+.career-page__hero .career-hero__actions .career-primary-button,
+.career-page__hero .career-hero__actions .career-hero__secondary {
+  margin: 0;
+  min-height: 46px;
+}
+.career-hero__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding: 0 15px;
+  background: rgba(255,255,255,.05);
+  color: #fbfaf6;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background .25s ease, transform .25s ease;
+}
+.career-hero__secondary:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+.career-hero__actions a:focus-visible { outline: 2px solid #dfc18f; outline-offset: 4px; }
+.career-hero__visual {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-width: 0;
+  height: clamp(285px, 30vw, 425px);
+  overflow: hidden;
+  border: 1px solid rgba(232,212,174,.22);
+  border-radius: 24px;
+  background: #153f32;
+  box-shadow: 0 24px 62px rgba(0,0,0,.2);
+}
+.career-hero__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  filter: saturate(.9) brightness(.95);
+}
+.career-hero__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 32%, rgba(8,36,27,.16) 54%, rgba(8,36,27,.88) 100%);
+  pointer-events: none;
+}
+.career-hero__visual figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  color: #fffaf0;
+}
+.career-hero__visual figcaption span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #e4cda5;
+}
+.career-hero__visual figcaption strong { display: block; margin-top: 5px; font-size: clamp(18px, 2vw, 25px); font-weight: 600; }
+.career-hero__benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.career-hero__benefit {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.045);
+  border-radius: 15px;
+}
+.career-hero__benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border-radius: 12px;
+  color: #dfc18f;
+  background: rgba(224,194,145,.09);
+}
+.career-hero__benefit strong { display: block; color: #fbfaf6; font-size: 13px; font-weight: 650; }
+.career-hero__benefit small { display: block; margin-top: 4px; color: rgba(255,255,255,.68); font-size: 11px; line-height: 1.35; }
+.career-page #openings { scroll-margin-top: 140px; }
+@media (max-width: 900px) {
+  .career-hero__layout { grid-template-columns: 1fr; gap: 24px; }
+  .career-page .career-page__hero { padding: 38px 24px; }
+  .career-page__hero .career-hero__copy h1 { font-size: clamp(40px, 7.5vw, 62px); }
+  .career-hero__visual { height: clamp(235px, 45vw, 365px); }
+}
+@media (max-width: 640px) {
+  .career-page .career-page__hero { padding: 30px 18px; }
+  .career-page__hero .career-hero__copy h1 { font-size: clamp(35px, 8.8vw, 52px); }
+  .career-page__hero .career-hero__copy .career-hero__description { margin-top: 15px; font-size: 14px; }
+  .career-hero__actions { gap: 9px; margin-top: 19px; }
+  .career-page__hero .career-hero__actions .career-primary-button,
+  .career-page__hero .career-hero__actions .career-hero__secondary { font-size: 11px; padding: 0 13px; min-height: 43px; }
+  .career-hero__visual { height: clamp(205px, 57vw, 285px); border-radius: 18px; }
+  .career-hero__visual figcaption { left: 16px; bottom: 14px; }
+  .career-hero__benefits { grid-template-columns: 1fr; gap: 7px; margin-top: 16px; }
+  .career-hero__benefit { padding: 9px 12px; gap: 10px; border-radius: 12px; }
+  .career-hero__benefit-icon { width: 32px; height: 32px; flex-basis: 32px; }
+  .career-hero__benefit small { margin-top: 2px; }
+}
+@keyframes bruttiCareerHeroReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .career-hero__copy, .career-hero__visual, .career-hero__benefits { animation: bruttiCareerHeroReveal .65s cubic-bezier(.22,1,.36,1) both; }
+  .career-hero__visual { animation-delay: .12s; }
+  .career-hero__benefits { animation-delay: .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-hero__actions a { transition: none; }
+}
