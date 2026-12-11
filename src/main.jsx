@@ -172,7 +172,7 @@ function BruttiSite() {
       const storyPhoto = document.querySelector('.story__photo-wrap img')
       if (storyPhoto) {
         if (storyPhoto.getAttribute('src') !== asset('founders.jpg')) storyPhoto.src = asset('founders.jpg')
-        storyPhoto.alt = 'Benua Brutti founder and co-founder'
+        storyPhoto.alt = 'Brutti™ Sdn Bhd founder and co-founder'
         storyPhoto.loading = 'lazy'
         storyPhoto.decoding = 'async'
         storyPhoto.fetchPriority = 'low'
@@ -181,13 +181,13 @@ function BruttiSite() {
       const sharedShowroom = document.querySelector('.showroom img')
       if (sharedShowroom) {
         if (sharedShowroom.getAttribute('src') !== asset('showroom-web.jpg')) sharedShowroom.src = asset('showroom-web.jpg')
-        sharedShowroom.alt = 'Benua Brutti shared showroom'
+        sharedShowroom.alt = 'Brutti™ Sdn Bhd shared showroom'
         sharedShowroom.loading = 'lazy'
         sharedShowroom.decoding = 'async'
         sharedShowroom.fetchPriority = 'low'
       }
 
-      document.querySelectorAll('.brand img, .footer img[alt="Benua Brutti"]').forEach((logo) => {
+      document.querySelectorAll('.brand img, .footer img[alt="Brutti™ Sdn Bhd"]').forEach((logo) => {
         if (logo.getAttribute('src') !== asset('logo-brutti-white.png')) logo.src = asset('logo-brutti-white.png')
         logo.classList.add('brutti-logo-img')
       })
