@@ -4646,3 +4646,41 @@
 @media (prefers-reduced-motion: reduce) {
   .career-hero__actions a { transition: none; }
 }
+
+
+/* Match the homepage navigation logo dimensions, including the mobile breakpoint. */
+.career-page .career-page__nav .career-page__brand-logo.brutti-logo-img {
+  display: block !important;
+  width: 68px !important;
+  height: 31px !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  opacity: .96 !important;
+  filter: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transform-origin: left center !important;
+  transition: transform .42s cubic-bezier(.22,1,.36,1), opacity .3s ease !important;
+}
+.career-page .career-page__nav .career-page__brand:hover .career-page__brand-logo.brutti-logo-img {
+  transform: scale(1.045) !important;
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  .career-page .career-page__nav .career-page__brand-logo.brutti-logo-img {
+    width: 62px !important;
+    height: 28px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-page .career-page__nav .career-page__brand-logo.brutti-logo-img {
+    transition: none !important;
+  }
+}
