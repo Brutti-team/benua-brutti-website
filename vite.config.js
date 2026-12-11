@@ -22,7 +22,7 @@ function bruttiStructuredData() {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Brutti™',
-        alternateName: 'Benua Brutti Sdn Bhd',
+        alternateName: 'Brutti™ Sdn Bhd',
         url: 'https://brutti.my/',
         hasPart: sitePages.map(([name, path]) => ({
           '@type': 'WebPage',
@@ -94,20 +94,20 @@ function bruttiStructuredData() {
 const appPages = [
   {
     slug: 'journey',
-    title: 'Our Journey | Benua Brutti Sdn Bhd',
-    description: 'Follow the story of Benua Brutti, from a backyard DIY idea in Sabah to a team creating custom furniture and giving pallet wood a second life.',
+    title: 'Our Journey | Brutti™ Sdn Bhd',
+    description: 'Follow the story of Brutti™ Sdn Bhd, from a backyard DIY idea in Sabah to a team creating custom furniture and giving pallet wood a second life.',
     name: 'Our Journey',
   },
   {
     slug: 'impact',
-    title: 'Impact Report 2026 | Benua Brutti',
-    description: 'Explore the Benua Brutti Impact Report 2026, featuring our work, people and progress in giving recovered pallet wood a second life in Sabah.',
+    title: 'Impact Report 2026 | Brutti™ Sdn Bhd',
+    description: 'Explore the Brutti™ Sdn Bhd Impact Report 2026, featuring our work, people and progress in giving recovered pallet wood a second life in Sabah.',
     name: 'Impact Report',
   },
   {
     slug: 'career',
     title: 'Careers at Brutti | Jobs & Internship in Sabah',
-    description: 'Explore career and internship opportunities at Benua Brutti in Kota Kinabalu, Sabah, including workshop, production, artisan and operator roles.',
+    description: 'Explore career and internship opportunities at Brutti™ Sdn Bhd in Kota Kinabalu, Sabah, including workshop, production, artisan and operator roles.',
     name: 'Career',
   },
 ]
