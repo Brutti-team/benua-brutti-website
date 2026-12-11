@@ -27,8 +27,8 @@ export default function JourneyPage() {
   return (
     <main className="journey-page">
       <header className="journey-nav impact-report-nav">
-        <button className="journey-nav__brand impact-report-nav__brand" onClick={backHome} aria-label="Back to Benua Brutti home">
-          <img src={asset('logo-brutti-white.png')} alt="Benua Brutti" />
+        <button className="journey-nav__brand impact-report-nav__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
+          <img src={asset('logo-brutti-white.png')} alt="Brutti™ Sdn Bhd" />
         </button>
         <button className="journey-nav__back impact-report-nav__back" onClick={backHome}>
           <ArrowLeft size={16} /> Back to home
@@ -42,7 +42,7 @@ export default function JourneyPage() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img src={asset('our-journey-web.jpg')} alt="Benua Brutti journey" />
+          <img src={asset('our-journey-web.jpg')} alt="Brutti™ Sdn Bhd journey" />
           <div className="journey-hero__shade" />
         </motion.div>
 
@@ -68,7 +68,7 @@ export default function JourneyPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.75 }}
           >
-            Benua Brutti grew from a simple DIY idea into a furniture journey shaped by resilience, hands-on craft and the belief that useful materials deserve a second life.
+            Brutti™ Sdn Bhd grew from a simple DIY idea into a furniture journey shaped by resilience, hands-on craft and the belief that useful materials deserve a second life.
           </motion.p>
         </div>
       </section>
@@ -84,7 +84,7 @@ export default function JourneyPage() {
           </motion.div>
 
           <motion.figure className="journey-origin__image" {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
-            <img src={asset('belakang rumah.webp')} alt="The early Benua Brutti journey" />
+            <img src={asset('belakang rumah.webp')} alt="The early Brutti™ Sdn Bhd journey" />
             <figcaption>Where the idea began</figcaption>
           </motion.figure>
         </div>
@@ -96,7 +96,7 @@ export default function JourneyPage() {
             <p className="journey-kicker journey-kicker--light">02 · Spaces along the way</p>
             <h2>Every workshop tells part of the story.</h2>
             <p>
-              As Benua Brutti evolved, different workshop spaces became part of the journey — places where ideas were tested, pieces were built and the team kept moving forward.
+              As Brutti™ Sdn Bhd evolved, different workshop spaces became part of the journey — places where ideas were tested, pieces were built and the team kept moving forward.
             </p>
           </motion.div>
 
@@ -114,7 +114,7 @@ export default function JourneyPage() {
                 viewport={{ once: false, amount: 0.18 }}
                 transition={{ duration: 0.75, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
-                <img src={asset(image)} alt={`Benua Brutti workshop in ${label}`} />
+                <img src={asset(image)} alt={`Brutti™ Sdn Bhd workshop in ${label}`} />
                 <figcaption><span>0{index + 1}</span>{label}</figcaption>
               </motion.figure>
             ))}
@@ -125,14 +125,14 @@ export default function JourneyPage() {
       <section className="journey-section journey-section--light journey-section--purpose">
         <div className="journey-shell journey-purpose">
           <motion.figure className="journey-purpose__image" {...reveal}>
-            <img src={asset('karya anak bangsa.webp')} alt="Benua Brutti custom work" />
+            <img src={asset('karya anak bangsa.webp')} alt="Brutti™ Sdn Bhd custom work" />
           </motion.figure>
 
           <motion.div className="journey-purpose__copy" {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
             <p className="journey-kicker">03 · Made with purpose</p>
             <h2>Craft that gives materials <span>another life.</span></h2>
             <p>
-              Pallet wood remains central to the way Benua Brutti thinks about making — transforming recovered material into functional pieces designed to be used, kept and appreciated.
+              Pallet wood remains central to the way Brutti™ Sdn Bhd thinks about making — transforming recovered material into functional pieces designed to be used, kept and appreciated.
             </p>
           </motion.div>
         </div>
@@ -147,20 +147,20 @@ export default function JourneyPage() {
               Behind every custom piece is a team that designs, builds, coordinates and keeps improving how things are made. From workshop to operations, Brutti grows through practical skills, collaboration and hands-on craftsmanship.
             </p>
 
-            <div className="journey-team__values" aria-label="Benua Brutti team values">
+            <div className="journey-team__values" aria-label="Brutti™ Sdn Bhd team values">
               <span>Built together</span>
               <span>Growing together</span>
               <span>Going further</span>
             </div>
 
             <button className="journey-primary journey-team__cta-desktop" onClick={backHome}>
-              Return to Benua Brutti <ArrowUpRight size={17} />
+              Return to Brutti™ Sdn Bhd <ArrowUpRight size={17} />
             </button>
           </motion.div>
 
           <motion.div
             className="journey-team__stage"
-            aria-label="The Benua Brutti team"
+            aria-label="The Brutti™ Sdn Bhd team"
             initial={{ opacity: 0, y: 30, scale: .985 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.12 }}
@@ -169,7 +169,7 @@ export default function JourneyPage() {
             <figure className="journey-team__composite">
               <img
                 src={`${asset('brutti-hd.webp')}?v=20260908-clean-original-position`}
-                alt="The Benua Brutti team"
+                alt="The Brutti™ Sdn Bhd team"
                 loading="lazy"
                 decoding="async"
               />
@@ -177,7 +177,7 @@ export default function JourneyPage() {
           </motion.div>
 
           <button className="journey-primary journey-team__cta-mobile" onClick={backHome}>
-            Return to Benua Brutti <ArrowUpRight size={17} />
+            Return to Brutti™ Sdn Bhd <ArrowUpRight size={17} />
           </button>
         </div>
       </section>
