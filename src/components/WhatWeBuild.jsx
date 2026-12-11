@@ -56,7 +56,7 @@ function ServiceCard({ item, index, onOpen }) {
           src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)}
           srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
           sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 25vw"
-          alt={`Benua Brutti ${item.title}`}
+          alt={`Brutti™ Sdn Bhd ${item.title}`}
           loading="lazy"
           decoding="async"
           fetchPriority="auto"
@@ -183,7 +183,7 @@ function GalleryLightbox({ index, onClose, onChange }) {
             <motion.img
               key={item.title}
               src={item.image}
-              alt={`Benua Brutti ${item.title}`}
+              alt={`Brutti™ Sdn Bhd ${item.title}`}
               loading="eager"
               decoding="async"
               fetchPriority="high"
@@ -323,7 +323,7 @@ export default function WhatWeBuild() {
             <h2 id="what-we-build-title">Built beyond <em>furniture.</em></h2>
           </div>
           <p className="wwb-intro">
-            From furniture and signage to commercial builds and digital products, Benua Brutti turns practical ideas into things people can use.
+            From furniture and signage to commercial builds and digital products, Brutti™ Sdn Bhd turns practical ideas into things people can use.
           </p>
         </div>
 
