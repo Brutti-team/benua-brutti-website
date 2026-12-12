@@ -3,6 +3,14 @@ import '../career.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
+// The optional source asset is bundled only when it exists, so the current
+// photo remains available even before the video is uploaded.
+const heroVideo = import.meta.glob('../career-hero*.mp4', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})['../career-hero.mp4']
+
 const roles = [
   {
     title: 'Internship Programme',
@@ -116,6 +124,20 @@ export default function CareerPage() {
             </div>
             <figure className="career-hero__visual">
               <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work in the workshop" decoding="async" fetchPriority="high" />
+              {heroVideo && !(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && (
+                <video
+                  src={heroVideo}
+                  poster={asset('career-roles/artisan-work.webp')}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  onError={(event) => { event.currentTarget.style.display = 'none' }}
+                  style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 48%', filter: 'saturate(.9) brightness(.95)' }}
+                />
+              )}
               <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
             </figure>
           </div>
