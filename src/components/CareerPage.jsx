@@ -119,18 +119,6 @@ export default function CareerPage() {
               <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
             </figure>
           </div>
-          <div className="career-hero__benefits" aria-label="Why join Brutti">
-            {[
-              { label: 'Hands-on Experience', detail: 'Learn through real projects', icon: Hammer },
-              { label: 'Learn & Grow', detail: 'Develop practical skills', icon: Sparkles },
-              { label: 'Team Culture', detail: 'Build together', icon: Users },
-            ].map(({ label, detail, icon: Icon }) => (
-              <div className="career-hero__benefit" key={label}>
-                <span className="career-hero__benefit-icon"><Icon size={20} aria-hidden="true" /></span>
-                <div><strong>{label}</strong><small>{detail}</small></div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
