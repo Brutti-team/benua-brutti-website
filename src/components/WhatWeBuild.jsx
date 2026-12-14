@@ -232,6 +232,13 @@ export default function WhatWeBuild() {
   const selesaSliderRef = useRef(null)
   const [isSelesaVisible, setIsSelesaVisible] = useState(false)
   const [activeWorkIndex, setActiveWorkIndex] = useState(0)
+  const [workAutoplayPaused, setWorkAutoplayPaused] = useState(false)
+  const workInteractionUntil = useRef(0)
+  const workPointerDown = useRef(false)
+  const workLightboxOpen = useRef(false)
+  workLightboxOpen.current = lightboxIndex !== null
+
+  const deferWorkAutoplay = () => { workInteractionUntil.current = Date.now() + 5000 }
 
   const getNearestWork = (slider) => {
     const cards = Array.from(slider.querySelectorAll('.wwb-service-card'))
@@ -255,17 +262,53 @@ export default function WhatWeBuild() {
     }
   }
 
-  const scrollServices = (direction) => {
+  const scrollServices = (direction, manual = true) => {
     const slider = servicesSliderRef.current
     if (!slider) return
     const { cards, index } = getNearestWork(slider)
     if (!cards.length) return
-    const target = Math.max(0, Math.min(cards.length - 1, index + direction))
+    if (manual) deferWorkAutoplay()
+    const target = (index + direction + cards.length) % cards.length
     slider.scrollTo({
       left: cards[target].offsetLeft - cards[0].offsetLeft,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     })
   }
+
+  useEffect(() => {
+    const slider = servicesSliderRef.current
+    if (!slider || workAutoplayPaused) return undefined
+    const phone = window.matchMedia('(max-width: 700px)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+    }, { threshold: 0.25 })
+    observer.observe(slider)
+    const timer = window.setInterval(() => {
+      if (!phone.matches || reducedMotion.matches || !visible || document.hidden ||
+          workPointerDown.current || workLightboxOpen.current ||
+          Date.now() < workInteractionUntil.current ||
+          slider.querySelector(':focus-visible') ||
+          slider.parentElement?.querySelector('button:focus-visible')) return
+      scrollServices(1, false)
+    }, 3500)
+    const releasePointer = () => {
+      if (workPointerDown.current) {
+        workPointerDown.current = false
+        deferWorkAutoplay()
+      }
+    }
+    window.addEventListener('pointerup', releasePointer)
+    window.addEventListener('pointercancel', releasePointer)
+    return () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+      window.removeEventListener('pointerup', releasePointer)
+      window.removeEventListener('pointercancel', releasePointer)
+      workPointerDown.current = false
+    }
+  }, [workAutoplayPaused])
 
   const previousSelesaSlide = () => {
     setSelesaSlideIndex((current) => (current - 1 + selesaSlides.length) % selesaSlides.length)
@@ -338,19 +381,28 @@ export default function WhatWeBuild() {
             ref={servicesSliderRef}
             className="wwb-services-grid"
             onScroll={updateActiveWork}
+            onPointerDown={() => { workPointerDown.current = true; deferWorkAutoplay() }}
+            onPointerUp={() => { workPointerDown.current = false; deferWorkAutoplay() }}
+            onPointerCancel={() => { workPointerDown.current = false; deferWorkAutoplay() }}
+            onTouchEnd={() => { workPointerDown.current = false; deferWorkAutoplay() }}
           >
             {physicalWorks.map((item, index) => (
               <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} />
             ))}
           </div>
 
-          <div className="wwb-services-mobile-nav" aria-label="Browse physical and creative works">
-            <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work" disabled={activeWorkIndex === 0}>
+          <div className="wwb-services-mobile-nav" role="group" aria-label="Browse physical and creative works">
+            <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work">
               <ChevronLeft size={20} />
             </button>
-            <span aria-live="polite">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')} · Swipe to browse</span>
-            <button type="button" onClick={() => scrollServices(1)} aria-label="Next work" disabled={activeWorkIndex === physicalWorks.length - 1}>
+            <button type="button" onClick={() => scrollServices(1)} aria-label="Next work">
               <ChevronRight size={20} />
+            </button>
+          </div>
+          <div className="wwb-services-mobile-footer" style={{ display: 'none' }}>
+            <span aria-live="off">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')} · Swipe to browse</span>
+            <button type="button" onClick={() => { deferWorkAutoplay(); setWorkAutoplayPaused(value => !value) }} aria-label={workAutoplayPaused ? 'Resume automatic slides' : 'Pause automatic slides'}>
+              {workAutoplayPaused ? 'Play' : 'Pause'}
             </button>
           </div>
         </div>
