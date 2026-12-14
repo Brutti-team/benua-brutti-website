@@ -497,3 +497,11 @@
     display: none;
   }
 }
+
+/* Mobile homepage: give Collection and the following Impact Report
+   distinct breathing room without changing the carousel itself. */
+@media (max-width: 700px) {
+  html body #catalogue-coming-soon > section.catalogue-coming.section-pad.brutti-live-catalog {
+    padding-bottom: 56px !important;
+  }
+}
