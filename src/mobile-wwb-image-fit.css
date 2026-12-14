@@ -958,3 +958,16 @@ html body .mobile-menu__link {
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
   html body #what-we-build .wwb-editorial-footer__controls > button { transition: none; }
 }
+
+/* Phone portfolio: tap the artwork to open the viewer; remove redundant View button. */
+@media (max-width: 700px) {
+  html body #what-we-build .wwb-services-grid .wwb-service-card .wwb-service-arrow {
+    display: none !important;
+  }
+  html body #what-we-build .wwb-services-grid .wwb-service-card .wwb-service-meta {
+    display: flex !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    padding-bottom: 5px !important;
+  }
+}
