@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react'
 import '../selesaai-viewer-fix.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
@@ -43,9 +43,9 @@ function BuildCard({ className = '', children, delay = 0 }) {
   )
 }
 
-function ServiceCard({ item, index, onOpen }) {
+function ServiceCard({ item, index, onOpen, active }) {
   return (
-    <BuildCard className="wwb-service-card" delay={(index % 5) * 0.035}>
+    <BuildCard className={`wwb-service-card${active ? " is-active-work" : ""}`} delay={(index % 5) * 0.035}>
       <button
         type="button"
         className="wwb-service-media wwb-service-media--clickable"
@@ -387,22 +387,24 @@ export default function WhatWeBuild() {
             onTouchEnd={() => { workPointerDown.current = false; deferWorkAutoplay() }}
           >
             {physicalWorks.map((item, index) => (
-              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} />
+              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} active={index === activeWorkIndex} />
             ))}
           </div>
 
           <div className="wwb-services-mobile-footer wwb-editorial-footer" style={{ display: 'none' }}>
-            <div className="wwb-editorial-footer__row">
-              <span className="wwb-editorial-footer__count" aria-live="off">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')}</span>
-              <span className="wwb-editorial-footer__hint">Swipe to explore</span>
-              <div className="wwb-editorial-footer__controls" role="group" aria-label="Portfolio controls">
-                <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work"><ChevronLeft size={16} /></button>
-                <button type="button" onClick={() => scrollServices(1)} aria-label="Next work"><ChevronRight size={16} /></button>
-                <button type="button" onClick={() => { deferWorkAutoplay(); setWorkAutoplayPaused(value => !value) }} aria-label={workAutoplayPaused ? 'Resume automatic slides' : 'Pause automatic slides'}>{workAutoplayPaused ? 'Play' : 'Pause'}</button>
+            <div className="wwb-editorial-footer__position">
+              <div className="wwb-editorial-footer__row">
+                <span className="wwb-editorial-footer__count" aria-live="off"><strong>{String(activeWorkIndex + 1).padStart(2, '0')}</strong><span> / {String(physicalWorks.length).padStart(2, '0')}</span></span>
+                <span className="wwb-editorial-footer__hint">Swipe to explore</span>
+              </div>
+              <div className="wwb-editorial-footer__track" role="progressbar" aria-label="Portfolio position" aria-valuemin={1} aria-valuemax={physicalWorks.length} aria-valuenow={activeWorkIndex + 1}>
+                <span style={{ width: ((activeWorkIndex + 1) / physicalWorks.length * 100) + '%' }} />
               </div>
             </div>
-            <div className="wwb-editorial-footer__track" role="progressbar" aria-label="Portfolio position" aria-valuemin={1} aria-valuemax={physicalWorks.length} aria-valuenow={activeWorkIndex + 1}>
-              <span style={{ width: ((activeWorkIndex + 1) / physicalWorks.length * 100) + '%' }} />
+            <div className="wwb-editorial-footer__controls" role="group" aria-label="Portfolio controls">
+              <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work"><ChevronLeft size={17} aria-hidden="true" /></button>
+              <button type="button" onClick={() => scrollServices(1)} aria-label="Next work"><ChevronRight size={17} aria-hidden="true" /></button>
+              <button type="button" className="wwb-editorial-footer__playback" onClick={() => { deferWorkAutoplay(); setWorkAutoplayPaused(value => !value) }} aria-label={workAutoplayPaused ? 'Resume automatic slides' : 'Pause automatic slides'}>{workAutoplayPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}</button>
             </div>
           </div>
         </div>
