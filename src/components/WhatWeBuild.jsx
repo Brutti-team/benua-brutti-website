@@ -391,19 +391,19 @@ export default function WhatWeBuild() {
             ))}
           </div>
 
-          <div className="wwb-services-mobile-nav" role="group" aria-label="Browse physical and creative works">
-            <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work">
-              <ChevronLeft size={20} />
-            </button>
-            <button type="button" onClick={() => scrollServices(1)} aria-label="Next work">
-              <ChevronRight size={20} />
-            </button>
-          </div>
-          <div className="wwb-services-mobile-footer" style={{ display: 'none' }}>
-            <span aria-live="off">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')} · Swipe to browse</span>
-            <button type="button" onClick={() => { deferWorkAutoplay(); setWorkAutoplayPaused(value => !value) }} aria-label={workAutoplayPaused ? 'Resume automatic slides' : 'Pause automatic slides'}>
-              {workAutoplayPaused ? 'Play' : 'Pause'}
-            </button>
+          <div className="wwb-services-mobile-footer wwb-editorial-footer" style={{ display: 'none' }}>
+            <div className="wwb-editorial-footer__row">
+              <span className="wwb-editorial-footer__count" aria-live="off">{String(activeWorkIndex + 1).padStart(2, '0')} / {String(physicalWorks.length).padStart(2, '0')}</span>
+              <span className="wwb-editorial-footer__hint">Swipe to explore</span>
+              <div className="wwb-editorial-footer__controls" role="group" aria-label="Portfolio controls">
+                <button type="button" onClick={() => scrollServices(-1)} aria-label="Previous work"><ChevronLeft size={16} /></button>
+                <button type="button" onClick={() => scrollServices(1)} aria-label="Next work"><ChevronRight size={16} /></button>
+                <button type="button" onClick={() => { deferWorkAutoplay(); setWorkAutoplayPaused(value => !value) }} aria-label={workAutoplayPaused ? 'Resume automatic slides' : 'Pause automatic slides'}>{workAutoplayPaused ? 'Play' : 'Pause'}</button>
+              </div>
+            </div>
+            <div className="wwb-editorial-footer__track" role="progressbar" aria-label="Portfolio position" aria-valuemin={1} aria-valuemax={physicalWorks.length} aria-valuenow={activeWorkIndex + 1}>
+              <span style={{ width: ((activeWorkIndex + 1) / physicalWorks.length * 100) + '%' }} />
+            </div>
           </div>
         </div>
 
