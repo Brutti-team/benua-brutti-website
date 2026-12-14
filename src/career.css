@@ -4866,7 +4866,6 @@
     background: #fbf9f4 !important;
     box-shadow: 0 4px 12px rgba(30, 58, 43, .07) !important;
     color: #173f32 !important;
-    translate: none !important;
   }
   #career.career-teaser .career-role-preview[data-career-role]::before {
     height: var(--mobile-career-photo-height) !important;
@@ -4874,16 +4873,11 @@
     background-position: center 45% !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
-    scale: 1 !important;
     background-color: #dce5dc !important;
   }
   #career.career-teaser .career-role-preview[data-career-role="artisan"]::before {
     background-size: cover !important;
     background-position: center 46% !important;
-  }
-  #career.career-teaser .career-role-preview[data-career-role]::after {
-    display: none !important;
-    animation: none !important;
   }
   #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__icon,
   #career.career-teaser .career-role-preview[data-career-role] .career-role-preview__arrow-wrap {
@@ -4932,5 +4926,40 @@
     justify-content: center !important;
     justify-self: stretch !important;
     box-sizing: border-box;
+  }
+}
+
+/* Reuse desktop entry/reflection motion on the mobile photo area.
+   Touch feedback replaces mouse hover without requiring a second tap. */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  #career.career-teaser .career-role-preview[data-career-role]::after {
+    inset: 0 0 auto 0 !important;
+    height: var(--mobile-career-photo-height) !important;
+  }
+  @media (hover: none), (pointer: coarse) {
+    #career.career-teaser .career-role-preview[data-career-role]:active {
+      translate: 0 -2px;
+      box-shadow: 0 9px 20px rgba(18, 61, 46, .18) !important;
+      border-color: rgba(22, 93, 72, .65) !important;
+    }
+    #career.career-teaser .career-role-preview[data-career-role]:active::before {
+      scale: 1.025;
+    }
+    #career.career-teaser .career-role-preview[data-career-role]:active .career-role-preview__arrow-wrap {
+      translate: 2px -2px;
+      background: rgba(15, 65, 48, .9) !important;
+    }
+    #career.career-teaser .career-teaser__view-all:active {
+      translate: 0 -2px;
+    }
+    #career.career-teaser .career-teaser__view-all:active svg {
+      translate: 2px -2px;
+    }
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  #career.career-teaser .career-role-preview[data-career-role]::after {
+    display: none !important;
+    animation: none !important;
   }
 }
