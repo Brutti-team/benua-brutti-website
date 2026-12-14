@@ -505,3 +505,12 @@
     padding-bottom: 56px !important;
   }
 }
+
+/* Mobile home Impact Report: add breathing room inside the green section,
+   rather than increasing the cream gap below the catalogue again. */
+@media (max-width: 700px) {
+  html body main #impact-report:not(:has(> section)),
+  html body main #impact-report > section {
+    padding-top: 52px !important;
+  }
+}
