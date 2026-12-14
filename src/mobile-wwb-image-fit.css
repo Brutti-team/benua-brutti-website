@@ -866,3 +866,95 @@ html body .mobile-menu__link {
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
   html body #what-we-build .wwb-editorial-footer__track > span { transition: none; }
 }
+
+/* Mobile editorial polish: only the current card shows its caption;
+   the neighboring card peeks through as artwork, not clipped text. */
+@media (max-width: 700px) {
+  html body #what-we-build .wwb-services-grid {
+    padding-bottom: 4px !important;
+  }
+  html body #what-we-build .wwb-services-grid > .wwb-service-card:not(.is-active-work) .wwb-service-meta {
+    visibility: hidden;
+  }
+  html body #what-we-build .wwb-service-meta {
+    padding: 10px 2px 3px !important;
+    min-height: 52px !important;
+    align-items: center !important;
+  }
+  html body #what-we-build .wwb-editorial-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 0;
+    padding: 10px 8px 10px 12px;
+    border: 1px solid rgba(23,77,61,.10);
+    border-radius: 16px;
+    background: rgba(255,255,255,.5);
+    box-sizing: border-box;
+  }
+  html body #what-we-build .wwb-editorial-footer__position {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  html body #what-we-build .wwb-editorial-footer__row {
+    justify-content: flex-start;
+    gap: 7px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  html body #what-we-build .wwb-editorial-footer__count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1;
+  }
+  html body #what-we-build .wwb-editorial-footer__count > strong {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+  }
+  html body #what-we-build .wwb-editorial-footer__count > span {
+    font-weight: 500;
+    color: #62756b;
+  }
+  html body #what-we-build .wwb-editorial-footer__hint {
+    font-size: 10px;
+    margin-right: 0;
+    white-space: nowrap;
+  }
+  html body #what-we-build .wwb-editorial-footer__track {
+    height: 3px;
+    background: rgba(23,77,61,.12);
+  }
+  html body #what-we-build .wwb-editorial-footer__controls {
+    gap: 3px;
+  }
+  html body #what-we-build .wwb-editorial-footer__controls > button {
+    width: 36px;
+    min-width: 36px;
+    min-height: 44px;
+    border-radius: 12px;
+    padding: 0;
+    background: rgba(23,77,61,.06);
+    transition: background .2s ease;
+  }
+  html body #what-we-build .wwb-editorial-footer__controls > button.wwb-editorial-footer__playback {
+    width: 40px;
+    min-width: 40px;
+    background: #174d3d;
+    color: #fff;
+  }
+  html body #what-we-build .wwb-editorial-footer__controls > button:active {
+    background: rgba(23,77,61,.15);
+  }
+  html body #what-we-build .wwb-editorial-footer__controls > button.wwb-editorial-footer__playback:active {
+    background: #256451;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  html body #what-we-build .wwb-editorial-footer__controls > button { transition: none; }
+}
