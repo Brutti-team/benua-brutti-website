@@ -3600,7 +3600,7 @@
   #career .career-role-preview__copy strong { font-size: 17px !important; }
   #career .career-role-preview__copy > span { font-size: 12px !important; }
   #career .career-role-preview__arrow-wrap { width: 30px !important; height: 30px !important; }
-  #career .career-teaser__copy, #career .career-teaser__panel, #career .career-role-preview { opacity: 1 !important; transform: none !important; }
+  /* Keep Framer Motion's scroll-entry values active on phones. */
 }
 @media (prefers-reduced-motion: reduce) {
   #career .career-teaser__copy, #career .career-teaser__panel, #career .career-role-preview { opacity: 1 !important; transform: none !important; transition: none !important; }
