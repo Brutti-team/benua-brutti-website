@@ -204,3 +204,23 @@ html body main #our-journey.story .story__content h2 em {
     box-shadow: 0 9px 20px rgba(13, 68, 49, .13) !important;
   }
 }
+
+/* Final phone quote correction: neutral outline, centered on every line.
+   Override legacy accent and text-align-last rules without touching desktop. */
+@media (max-width: 700px) {
+  html body main #our-journey.story .story__content blockquote {
+    border: 1px solid rgba(23, 87, 71, .09) !important;
+    border-left: 1px solid rgba(23, 87, 71, .09) !important;
+    border-inline-start: 1px solid rgba(23, 87, 71, .09) !important;
+    padding: 16px 18px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    text-justify: auto !important;
+    box-shadow: 0 10px 24px rgba(18, 45, 34, .045) !important;
+  }
+  html body main #our-journey.story .story__content blockquote::before,
+  html body main #our-journey.story .story__content blockquote::after {
+    content: none !important;
+    display: none !important;
+  }
+}
