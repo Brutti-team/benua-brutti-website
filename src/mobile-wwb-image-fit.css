@@ -754,3 +754,67 @@ html body .mobile-menu__link {
     outline-offset: 3px !important;
   }
 }
+
+/* Mobile portfolio: put previous/next controls at the image's vertical centre. */
+@media (max-width: 700px) {
+  html body #what-we-build .wwb-services-mobile-nav {
+    position: absolute !important;
+    inset: 4px 0 auto 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4 !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 7px !important;
+    border: 0 !important;
+    background: transparent !important;
+    pointer-events: none !important;
+    z-index: 12 !important;
+  }
+  html body #what-we-build .wwb-services-mobile-nav > button {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    pointer-events: auto !important;
+    background: rgba(20, 72, 55, .9) !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+    box-shadow: 0 4px 14px rgba(15,45,32,.2) !important;
+    backdrop-filter: blur(5px);
+  }
+  html body #what-we-build .wwb-services-mobile-nav > button:active {
+    transform: scale(.94) !important;
+  }
+  html body #what-we-build .wwb-services-mobile-footer {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0 0;
+    margin-top: 4px;
+    color: #526b60;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  html body #what-we-build .wwb-services-mobile-footer > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: #174d3d;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  html body #what-we-build .wwb-services-mobile-footer > button:focus-visible {
+    outline: 2px solid #174d3d;
+    outline-offset: 2px;
+  }
+}
