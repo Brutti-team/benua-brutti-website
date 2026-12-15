@@ -1,4 +1,6 @@
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { useInView, useReducedMotion } from 'framer-motion'
+import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
 import '../career.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
@@ -46,6 +48,68 @@ const roles = [
 
 function backHome() {
   window.location.href = '/'
+}
+
+function CareerTeamFilm() {
+  const figureRef = useRef(null)
+  const videoRef = useRef(null)
+  const inView = useInView(figureRef, { amount: 0.2 })
+  const reducedMotion = useReducedMotion()
+  const [loaded, setLoaded] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [userPlayback, setUserPlayback] = useState(null)
+  const wantsPlay = userPlayback ?? !reducedMotion
+
+  useEffect(() => {
+    if (inView) setLoaded(true)
+  }, [inView])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !loaded || failed) return
+    if (inView && wantsPlay) video.play().catch(() => {})
+    else video.pause()
+    return () => video.pause()
+  }, [inView, loaded, failed, wantsPlay])
+
+  return (
+    <figure className="recruitment__team" ref={figureRef}>
+      <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
+      {loaded && !failed && (
+        <video
+          ref={videoRef}
+          src={asset('Brutti_Impact_Website.mp4')}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Brutti artisans and recovered pallet wood"
+          onPlaying={() => { setReady(true); setPlaying(true) }}
+          onPause={() => setPlaying(false)}
+          onError={() => { setFailed(true); setPlaying(false) }}
+          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#102c23', opacity: ready ? 1 : 0 }}
+        />
+      )}
+      {loaded && !failed && (
+        <button
+          type="button"
+          aria-label={playing ? 'Pause team video' : 'Play team video'}
+          onClick={() => {
+            setUserPlayback(!playing)
+            const video = videoRef.current
+            if (playing) video?.pause()
+            else video?.play().catch(() => {})
+          }}
+          style={{ position: 'absolute', top: 12, right: 12, zIndex: 2, display: 'grid', placeItems: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.4)', background: 'rgba(8,35,26,.75)', color: '#fff', cursor: 'pointer' }}
+        >
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
+      )}
+      <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+    </figure>
+  )
 }
 
 export default function CareerPage() {
@@ -120,10 +184,7 @@ export default function CareerPage() {
 
       <div className="recruitment">
         <section id="why-us" className="recruitment__why" aria-labelledby="recruitment-why-title">
-          <figure className="recruitment__team">
-            <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
-            <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
-          </figure>
+          <CareerTeamFilm />
           <div className="recruitment__why-copy">
             <span className="recruitment__eyebrow">01 / Why with us</span>
             <h2 id="recruitment-why-title">Your work has <em>purpose.</em></h2>
