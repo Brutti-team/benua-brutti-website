@@ -5070,3 +5070,26 @@
   .career-page #why-us .recruitment__reasons strong { font-size: 14px; }
   .career-page #why-us .recruitment__reasons small { font-size: 12px; }
 }
+
+
+/* Why with us — compact welding video frame */
+.career-page #why-us .recruitment__team {
+  align-self: center;
+  justify-self: center;
+  width: 90%;
+  max-width: 540px;
+  min-height: 0;
+  height: clamp(250px, 25vw, 345px);
+}
+@media (max-width: 900px) {
+  .career-page #why-us .recruitment__team {
+    width: 100%;
+    max-width: 540px;
+    height: clamp(210px, 44vw, 310px);
+  }
+}
+@media (max-width: 640px) {
+  .career-page #why-us .recruitment__team {
+    height: clamp(180px, 55vw, 250px);
+  }
+}
