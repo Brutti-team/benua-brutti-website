@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
 import '../career.css'
+import weldingVideo from '../career-hero.mp4?url'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -110,6 +111,72 @@ function CareerHeroFilm() {
   )
 }
 
+function CareerWeldingFilm() {
+  const figureRef = useRef(null)
+  const videoRef = useRef(null)
+  const nearViewport = useInView(figureRef, { once: true, margin: '150px 0px' })
+  const reducedMotion = useReducedMotion()
+  const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [userPlayback, setUserPlayback] = useState(null)
+  const wantsPlay = userPlayback ?? !reducedMotion
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || failed) return
+    if (wantsPlay) {
+      video.muted = true
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [nearViewport, wantsPlay, failed])
+
+  return (
+    <figure className="recruitment__team" ref={figureRef}>
+      {nearViewport && !failed && (
+        <video
+          ref={videoRef}
+          src={weldingVideo}
+          autoPlay={wantsPlay}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Brutti artisan working in the workshop"
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => { setFailed(true); setPlaying(false) }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'center' }}
+        />
+      )}
+      {nearViewport && !failed && (
+        <button
+          type="button"
+          aria-label={playing ? 'Pause workshop video' : 'Play workshop video'}
+          onClick={() => {
+            const video = videoRef.current
+            if (!video) return
+            const shouldPlay = video.paused
+            setUserPlayback(shouldPlay)
+            if (shouldPlay) {
+              video.muted = true
+              video.play().catch(() => {})
+            } else video.pause()
+          }}
+          style={{ position: 'absolute', top: 12, right: 12, zIndex: 2, display: 'grid', placeItems: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.4)', background: 'rgba(8,35,26,.75)', color: '#fff', cursor: 'pointer' }}
+        >
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
+      )}
+      {failed && (
+        <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, color: '#fff', textAlign: 'center' }}>Video temporarily unavailable.</div>
+      )}
+      <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+    </figure>
+  )
+}
+
 export default function CareerPage() {
   const reduceHeadlineMotion = useReducedMotion()
   const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
@@ -176,10 +243,7 @@ export default function CareerPage() {
 
       <div className="recruitment">
         <section id="why-us" className="recruitment__why" aria-labelledby="recruitment-why-title">
-          <figure className="recruitment__team">
-            <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
-            <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
-          </figure>
+          <CareerWeldingFilm />
           <div className="recruitment__why-copy">
             <span className="recruitment__eyebrow">01 / Why with us</span>
             <h2 id="recruitment-why-title">Your work has <em>purpose.</em></h2>
