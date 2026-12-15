@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
 import '../career.css'
 
@@ -111,6 +111,7 @@ function CareerHeroFilm() {
 }
 
 export default function CareerPage() {
+  const reduceHeadlineMotion = useReducedMotion()
   const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
 
   return (
@@ -141,7 +142,17 @@ export default function CareerPage() {
           <div className="career-hero__layout">
             <div className="career-hero__copy">
               <p className="career-kicker">Join our team · Sabah</p>
-              <h1 id="career-hero-title">Build your future<em>with Brutti.</em></h1>
+              <h1 id="career-hero-title">
+                Build your future
+                <motion.em
+                  initial={reduceHeadlineMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.4 }}
+                  transition={{ duration: reduceHeadlineMotion ? 0 : 0.85, delay: reduceHeadlineMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  with Brutti.
+                </motion.em>
+              </h1>
               <p className="career-hero__description">
                 Create meaningful work, develop your skills and grow with our team.
                 We turn practical ideas into furniture, spaces and solutions right here in Sabah.
