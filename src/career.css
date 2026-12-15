@@ -4509,10 +4509,11 @@
 }
 .career-page__hero .career-hero__copy h1 em {
   margin-top: .06em;
-  font-family: 'Italiana', Georgia, serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-style: normal;
-  font-weight: 400;
-  letter-spacing: -.02em;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-shadow: none;
 }
 .career-page__hero .career-hero__copy .career-kicker { margin-bottom: 20px; }
 .career-page__hero .career-hero__copy .career-hero__description {
