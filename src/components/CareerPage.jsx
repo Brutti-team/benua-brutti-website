@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
 import '../career.css'
 
@@ -43,61 +43,67 @@ function backHome() {
 }
 
 function CareerHeroFilm() {
-  const figureRef = useRef(null)
   const videoRef = useRef(null)
-  const inView = useInView(figureRef, { amount: 0.2 })
   const reducedMotion = useReducedMotion()
-  const [loaded, setLoaded] = useState(false)
-  const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
 
   useEffect(() => {
-    if (inView) setLoaded(true)
-  }, [inView])
-
-  useEffect(() => {
     const video = videoRef.current
-    if (!video || !loaded || failed) return
-    if (inView && wantsPlay) video.play().catch(() => {})
-    else video.pause()
-    return () => video.pause()
-  }, [inView, loaded, failed, wantsPlay])
+    if (!video || failed) return
+    if (wantsPlay) {
+      video.muted = true
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [failed, wantsPlay])
 
   return (
-    <figure className="career-hero__visual" ref={figureRef}>
-      <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work in the workshop" decoding="async" fetchPriority="high" />
-      {loaded && !failed && (
+    <figure className="career-hero__visual">
+      {!failed && (
         <video
           ref={videoRef}
           src={asset('Brutti_Impact_Website.mp4')}
+          autoPlay={wantsPlay}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-label="Brutti artisans and recovered pallet wood"
-          onPlaying={() => { setReady(true); setPlaying(true) }}
+          onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => { setFailed(true); setPlaying(false) }}
-          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32', opacity: ready ? 1 : 0 }}
+          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
         />
       )}
-      {loaded && !failed && (
+      {!failed && (
         <button
           type="button"
           aria-label={playing ? 'Pause careers video' : 'Play careers video'}
           onClick={() => {
-            setUserPlayback(!playing)
             const video = videoRef.current
-            if (playing) video?.pause()
-            else video?.play().catch(() => {})
+            if (!video) return
+            const shouldPlay = video.paused
+            setUserPlayback(shouldPlay)
+            if (shouldPlay) {
+              video.muted = true
+              video.play().catch(() => {})
+            } else {
+              video.pause()
+            }
           }}
           style={{ position: 'absolute', top: 12, right: 12, zIndex: 2, display: 'grid', placeItems: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.4)', background: 'rgba(8,35,26,.75)', color: '#fff', cursor: 'pointer' }}
         >
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
         </button>
+      )}
+      {failed && (
+        <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, color: '#fff', textAlign: 'center' }}>
+          Video temporarily unavailable.
+        </div>
       )}
       <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
     </figure>
