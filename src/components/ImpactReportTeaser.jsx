@@ -1,62 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import '../impact-report-teaser.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
-
-function ImpactFilm() {
-  const videoRef = useRef(null)
-  const [nearViewport, setNearViewport] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReducedMotion(query.matches)
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [])
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (!('IntersectionObserver' in window)) {
-      setNearViewport(true)
-      return
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setNearViewport(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '120px 0px' })
-    observer.observe(video)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (reducedMotion) videoRef.current?.pause()
-  }, [reducedMotion])
-
-  return (
-    <div className="page-shell" style={{ paddingTop: 'clamp(20px, 4vw, 48px)', paddingBottom: 'clamp(24px, 5vw, 64px)' }}>
-      <video
-        ref={videoRef}
-        src={nearViewport ? asset('Brutti_Impact_Website.mp4') : undefined}
-        aria-label="Brutti impact film — artisans and recovered pallet wood"
-        autoPlay={nearViewport && !reducedMotion}
-        muted
-        loop
-        playsInline
-        controls
-        preload="none"
-        width={1280}
-        height={576}
-        style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '20 / 9', borderRadius: 12, background: '#183d2d', objectFit: 'contain' }}
-      />
-    </div>
-  )
-}
 
 export default function ImpactReportTeaser() {
   // Render a single CTA in the correct DOM position for the current viewport.
@@ -69,7 +16,6 @@ export default function ImpactReportTeaser() {
     return () => query.removeEventListener('change', sync)
   }, [])
   return (
-    <>
     <section id="impact-report" className="impact-teaser section-pad" aria-labelledby="impact-teaser-title">
       <div className="impact-teaser__glow impact-teaser__glow--one" aria-hidden="true" />
       <div className="impact-teaser__glow impact-teaser__glow--two" aria-hidden="true" />
@@ -191,7 +137,5 @@ export default function ImpactReportTeaser() {
         </a>}
       </div>
     </section>
-    <ImpactFilm />
-    </>
   )
 }
