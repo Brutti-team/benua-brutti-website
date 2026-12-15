@@ -444,9 +444,10 @@
     justify-self: center !important;
     margin: 2px auto 4px !important;
   }
+  /* Restore the original edge-to-edge cover: no pale letterboxing
+     along the spine. Keep the book dimensions and page stack unchanged. */
   html body main #impact-report.impact-teaser .impact-teaser__page img {
-    object-fit: contain !important;
-    background: #eee8dc;
+    object-fit: cover !important;
   }
   html body main #impact-report.impact-teaser .impact-teaser__open-label {
     right: 2% !important;
