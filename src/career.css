@@ -5005,3 +5005,68 @@
 @media (min-width: 641px) and (max-width: 900px) {
   .career-page .recruitment__internship { --intern-photo-width: 38%; }
 }
+
+
+/* Why with us — balanced typography */
+.career-page #why-us .recruitment__why-copy {
+  min-width: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.career-page #why-us .recruitment__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+}
+.career-page #why-us #recruitment-why-title {
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+  font-size: clamp(30px, 3.1vw, 44px) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.04em !important;
+  text-wrap: initial;
+}
+.career-page #why-us #recruitment-why-title em {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: .98em;
+  letter-spacing: -.03em !important;
+  color: #27735c;
+}
+.career-page #why-us .recruitment__why-copy > p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.career-page #why-us .recruitment__reasons {
+  margin-top: 20px;
+}
+.career-page #why-us .recruitment__reasons > div {
+  padding: 12px 0;
+}
+.career-page #why-us .recruitment__reasons strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.career-page #why-us .recruitment__reasons small {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .career-page #why-us #recruitment-why-title {
+    font-size: clamp(27px, 7.5vw, 35px) !important;
+  }
+  .career-page #why-us .recruitment__why-copy > p {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .career-page #why-us .recruitment__reasons {
+    margin-top: 16px;
+  }
+  .career-page #why-us .recruitment__reasons strong { font-size: 14px; }
+  .career-page #why-us .recruitment__reasons small { font-size: 12px; }
+}
