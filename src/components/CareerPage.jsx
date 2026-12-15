@@ -44,24 +44,6 @@ const roles = [
   },
 ]
 
-const culture = [
-  {
-    title: 'Learn by making',
-    description: 'You will learn through real work, real materials and real project challenges, not just observation.',
-    icon: Sparkles,
-  },
-  {
-    title: 'Build together',
-    description: 'Workshop, operations, creative and digital work move as one team. Good ideas can come from anyone.',
-    icon: Users,
-  },
-  {
-    title: 'Respect the craft',
-    description: 'We care about details, materials, useful design and creating work that can last.',
-    icon: Hammer,
-  },
-]
-
 function backHome() {
   window.location.href = '/'
 }
@@ -87,7 +69,6 @@ export default function CareerPage() {
 
       <nav className="career-page__section-nav" aria-label="Career page sections">
         <a href="#why-us">Why with us</a>
-        <a href="#culture">Culture</a>
         <a href="#internship">Internship</a>
         <a href="#openings">Open positions</a>
         <a href="#apply">Email</a>
@@ -159,24 +140,9 @@ export default function CareerPage() {
           </div>
         </section>
 
-        <section id="culture" className="recruitment__section" aria-labelledby="recruitment-culture-title">
-          <header className="recruitment__heading">
-            <div><span className="recruitment__eyebrow">02 / Our culture</span><h2 id="recruitment-culture-title">Good work starts <em>with people.</em></h2></div>
-            <p>Three values that shape the way we work, learn and build together.</p>
-          </header>
-          <div className="recruitment__culture-grid">
-            {culture.map(({ title, description, icon: Icon }, index) => (
-              <article className="recruitment__culture-card" key={title}>
-                <div className="recruitment__card-top"><span className="recruitment__icon"><Icon size={22} aria-hidden="true" /></span><small>0{index + 1}</small></div>
-                <h3>{title}</h3><p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
           <div className="recruitment__intern-copy">
-            <span className="recruitment__eyebrow">03 / Internship programme</span>
+            <span className="recruitment__eyebrow">02 / Internship programme</span>
             <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
             <p>For students looking beyond the classroom. Depending on current projects, explore workshop operations, creative work, business operations and digital initiatives.</p>
             <div className="recruitment__tags"><span>Hands-on learning</span><span>Real projects</span><span>Multi-disciplinary team</span></div>
@@ -187,7 +153,7 @@ export default function CareerPage() {
 
         <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
           <header className="recruitment__heading">
-            <div><span className="recruitment__eyebrow">04 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
+            <div><span className="recruitment__eyebrow">03 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
             <p>Role availability may change. Contact HR for current openings and details.</p>
           </header>
           <div className="recruitment__roles">
@@ -216,7 +182,7 @@ export default function CareerPage() {
 
         <section className="recruitment__section recruitment__steps-section" aria-labelledby="recruitment-steps-title">
           <header className="recruitment__heading">
-            <div><span className="recruitment__eyebrow">05 / How to apply</span><h2 id="recruitment-steps-title">Ready to <em>get started?</em></h2></div>
+            <div><span className="recruitment__eyebrow">04 / How to apply</span><h2 id="recruitment-steps-title">Ready to <em>get started?</em></h2></div>
           </header>
           <ol className="recruitment__steps">
             <li><span>01</span><h3>Prepare your CV</h3><p>Include your experience, skills and portfolio if relevant.</p></li>
