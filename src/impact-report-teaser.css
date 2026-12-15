@@ -442,7 +442,7 @@
     height: auto !important;
     aspect-ratio: .79 !important;
     justify-self: center !important;
-    margin: 2px auto 4px !important;
+    margin: 14px auto 18px !important;
   }
   /* Restore the original edge-to-edge cover: no pale letterboxing
      along the spine. Keep the book dimensions and page stack unchanged. */
@@ -482,5 +482,6 @@
   }
   html body main #impact-report.impact-teaser .impact-teaser__book {
     width: min(67vw, 250px, max(145px, calc((100svh - 340px) * .79))) !important;
+    margin: 10px auto 14px !important;
   }
 }
