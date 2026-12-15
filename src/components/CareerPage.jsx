@@ -133,7 +133,14 @@ function CareerWeldingFilm() {
   }, [nearViewport, wantsPlay, failed])
 
   return (
-    <figure className="recruitment__team" ref={figureRef}>
+    <motion.figure
+      className="recruitment__team"
+      ref={figureRef}
+      initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
       {nearViewport && !failed && (
         <video
           ref={videoRef}
@@ -173,7 +180,7 @@ function CareerWeldingFilm() {
         <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, color: '#fff', textAlign: 'center' }}>Video temporarily unavailable.</div>
       )}
       <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
-    </figure>
+    </motion.figure>
   )
 }
 
@@ -245,16 +252,28 @@ export default function CareerPage() {
         <section id="why-us" className="recruitment__why" aria-labelledby="recruitment-why-title">
           <CareerWeldingFilm />
           <div className="recruitment__why-copy">
-            <span className="recruitment__eyebrow">01 / Why with us</span>
-            <h2 id="recruitment-why-title">Your work has <em>purpose.</em></h2>
-            <p>Brutti is a hands-on environment where ideas move from conversations into real projects. Bring your curiosity, learn alongside the team and see the results of your work.</p>
+            <motion.span className="recruitment__eyebrow" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}>01 / Why with us</motion.span>
+            <motion.h2 id="recruitment-why-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}>Your work has <em>purpose.</em></motion.h2>
+            <motion.p initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}>Brutti is a hands-on environment where ideas move from conversations into real projects. Bring your curiosity, learn alongside the team and see the results of your work.</motion.p>
             <div className="recruitment__reasons">
               {[
                 { icon: Hammer, title: 'Real experience', text: 'Learn through practical projects.' },
                 { icon: Users, title: 'Different disciplines', text: 'Work alongside people with different skills.' },
                 { icon: Sparkles, title: 'Meaningful work', text: 'Make useful things with visible impact.' },
-              ].map(({ icon: Icon, title, text }) => (
-                <div key={title}><span className="recruitment__icon"><Icon size={19} aria-hidden="true" /></span><div><strong>{title}</strong><small>{text}</small></div></div>
+              ].map(({ icon: Icon, title, text }, index) => (
+                <motion.div key={title} initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.08 + index * 0.09, ease: [0.22, 1, 0.36, 1] }}><span className="recruitment__icon"><Icon size={19} aria-hidden="true" /></span><div><strong>{title}</strong><small>{text}</small></div></motion.div>
               ))}
             </div>
           </div>
