@@ -4507,7 +4507,13 @@
   letter-spacing: -.055em;
   text-wrap: initial;
 }
-.career-page__hero .career-hero__copy h1 em { margin-top: .06em; }
+.career-page__hero .career-hero__copy h1 em {
+  margin-top: .06em;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
 .career-page__hero .career-hero__copy .career-kicker { margin-bottom: 20px; }
 .career-page__hero .career-hero__copy .career-hero__description {
   max-width: 540px;
