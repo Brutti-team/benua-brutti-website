@@ -390,13 +390,13 @@
   html body main #impact-report.impact-teaser.section-pad {
     /* Fill the visible phone screen below the floating navigation. */
     box-sizing: border-box;
-    min-height: calc(100vh - 76px) !important;
-    min-height: calc(100svh - 76px) !important;
+    min-height: calc(100vh - 64px) !important;
+    min-height: calc(100svh - 64px) !important;
     height: auto !important;
     display: grid !important;
     align-items: center !important;
-    padding-top: clamp(28px, 6svh, 52px) !important;
-    padding-bottom: clamp(22px, 4svh, 36px) !important;
+    padding-top: clamp(24px, 4.5svh, 38px) !important;
+    padding-bottom: clamp(20px, 3svh, 28px) !important;
     scroll-margin-top: 76px;
   }
   html body main #impact-report.impact-teaser > .impact-teaser__shell {
@@ -407,7 +407,7 @@
     grid-template-columns: minmax(0, 1fr) !important;
     align-items: center !important;
     align-content: center !important;
-    row-gap: clamp(12px, 2svh, 20px) !important;
+    row-gap: clamp(12px, 1.8svh, 18px) !important;
   }
   html body main #impact-report.impact-teaser .impact-teaser__eyebrow {
     margin: 0 0 10px !important;
@@ -437,7 +437,7 @@
     box-sizing: border-box !important;
   }
   html body main #impact-report.impact-teaser .impact-teaser__book {
-    width: min(68vw, 280px, max(150px, calc((100svh - 410px) * .79))) !important;
+    width: min(76vw, 320px, max(160px, calc((100svh - 370px) * .79))) !important;
     max-width: 100% !important;
     height: auto !important;
     aspect-ratio: .79 !important;
@@ -480,6 +480,6 @@
     row-gap: 10px !important;
   }
   html body main #impact-report.impact-teaser .impact-teaser__book {
-    width: min(60vw, 220px, max(140px, calc((100svh - 360px) * .79))) !important;
+    width: min(67vw, 250px, max(145px, calc((100svh - 340px) * .79))) !important;
   }
 }
