@@ -4963,3 +4963,36 @@
     animation: none !important;
   }
 }
+
+/* Compact internship banner: content, not the portrait image, sets its height. */
+@media (min-width: 641px) {
+  .career-page .recruitment__internship {
+    --intern-photo-width: 37.5%;
+    min-height: 280px;
+    align-items: stretch;
+  }
+  .career-page .recruitment__intern-copy {
+    grid-column: 1;
+    align-self: center;
+    padding: clamp(22px, 2.5vw, 34px);
+    min-width: 0;
+  }
+  .career-page .recruitment__internship > img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--intern-photo-width);
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 56%;
+  }
+  .career-page .recruitment__internship h2 {
+    font-size: clamp(29px, 3vw, 42px);
+    line-height: 1.1;
+  }
+  .career-page .recruitment__intern-copy .recruitment__button { margin-top: 16px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .career-page .recruitment__internship { --intern-photo-width: 38%; }
+}
