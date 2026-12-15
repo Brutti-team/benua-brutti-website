@@ -81,7 +81,7 @@ function CareerHeroFilm() {
           onPlaying={() => { setReady(true); setPlaying(true) }}
           onPause={() => setPlaying(false)}
           onError={() => { setFailed(true); setPlaying(false) }}
-          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#153f32', opacity: ready ? 1 : 0 }}
+          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32', opacity: ready ? 1 : 0 }}
         />
       )}
       {loaded && !failed && (
