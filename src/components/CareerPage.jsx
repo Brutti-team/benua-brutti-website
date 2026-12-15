@@ -62,12 +62,6 @@ const culture = [
   },
 ]
 
-const achievements = [
-  { value: '57+', label: 'tonnes of pallet wood rescued' },
-  { value: '600+', label: 'trees being saved' },
-  { value: 'Sabah', label: 'built locally, made with purpose' },
-]
-
 function backHome() {
   window.location.href = '/'
 }
@@ -94,7 +88,6 @@ export default function CareerPage() {
       <nav className="career-page__section-nav" aria-label="Career page sections">
         <a href="#why-us">Why with us</a>
         <a href="#culture">Culture</a>
-        <a href="#achievement">Achievement</a>
         <a href="#internship">Internship</a>
         <a href="#openings">Open positions</a>
         <a href="#apply">Email</a>
@@ -181,16 +174,9 @@ export default function CareerPage() {
           </div>
         </section>
 
-        <section id="achievement" className="recruitment__impact" aria-label="Our collective impact">
-          <div><span className="recruitment__eyebrow">03 / Our impact</span><h2>Be part of something <em>meaningful.</em></h2></div>
-          <div className="recruitment__metrics">
-            {achievements.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
-          </div>
-        </section>
-
         <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
           <div className="recruitment__intern-copy">
-            <span className="recruitment__eyebrow">04 / Internship programme</span>
+            <span className="recruitment__eyebrow">03 / Internship programme</span>
             <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
             <p>For students looking beyond the classroom. Depending on current projects, explore workshop operations, creative work, business operations and digital initiatives.</p>
             <div className="recruitment__tags"><span>Hands-on learning</span><span>Real projects</span><span>Multi-disciplinary team</span></div>
@@ -201,7 +187,7 @@ export default function CareerPage() {
 
         <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
           <header className="recruitment__heading">
-            <div><span className="recruitment__eyebrow">05 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
+            <div><span className="recruitment__eyebrow">04 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
             <p>Role availability may change. Contact HR for current openings and details.</p>
           </header>
           <div className="recruitment__roles">
@@ -230,7 +216,7 @@ export default function CareerPage() {
 
         <section className="recruitment__section recruitment__steps-section" aria-labelledby="recruitment-steps-title">
           <header className="recruitment__heading">
-            <div><span className="recruitment__eyebrow">06 / How to apply</span><h2 id="recruitment-steps-title">Ready to <em>get started?</em></h2></div>
+            <div><span className="recruitment__eyebrow">05 / How to apply</span><h2 id="recruitment-steps-title">Ready to <em>get started?</em></h2></div>
           </header>
           <ol className="recruitment__steps">
             <li><span>01</span><h3>Prepare your CV</h3><p>Include your experience, skills and portfolio if relevant.</p></li>
