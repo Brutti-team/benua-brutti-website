@@ -5072,20 +5072,29 @@
 }
 
 
-/* Why with us — compact welding video frame */
+/* Why with us — align welding frame with the text column */
 .career-page #why-us .recruitment__team {
   align-self: center;
   justify-self: center;
-  width: 90%;
+  width: 100%;
   max-width: 540px;
   min-height: 0;
-  height: clamp(250px, 25vw, 345px);
+  height: clamp(210px, 44vw, 310px);
 }
-@media (max-width: 900px) {
+@media (min-width: 901px) {
+  .career-page #why-us {
+    align-items: stretch;
+  }
   .career-page #why-us .recruitment__team {
-    width: 100%;
-    max-width: 540px;
-    height: clamp(210px, 44vw, 310px);
+    align-self: stretch;
+    height: auto;
+  }
+  .career-page #why-us .recruitment__why-copy {
+    align-self: stretch;
+    padding-block: 0;
+  }
+  .career-page #why-us .recruitment__reasons > div:last-child {
+    padding-bottom: 0;
   }
 }
 @media (max-width: 640px) {
