@@ -4507,13 +4507,14 @@
   letter-spacing: -.055em;
   text-wrap: initial;
 }
-.career-page__hero .career-hero__copy h1 em {
+/* Match the homepage "worth." accent; override global h1 em typography. */
+.career-page .career-page__hero #career-hero-title em {
   margin-top: .06em;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -.04em;
-  text-shadow: none;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: -.04em !important;
+  text-shadow: none !important;
 }
 .career-page__hero .career-hero__copy .career-kicker { margin-bottom: 20px; }
 .career-page__hero .career-hero__copy .career-hero__description {
