@@ -4509,11 +4509,12 @@
 }
 /* Match the homepage "worth." accent; override global h1 em typography. */
 .career-page .career-page__hero #career-hero-title em {
-  margin-top: .06em;
+  margin-top: .08em;
   font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: .88em !important;
   font-style: normal !important;
-  font-weight: 700 !important;
-  letter-spacing: -.04em !important;
+  font-weight: 400 !important;
+  letter-spacing: -.035em !important;
   text-shadow: none !important;
 }
 .career-page__hero .career-hero__copy .career-kicker { margin-bottom: 20px; }
