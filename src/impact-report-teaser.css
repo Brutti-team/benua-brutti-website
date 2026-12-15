@@ -416,7 +416,7 @@
     line-height: 1.2 !important;
   }
   html body main #impact-report.impact-teaser h2#impact-teaser-title {
-    font-size: clamp(26px, 7.6vw, 34px) !important;
+    font-size: clamp(32px, 9.2vw, 42px) !important;
     line-height: 1.04 !important;
     letter-spacing: -.045em !important;
   }
