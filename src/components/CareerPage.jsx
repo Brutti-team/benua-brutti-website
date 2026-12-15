@@ -5,14 +5,6 @@ import '../career.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
-// The optional source asset is bundled only when it exists, so the current
-// photo remains available even before the video is uploaded.
-const heroVideo = import.meta.glob('../career-hero*.mp4', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})['../career-hero.mp4']
-
 const roles = [
   {
     title: 'Internship Programme',
@@ -50,7 +42,7 @@ function backHome() {
   window.location.href = '/'
 }
 
-function CareerTeamFilm() {
+function CareerHeroFilm() {
   const figureRef = useRef(null)
   const videoRef = useRef(null)
   const inView = useInView(figureRef, { amount: 0.2 })
@@ -75,8 +67,8 @@ function CareerTeamFilm() {
   }, [inView, loaded, failed, wantsPlay])
 
   return (
-    <figure className="recruitment__team" ref={figureRef}>
-      <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
+    <figure className="career-hero__visual" ref={figureRef}>
+      <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work in the workshop" decoding="async" fetchPriority="high" />
       {loaded && !failed && (
         <video
           ref={videoRef}
@@ -89,13 +81,13 @@ function CareerTeamFilm() {
           onPlaying={() => { setReady(true); setPlaying(true) }}
           onPause={() => setPlaying(false)}
           onError={() => { setFailed(true); setPlaying(false) }}
-          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#102c23', opacity: ready ? 1 : 0 }}
+          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#153f32', opacity: ready ? 1 : 0 }}
         />
       )}
       {loaded && !failed && (
         <button
           type="button"
-          aria-label={playing ? 'Pause team video' : 'Play team video'}
+          aria-label={playing ? 'Pause careers video' : 'Play careers video'}
           onClick={() => {
             setUserPlayback(!playing)
             const video = videoRef.current
@@ -107,7 +99,7 @@ function CareerTeamFilm() {
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
         </button>
       )}
-      <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+      <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
     </figure>
   )
 }
@@ -160,31 +152,17 @@ export default function CareerPage() {
                 </a>
               </div>
             </div>
-            <figure className="career-hero__visual">
-              <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work in the workshop" decoding="async" fetchPriority="high" />
-              {heroVideo && !(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && (
-                <video
-                  src={heroVideo}
-                  poster={asset('career-roles/artisan-work.webp')}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-hidden="true"
-                  onError={(event) => { event.currentTarget.style.display = 'none' }}
-                  style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 48%', filter: 'saturate(.9) brightness(.95)' }}
-                />
-              )}
-              <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
-            </figure>
+            <CareerHeroFilm />
           </div>
         </div>
       </section>
 
       <div className="recruitment">
         <section id="why-us" className="recruitment__why" aria-labelledby="recruitment-why-title">
-          <CareerTeamFilm />
+          <figure className="recruitment__team">
+            <img src={asset('brutti full team.webp')} alt="The Brutti team" loading="lazy" decoding="async" />
+            <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+          </figure>
           <div className="recruitment__why-copy">
             <span className="recruitment__eyebrow">01 / Why with us</span>
             <h2 id="recruitment-why-title">Your work has <em>purpose.</em></h2>
