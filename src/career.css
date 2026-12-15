@@ -5102,3 +5102,16 @@
     height: clamp(180px, 55vw, 250px);
   }
 }
+
+
+/* Internship banner — align with Why with us outer edges */
+@media (min-width: 901px) {
+  .career-page .recruitment > #internship.recruitment__internship {
+    /* Same left inset as the centered, max-540px video in the first grid column. */
+    margin-inline-start: max(0px, calc((100% - clamp(25px, 5vw, 65px) - 1080px) / 4));
+    margin-inline-end: 0;
+    width: auto;
+    align-self: stretch;
+    min-width: 0;
+  }
+}
