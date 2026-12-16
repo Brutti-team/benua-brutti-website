@@ -6333,7 +6333,7 @@
 .career-page #openings .recruitment__role-dialog {
   box-sizing: border-box; position: fixed; inset: 0; margin: auto; padding: 0;
   width: min(580px, calc(100% - 32px)); max-width: none; max-height: min(86dvh, 760px);
-  overflow: auto; overscroll-behavior: contain; border: 1px solid #dce3d9;
+  overflow: auto; overscroll-behavior: contain; border: 0;
   border-radius: 22px; background: #fdfcf8; color: #123c31; box-shadow: 0 24px 80px rgba(0,0,0,.24);
 }
 .career-page #openings .recruitment__role-dialog::backdrop { background: rgba(8,35,26,.65); }
@@ -6389,13 +6389,15 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   max-height: min(90dvh, 760px);
   overflow: hidden;
   scrollbar-width: none;
+  border: 0;
+  outline: none;
   border-radius: 22px;
 }
 .career-page #openings .recruitment__role-dialog-inner {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  max-height: min(calc(90vh - 2px), 758px);
-  max-height: min(calc(90dvh - 2px), 758px);
+  max-height: min(90vh, 760px);
+  max-height: min(90dvh, 760px);
   min-height: 0;
 }
 .career-page #openings .recruitment__role-dialog-header {
