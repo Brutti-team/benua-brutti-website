@@ -279,52 +279,55 @@ export default function CareerPage() {
           </div>
         </section>
 
-        <div className="recruitment__path-grid">
-          <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
-            <div className="recruitment__path-copy">
-              <span className="recruitment__eyebrow">01 / Career opportunities</span>
-              <h2 id="recruitment-career-path-title">Build your career <em>with Brutti.</em></h2>
-              <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
-              <div className="recruitment__path-benefits">
-                {['Artisan', 'Machinist', 'Operator', 'Creative Team'].map((label, index) => (
-                  <motion.span
-                    key={label}
-                    initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.35 }}
-                    transition={{ duration: reduceHeadlineMotion ? 0 : 0.48, delay: reduceHeadlineMotion ? 0 : index * 0.10, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {label}
-                  </motion.span>
-                ))}
+        <section className="recruitment__path-showcase" aria-labelledby="recruitment-path-title">
+          <header className="recruitment__path-heading">
+            <span className="recruitment__path-kicker">Careers at Brutti</span>
+            <h2 id="recruitment-path-title">Be Part of <em>Our Team</em></h2>
+            <p>Build, create and grow with a team that turns ideas into real impact.</p>
+          </header>
+          <div className="recruitment__path-grid">
+            <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
+              <img className="recruitment__path-photo" src={asset('pallet.webp')} alt="" loading="lazy" decoding="async" />
+              <div className="recruitment__path-copy">
+                <span className="recruitment__eyebrow">01 / Career opportunities</span>
+                <h2 id="recruitment-career-path-title">Build your career <em>with Brutti.</em></h2>
+                <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
+                <div className="recruitment__path-benefits">
+                  {[[Hammer, 'Artisan'], [Cog, 'Machinist'], [Wrench, 'Operator'], [Users, 'Creative Team']].map(([Icon, label], index) => (
+                    <motion.span key={label}
+                      initial={reduceHeadlineMotion ? false : { opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.35 }}
+                      transition={{ duration: reduceHeadlineMotion ? 0 : 0.45, delay: reduceHeadlineMotion ? 0 : index * 0.07 }}>
+                      <Icon size={14} aria-hidden="true" />{label}
+                    </motion.span>
+                  ))}
+                </div>
+                <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-              <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </div>
-
-          </section>
-          <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
-            <div className="recruitment__intern-copy">
-              <span className="recruitment__eyebrow">02 / Internship programme</span>
-              <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
-              <p>Put your learning into practice through real projects in workshop operations, creative work, business operations or digital initiatives, depending on project availability.</p>
-              <div className="recruitment__tags recruitment__intern-benefits">
-                {['Hands-on learning', 'Real projects', 'Multi-disciplinary team'].map((label, index) => (
-                  <motion.span
-                    key={label}
-                    initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.35 }}
-                    transition={{ duration: reduceHeadlineMotion ? 0 : 0.48, delay: reduceHeadlineMotion ? 0 : index * 0.10, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {label}
-                  </motion.span>
-                ))}
+            </section>
+            <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
+              <img className="recruitment__path-photo" src={asset('career-roles/internship-work.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
+              <div className="recruitment__intern-copy">
+                <span className="recruitment__eyebrow">02 / Internship programme</span>
+                <h2 id="recruitment-intern-title">Learn by doing. <em>Grow through experience.</em></h2>
+                <p>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</p>
+                <div className="recruitment__tags recruitment__intern-benefits">
+                  {[[GraduationCap, 'Hands-on learning'], [BriefcaseBusiness, 'Real projects'], [Users, 'Multi-disciplinary team']].map(([Icon, label], index) => (
+                    <motion.span key={label}
+                      initial={reduceHeadlineMotion ? false : { opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.35 }}
+                      transition={{ duration: reduceHeadlineMotion ? 0 : 0.45, delay: reduceHeadlineMotion ? 0 : index * 0.07 }}>
+                      <Icon size={14} aria-hidden="true" />{label}
+                    </motion.span>
+                  ))}
+                </div>
+                <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-              <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </div>
-
-          </section>
-        </div>
+            </section>
+          </div>
+        </section>
 
         <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
           <header className="recruitment__heading">
