@@ -5943,3 +5943,81 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row .recruitment__eyebrow,
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row .recruitment__eyebrow { font-size: clamp(23px,6.1vw,30px) !important; }
 }
+
+
+/* Careers showcase — subtle motion and interactive polish */
+.career-page .recruitment__path-showcase .recruitment__path-grid > section,
+.career-page .recruitment__path-showcase .recruitment__path-grid > #internship {
+  transition: translate .32s ease, border-color .32s ease, box-shadow .32s ease;
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo {
+  transition: filter .45s ease, object-position .65s cubic-bezier(.22,1,.36,1);
+}
+.career-page .recruitment__path-showcase #recruitment-path-title em::after {
+  transition: opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
+  transform-origin: left center;
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 24%, rgba(255,255,255,.65) 49%, transparent 76%);
+  transform: translateX(-110%);
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button svg {
+  transition: transform .28s ease;
+}
+@keyframes bruttiCareerButtonGlint {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .career-page .recruitment__path-showcase .recruitment__path-grid > section:hover,
+  .career-page .recruitment__path-showcase .recruitment__path-grid > #internship:hover {
+    translate: 0 -4px;
+    border-color: rgba(225,200,159,.78);
+    box-shadow: 0 14px 28px rgba(0,0,0,.22);
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid > section:hover .recruitment__path-photo {
+    filter: brightness(1.07) saturate(1.04);
+    object-position: 38% 46%;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid > #internship:hover .recruitment__path-photo {
+    object-position: 25% 46%;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-heading:hover #recruitment-path-title em::after {
+    opacity: 1;
+    transform: scaleX(1.045);
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:hover {
+    background-color: #fff8e9;
+    box-shadow: 0 7px 18px rgba(0,0,0,.2);
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:hover::after {
+    animation: bruttiCareerButtonGlint .75s ease-out both;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:hover svg {
+    transform: translate(2px,-2px);
+  }
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:focus-visible {
+  outline: 2px solid #e1c89f;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-page .recruitment__path-showcase .recruitment__path-grid > section,
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo,
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button,
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button svg,
+  .career-page .recruitment__path-showcase #recruitment-path-title em::after {
+    transition: none;
+  }
+}
