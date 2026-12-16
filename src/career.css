@@ -5745,21 +5745,21 @@
   position: absolute;
   inset: 0 0 0 auto;
   z-index: -1;
-  width: 43%;
+  width: 36%;
   height: 100%;
   max-height: none;
   min-height: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: 38% center;
   border-radius: 0;
-  /* A clean diagonal edge with rounded transitions, revealing more of the photo near the base. */
-  clip-path: polygon(76% 0, 100% 0, 100% 100%, 0 100%, 10% 99%, 19% 97%, 27% 93%, 34% 88%, 39% 81%, 44% 71%, 51% 57%, 58% 43%, 65% 29%, 71% 15%, 73% 8%, 75% 3%);
+  /* Reveal the worker's face and hands, while keeping a clear diagonal edge. */
+  clip-path: polygon(36% 0, 100% 0, 100% 100%, 0 100%, 7% 98%, 12% 94%, 15% 87%, 19% 72%, 23% 54%, 28% 35%, 33% 13%);
   -webkit-mask-image: none;
   mask-image: none;
   pointer-events: none;
 }
 .career-page .recruitment__path-showcase #internship .recruitment__path-photo {
-  object-position: center center;
+  object-position: 25% center;
 }
 .career-page .recruitment__path-showcase .recruitment__path-grid > section::before {
   content: '';
@@ -5851,7 +5851,7 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo {
     width: 35%;
     opacity: 1;
-    clip-path: polygon(100% 0, 100% 100%, 0 100%, 19% 96%, 35% 87%, 53% 75%, 75% 60%, 89% 43%, 97% 20%);
+    clip-path: polygon(65% 0, 100% 0, 100% 100%, 0 100%, 15% 95%, 24% 86%, 33% 70%, 44% 49%, 55% 25%);
   }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy,
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy { padding: 24px 20px; }
