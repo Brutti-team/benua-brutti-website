@@ -5557,7 +5557,24 @@
 .career-page .recruitment__path-grid .recruitment__path-copy,
 .career-page .recruitment__path-grid #internship .recruitment__intern-copy {
   flex: 1 1 auto;
-  padding: clamp(22px, 2.7vw, 36px);
+  padding: clamp(18px, 2vw, 26px);
+}
+.career-page .recruitment__path-grid .recruitment__eyebrow::before,
+.career-page .recruitment__path-grid #internship .recruitment__eyebrow::before {
+  content: none;
+  display: none;
+}
+.career-page .recruitment__path-grid #recruitment-career-path-title,
+.career-page .recruitment__path-grid #internship #recruitment-intern-title {
+  font-size: clamp(26px, 2.55vw, 35px) !important;
+  margin-top: 10px;
+}
+.career-page .recruitment__path-grid .recruitment__path-copy > p,
+.career-page .recruitment__path-grid #internship .recruitment__intern-copy > p {
+  margin: 12px 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 62ch;
 }
 .career-page .recruitment__path-grid .recruitment__path-benefits,
 .career-page .recruitment__path-grid #internship .recruitment__intern-benefits {
@@ -5567,25 +5584,35 @@
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  gap: 7px;
-  margin: 0 0 20px;
+  gap: 6px;
+  margin: 0 0 14px;
   width: 100%;
 }
 .career-page .recruitment__path-grid .recruitment__path-benefits span,
 .career-page .recruitment__path-grid #internship .recruitment__intern-benefits span {
-  padding: 6px 10px;
+  padding: 5px 9px;
   font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;
 }
+.career-page .recruitment__path-grid .recruitment__path-copy .recruitment__button,
+.career-page .recruitment__path-grid #internship .recruitment__intern-copy .recruitment__button {
+  padding: 9px 16px;
+  min-height: 40px;
+  font-size: 12px;
+}
 @media (max-width: 700px) {
   .career-page .recruitment__path-grid .recruitment__path-copy,
   .career-page .recruitment__path-grid #internship .recruitment__intern-copy {
-    padding: 22px 20px;
+    padding: 20px 18px;
+  }
+  .career-page .recruitment__path-grid #recruitment-career-path-title,
+  .career-page .recruitment__path-grid #internship #recruitment-intern-title {
+    font-size: clamp(24px, 6.6vw, 30px) !important;
   }
   .career-page .recruitment__path-grid .recruitment__path-benefits,
   .career-page .recruitment__path-grid #internship .recruitment__intern-benefits {
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 5px;
+    margin-bottom: 12px;
   }
 }
