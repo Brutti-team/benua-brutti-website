@@ -186,6 +186,14 @@ function CareerWeldingFilm() {
 
 export default function CareerPage() {
   const reduceHeadlineMotion = useReducedMotion()
+  const showcaseItem = {
+    hidden: { opacity: 0, y: reduceHeadlineMotion ? 0 : 8 },
+    visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] } },
+  }
+  const showcasePhoto = {
+    hidden: { opacity: reduceHeadlineMotion ? 1 : 0.35 },
+    visible: { opacity: 1, transition: { duration: reduceHeadlineMotion ? 0 : 0.65 } },
+  }
   const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
 
   return (
@@ -280,43 +288,52 @@ export default function CareerPage() {
         </section>
 
         <section className="recruitment__path-showcase" aria-labelledby="recruitment-path-title">
-          <motion.header className="recruitment__path-heading" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+          <motion.header className="recruitment__path-heading" initial={reduceHeadlineMotion ? false : 'hidden'}
+              whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="recruitment__path-kicker">Careers at Brutti</span>
-            <h2 id="recruitment-path-title">Be Part of <em>Our Team</em></h2>
-            <p>Build, create and grow with a team that turns ideas into real impact.</p>
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0, delayChildren: reduceHeadlineMotion ? 0 : 0 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
+              }}>
+            <motion.span className="recruitment__path-kicker" variants={showcaseItem}>Careers at Brutti</motion.span>
+            <motion.h2 id="recruitment-path-title" variants={showcaseItem}>Be Part of <em>Our Team</em></motion.h2>
+            <motion.p variants={showcaseItem}>Build, create and grow with a team that turns ideas into real impact.</motion.p>
           </motion.header>
           <div className="recruitment__path-grid">
-            <motion.section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+            <motion.section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title" initial={reduceHeadlineMotion ? false : 'hidden'}
+              whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}>
-              <img className="recruitment__path-photo" src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.04, delayChildren: reduceHeadlineMotion ? 0 : 0.04 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
+              }}>
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
               <div className="recruitment__path-copy">
-                <div className="recruitment__path-title-row">
+                <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">01</span>
                   <h2 id="recruitment-career-path-title">Career Opportunities</h2>
-                </div>
-                <div className="recruitment__path-subtitle">Build your career <em>with Brutti.</em></div>
-                <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
-                <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </motion.div>
+                <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Build your career <em>with Brutti.</em></motion.div>
+                <motion.p variants={showcaseItem}>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</motion.p>
+                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseItem} href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
-            <motion.section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+            <motion.section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title" initial={reduceHeadlineMotion ? false : 'hidden'}
+              whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}>
-              <img className="recruitment__path-photo" src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.12, delayChildren: reduceHeadlineMotion ? 0 : 0.12 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
+              }}>
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
               <div className="recruitment__intern-copy">
-                <div className="recruitment__path-title-row">
+                <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">02</span>
                   <h2 id="recruitment-intern-title">Internship Programme</h2>
-                </div>
-                <div className="recruitment__path-subtitle">Learn by doing. <em>Grow through experience.</em></div>
-                <p>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</p>
-                <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </motion.div>
+                <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Learn by doing. <em>Grow through experience.</em></motion.div>
+                <motion.p variants={showcaseItem}>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</motion.p>
+                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseItem} href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
           </div>
