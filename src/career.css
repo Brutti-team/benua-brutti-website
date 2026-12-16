@@ -5745,19 +5745,21 @@
   position: absolute;
   inset: 0 0 0 auto;
   z-index: -1;
-  width: 30%;
+  width: 43%;
   height: 100%;
   max-height: none;
   min-height: 0;
   object-fit: cover;
   object-position: center;
-  border-radius: 36% 0 0 36% / 22% 0 0 28%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+  border-radius: 0;
+  /* A clean diagonal edge with rounded transitions, revealing more of the photo near the base. */
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 0 100%, 10% 99%, 19% 97%, 27% 93%, 34% 88%, 39% 81%, 44% 71%, 51% 57%, 58% 43%, 65% 29%, 71% 15%, 73% 8%, 75% 3%);
+  -webkit-mask-image: none;
+  mask-image: none;
   pointer-events: none;
 }
 .career-page .recruitment__path-showcase #internship .recruitment__path-photo {
-  object-position: 60% center;
+  object-position: center center;
 }
 .career-page .recruitment__path-showcase .recruitment__path-grid > section::before {
   content: '';
@@ -5846,7 +5848,11 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid { grid-template-columns: 1fr; width: 100%; max-width: 540px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section { border-radius: 18px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section::before { width: 100%; transform: skewX(-9deg); }
-  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo { width: 30%; opacity: .9; -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 70%); mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 70%); }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo {
+    width: 35%;
+    opacity: 1;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%, 19% 96%, 35% 87%, 53% 75%, 75% 60%, 89% 43%, 97% 20%);
+  }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy,
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy { padding: 24px 20px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid #recruitment-career-path-title,
