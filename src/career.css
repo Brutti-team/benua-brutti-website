@@ -5646,18 +5646,26 @@
 
 
 /* Careers showcase — warm editorial workshop styling, scoped to the new wrapper. */
+/* Full-bleed section background; content stays within the recruitment layout. */
 .career-page .recruitment__path-showcase {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  padding: clamp(24px,3vw,42px) clamp(14px,2vw,28px) clamp(22px,3vw,36px);
-  border-radius: 24px;
-  background: linear-gradient(135deg, #0b3f32 0%, #14523f 55%, #0f4637 100%);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+  overflow: visible;
+  padding: clamp(30px,4vw,56px) 0 clamp(30px,4vw,56px);
+  border-radius: 0;
+  background: #0f4637;
+  box-shadow: none;
 }
 .career-page .recruitment__path-showcase::before {
-  content: none;
-  display: none;
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0f4637;
+  box-shadow: 0 0 0 100vmax #0f4637;
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
 }
 .career-page .recruitment__path-showcase .recruitment__path-heading {
   text-align: center;
@@ -5828,7 +5836,7 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy > p { max-width: 86%; }
 }
 @media (max-width: 760px) {
-  .career-page .recruitment__path-showcase { border-radius: 20px; padding: 25px 12px 14px; }
+  .career-page .recruitment__path-showcase { border-radius: 0; padding: 30px 0; }
   .career-page .recruitment__path-showcase .recruitment__path-grid { grid-template-columns: 1fr; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section { border-radius: 18px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section::before { width: 100%; transform: skewX(-9deg); }
