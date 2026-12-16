@@ -186,27 +186,28 @@ function CareerWeldingFilm() {
 
 export default function CareerPage() {
   const reduceHeadlineMotion = useReducedMotion()
+  // Keep every card and its content visible even before the viewport observer fires.
   const showcaseEase = [0.22, 1, 0.36, 1]
   const showcaseItem = {
-    hidden: { clipPath: reduceHeadlineMotion ? 'inset(-12% -3% -12% -3%)' : 'inset(0% 0% 100% 0%)', y: reduceHeadlineMotion ? 0 : 12 },
-    visible: { clipPath: 'inset(-12% -3% -12% -3%)', y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
+    hidden: { y: reduceHeadlineMotion ? 0 : 7 },
+    visible: { y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
   }
   const showcasePhoto = {
-    hidden: { x: reduceHeadlineMotion ? 0 : 36 },
-    visible: { x: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.82, ease: showcaseEase } },
+    hidden: { x: reduceHeadlineMotion ? 0 : 8 },
+    visible: { x: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.7, ease: showcaseEase } },
   }
   const showcaseButton = {
-    hidden: { x: reduceHeadlineMotion ? 0 : -14, clipPath: reduceHeadlineMotion ? 'inset(-35% -8% -35% -8%)' : 'inset(0% 100% 0% 0%)' },
-    visible: { x: 0, clipPath: 'inset(-35% -8% -35% -8%)', transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
+    hidden: { x: reduceHeadlineMotion ? 0 : -6 },
+    visible: { x: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
   }
   const showcaseTitle = {
     ...showcaseItem,
-    hidden: { ...showcaseItem.hidden, '--showcase-line': reduceHeadlineMotion ? 1 : 0 },
+    hidden: { ...showcaseItem.hidden, '--showcase-line': reduceHeadlineMotion ? 1 : 0.2 },
     visible: { ...showcaseItem.visible, '--showcase-line': 1, transition: { ...showcaseItem.visible.transition, '--showcase-line': { duration: reduceHeadlineMotion ? 0 : 0.75, delay: reduceHeadlineMotion ? 0 : 0.24, ease: showcaseEase } } },
   }
   const showcaseCard = (direction, delay) => ({
-    hidden: { clipPath: reduceHeadlineMotion ? 'inset(-12% -7% -12% -7% round 24px)' : direction === 'left' ? 'inset(0% 100% 0% 0% round 24px)' : 'inset(0% 0% 0% 100% round 24px)' },
-    visible: { clipPath: 'inset(-12% -7% -12% -7% round 24px)', transition: { duration: reduceHeadlineMotion ? 0 : 0.82, delay: reduceHeadlineMotion ? 0 : delay, delayChildren: reduceHeadlineMotion ? 0 : delay + 0.18, staggerChildren: reduceHeadlineMotion ? 0 : 0.07, ease: showcaseEase } },
+    hidden: { x: reduceHeadlineMotion ? 0 : direction === 'left' ? -12 : 12, y: reduceHeadlineMotion ? 0 : 8 },
+    visible: { x: 0, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.72, delay: reduceHeadlineMotion ? 0 : delay, delayChildren: reduceHeadlineMotion ? 0 : delay + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.07, ease: showcaseEase } },
   })
   const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
 
