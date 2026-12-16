@@ -208,7 +208,7 @@ function bruttiResponsiveHero() {
       await mkdir(output, { recursive: true })
       for (const width of widths) {
         await sharp(source).rotate().resize({ width, withoutEnlargement: true })
-          .webp({ quality: 82 }).toFile(join(output, 'brutti-hero-' + width + '.webp'))
+          .webp({ quality: 76, effort: 5 }).toFile(join(output, 'brutti-hero-' + width + '.webp'))
       }
     },
   }
@@ -237,7 +237,41 @@ function bruttiMachinistPhoto() {
   }
 }
 
+// Optimize only delivery copies; keep the original photographs in public/ unchanged.
+function bruttiImageDelivery() {
+  return {
+    name: 'brutti-image-delivery',
+    apply: 'build',
+    async closeBundle() {
+      const root = join(process.cwd(), 'dist', 'assets')
+      const career = [
+        'artisan-work.webp', 'machinist-work.webp', 'operator-work.webp',
+        'operator-new.webp', 'internship-work.webp', 'internship-card-new.webp',
+      ].map(name => ['career-roles/' + name, 640, 900])
+      const images = [...career,
+        ['belakang rumah.webp', 1100, 1100],
+        ['karya anak bangsa.webp', 1100, 1100],
+      ]
+      for (const [name, width, height] of images) {
+        const file = join(root, name)
+        try {
+          const original = await readFile(file)
+          const optimized = await sharp(original).rotate()
+            .resize({ width, height, fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: 78, effort: 5 }).toBuffer()
+          if (optimized.length < original.length) {
+            await writeFile(file, optimized)
+            console.info('[image delivery] ' + name + ': ' + original.length + ' -> ' + optimized.length + ' bytes')
+          }
+        } catch (error) {
+          console.warn('[image delivery] Kept original ' + name + ': ' + error.message)
+        }
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero(), bruttiMachinistPhoto()],
+  plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero(), bruttiMachinistPhoto(), bruttiImageDelivery()],
   base: '/',
 })
