@@ -5744,13 +5744,17 @@
 .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo {
   position: absolute;
   inset: 0 0 0 auto;
-  z-index: -2;
-  width: 47%;
+  z-index: -1;
+  width: 30%;
   height: 100%;
   max-height: none;
   min-height: 0;
   object-fit: cover;
   object-position: center;
+  border-radius: 36% 0 0 36% / 22% 0 0 28%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+  pointer-events: none;
 }
 .career-page .recruitment__path-showcase #internship .recruitment__path-photo {
   object-position: 60% center;
@@ -5760,7 +5764,7 @@
   position: absolute;
   inset: 0 auto 0 -8%;
   width: 91%;
-  z-index: -1;
+  z-index: -2;
   border-radius: 0 15% 22% 0;
   transform: skewX(-13deg);
   transform-origin: bottom right;
@@ -5842,7 +5846,7 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid { grid-template-columns: 1fr; width: 100%; max-width: 540px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section { border-radius: 18px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section::before { width: 100%; transform: skewX(-9deg); }
-  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo { width: 36%; opacity: .9; }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo { width: 30%; opacity: .9; -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 70%); mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 70%); }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy,
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy { padding: 24px 20px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid #recruitment-career-path-title,
