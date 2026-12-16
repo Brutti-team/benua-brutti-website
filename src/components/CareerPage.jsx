@@ -286,7 +286,7 @@ export default function CareerPage() {
               <h2 id="recruitment-career-path-title">Build your career <em>with Brutti.</em></h2>
               <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
               <div className="recruitment__path-benefits">
-                {['Artisan', 'Machinist', 'Operator'].map((label, index) => (
+                {['Artisan', 'Machinist', 'Operator', 'Creative Team'].map((label, index) => (
                   <motion.span
                     key={label}
                     initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
