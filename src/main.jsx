@@ -1,15 +1,23 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { createPortal } from 'react-dom'
-import App from './App.jsx'
-import Collaborators from './components/Collaborators.jsx'
-import JourneyPage from './components/JourneyPage.jsx'
+import './career.css'
+import './contact-map.css'
+import './impact-report-nav-home.css'
+import './journey-origin-refine.css'
+import './journey-purpose-refine.css'
+import './journey-team.css'
+import './journey-team-reference.css'
+import './journey-team-mobile-final.css'
+import './journey-team-laptop-fit.css'
+import './journey-mobile-text-spacing.css'
+import './journey-hero-mobile-zoomout.css'
 import './impact-report-sedco-native.css'
 import './impact-report-tweaks.css'
-import './impact-report-nav-home.css'
-import CareerPage from './components/CareerPage.jsx'
-import WhatWeBuild from './components/WhatWeBuild.jsx'
-import CatalogueComingSoon from './components/CatalogueComingSoon.jsx'
+import './selesaai-viewer-fix.css'
+import './impact-report-teaser.css'
+import './catalogue-coming-clean.css'
+import './catalogue-coming-g-fix.css'
 import './styles.css'
 import './overrides.css'
 import './hero-fix.css'
@@ -51,7 +59,29 @@ import './mobile-nav-saas.css'
 import './mobile-wwb-image-fit.css'
 import './nav-active-indicator.css'
 
+const App = lazy(() => import('./App.jsx'))
+const Collaborators = lazy(() => import('./components/Collaborators.jsx'))
+const JourneyPage = lazy(() => import('./components/JourneyPage.jsx'))
+const CareerPage = lazy(() => import('./components/CareerPage.jsx'))
+const WhatWeBuild = lazy(() => import('./components/WhatWeBuild.jsx'))
+const CatalogueComingSoon = lazy(() => import('./components/CatalogueComingSoon.jsx'))
 const ImpactReportPage = lazy(() => import('./components/ImpactReportPage.jsx'))
+
+function SiteLoading({ failed = false }) {
+  return <main role="status" aria-busy={!failed} style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#f3f0e9', color: '#123c31', fontFamily: 'system-ui, sans-serif' }}>
+    <div style={{ textAlign: 'center', padding: 24 }}>
+      <strong style={{ fontSize: 26 }}>Brutti™</strong>
+      <p style={{ margin: '10px 0' }}>{failed ? 'This page could not load.' : 'Loading…'}</p>
+      {failed && <button type="button" onClick={() => window.location.reload()} style={{ padding: '10px 18px', border: 0, borderRadius: 20, background: '#175747', color: '#fff', cursor: 'pointer' }}>Reload page</button>}
+    </div>
+  </main>
+}
+
+class SiteLoadBoundary extends React.Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() { return this.state.failed ? <SiteLoading failed /> : this.props.children }
+}
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -82,7 +112,7 @@ function CollaboratorsPortal() {
     }
   }, [])
 
-  return target ? createPortal(<Collaborators />, target) : null
+  return target ? createPortal(<Suspense fallback={null}><Collaborators /></Suspense>, target) : null
 }
 
 function WhatWeBuildPortal() {
@@ -103,7 +133,7 @@ function WhatWeBuildPortal() {
     }
   }, [])
 
-  return target ? createPortal(<WhatWeBuild />, target) : null
+  return target ? createPortal(<Suspense fallback={null}><WhatWeBuild /></Suspense>, target) : null
 }
 
 function CatalogueComingSoonPortal() {
@@ -126,7 +156,7 @@ function CatalogueComingSoonPortal() {
     }
   }, [])
 
-  return target ? createPortal(<CatalogueComingSoon />, target) : null
+  return target ? createPortal(<Suspense fallback={null}><CatalogueComingSoon /></Suspense>, target) : null
 }
 
 function BruttiSite() {
@@ -139,8 +169,10 @@ function BruttiSite() {
     }
 
     const onLocationChange = () => {
-      setView(getViewFromLocation())
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      const nextView = getViewFromLocation()
+      setView(nextView)
+      // Preserve same-page anchor navigation instead of jumping to the top.
+      if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'auto' })
     }
 
     window.addEventListener('popstate', onLocationChange)
@@ -152,6 +184,8 @@ function BruttiSite() {
   }, [])
 
   useEffect(() => {
+    if (view !== 'home') return undefined
+
     const applyRealAssets = () => {
       // Keep the first home career teaser if a legacy mount adds another.
       // Hide only duplicate sections; never remove React-managed nodes.
@@ -324,10 +358,16 @@ function BruttiSite() {
     }
 
     rewriteVisibleCopy()
-    const observer = new MutationObserver(rewriteVisibleCopy)
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true })
+    let frame = 0
+    const observer = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0
+        rewriteVisibleCopy()
+      })
+    })
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true, characterData: true })
 
-    return () => observer.disconnect()
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
   }, [view])
 
   useEffect(() => {
@@ -414,6 +454,10 @@ function BruttiSite() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BruttiSite />
+    <SiteLoadBoundary>
+      <Suspense fallback={<SiteLoading />}>
+        <BruttiSite />
+      </Suspense>
+    </SiteLoadBoundary>
   </React.StrictMode>,
 )
