@@ -6070,9 +6070,10 @@
   color: #123c31;
 }
 .career-page #openings #recruitment-roles-title em {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -.04em;
   color: #27735c;
 }
 .career-page #openings .recruitment__heading > p {
