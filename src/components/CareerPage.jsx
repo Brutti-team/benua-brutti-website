@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles } from 'lucide-react'
+import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles, MapPin, X } from 'lucide-react'
 import '../career.css'
 import weldingVideo from '../career-hero.mp4?url'
 
@@ -38,6 +38,35 @@ const roles = [
     description: 'Do not see your role listed? Send us your profile for future workshop, production, operations or creative opportunities.',
   },
 ]
+
+const roleDetails = {
+  Artisan: {
+    type: 'Full-time',
+    focus: ['Working with timber, materials and hand tools', 'Turning practical designs into finished pieces', 'Careful workmanship and attention to quality'],
+    skills: 'Tell us about your woodworking experience, practical skills or examples of things you have made.',
+  },
+  Machinist: {
+    type: 'Full-time',
+    focus: ['Workshop machining and fabrication', 'Supporting precise production work', 'Collaborating with the build team'],
+    skills: 'Share any relevant machining, fabrication or workshop experience.',
+  },
+  Operator: {
+    type: 'Full-time',
+    focus: ['Workshop machine operation', 'Supporting day-to-day production', 'Safety, consistency and quality'],
+    skills: 'Share your experience with machinery, production tasks or workshop safety.',
+  },
+  'Internship Programme': {
+    type: 'Internship',
+    focus: ['Hands-on learning through real projects', 'Exposure to workshop and business operations', 'Creative work and digital initiatives, depending on project availability'],
+    skills: 'Include your course, institution, preferred placement dates and areas of interest.',
+  },
+}
+
+function roleEmailHref(title) {
+  const subject = 'Career Application - ' + title
+  const body = 'Dear Brutti HR Team,\n\nI would like to apply or enquire about the ' + title + ' position.\n\nName: \nContact number: \n\nThank you.'
+  return `mailto:hr@brutti.my?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
 
 function backHome() {
   window.location.href = '/'
@@ -185,6 +214,18 @@ function CareerWeldingFilm() {
 }
 
 export default function CareerPage() {
+  const [selectedRole, setSelectedRole] = useState(null)
+  const roleDialogRef = useRef(null)
+  const roleTriggerRef = useRef(null)
+  useEffect(() => {
+    const dialog = roleDialogRef.current
+    if (selectedRole && dialog && !dialog.open) dialog.showModal()
+  }, [selectedRole])
+  const closeRoleDetails = () => roleDialogRef.current?.close()
+  const onRoleDialogClose = () => {
+    setSelectedRole(null)
+    roleTriggerRef.current?.focus()
+  }
   const reduceHeadlineMotion = useReducedMotion()
   // Keep every card and its content visible even before the viewport observer fires.
   const showcaseEase = [0.22, 1, 0.36, 1]
@@ -361,7 +402,14 @@ export default function CareerPage() {
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
-                    <a href={`mailto:hr@brutti.my?subject=${encodeURIComponent('Career Application - ' + title)}&body=${encodeURIComponent('Dear Brutti HR Team,\n\nI would like to apply or enquire about the ' + title + ' position.\n\nName: \nContact number: \n\nThank you.')}`} aria-label={`Email Brutti HR to apply or enquire about ${title}`}>Apply / enquire <ArrowUpRight size={15} aria-hidden="true" /></a>
+                    <div className="recruitment__role-meta">
+                      <span><BriefcaseBusiness size={13} aria-hidden="true" />{roleDetails[title].type}</span>
+                      <span><MapPin size={13} aria-hidden="true" />KKIP, Sabah</span>
+                    </div>
+                    <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" onClick={event => {
+                      roleTriggerRef.current = event.currentTarget
+                      setSelectedRole({ ...role, ...roleDetails[title] })
+                    }} aria-label={`View job details for ${title}`}>View job details <ArrowUpRight size={15} aria-hidden="true" /></button>
                   </div>
                 </article>
               )
@@ -372,6 +420,35 @@ export default function CareerPage() {
             <div><h3>Don't see your role?</h3><p>Send a general application for future opportunities.</p></div>
             <a className="recruitment__button" href={applyHref + '%20-%20General%20Application'}>General application <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
+          <dialog ref={roleDialogRef} className="recruitment__role-dialog" aria-labelledby="recruitment-role-dialog-title" onClose={onRoleDialogClose} onClick={event => {
+            if (event.target === event.currentTarget) closeRoleDetails()
+          }}>
+            {selectedRole && (
+              <div className="recruitment__role-dialog-inner">
+                <header className="recruitment__role-dialog-header">
+                  <div>
+                    <span className="recruitment__role-dialog-kicker">{selectedRole.tag}</span>
+                    <h2 id="recruitment-role-dialog-title">{selectedRole.title}</h2>
+                    <div className="recruitment__role-meta">
+                      <span><BriefcaseBusiness size={15} aria-hidden="true" />{selectedRole.type}</span>
+                      <span><MapPin size={15} aria-hidden="true" />KKIP, Kota Kinabalu, Sabah</span>
+                    </div>
+                  </div>
+                  <button type="button" className="recruitment__role-dialog-close" aria-label="Close job details" onClick={closeRoleDetails} autoFocus><X size={20} aria-hidden="true" /></button>
+                </header>
+                <div className="recruitment__role-dialog-content">
+                  <section><h3>Role overview</h3><p>{selectedRole.description}</p></section>
+                  <section><h3>{selectedRole.type === 'Internship' ? 'Learning opportunities' : 'Areas of work'}</h3><ul>{selectedRole.focus.map(item => <li key={item}>{item}</li>)}</ul></section>
+                  <section><h3>What to include in your application</h3><p>{selectedRole.skills} Attach your CV or portfolio if relevant.</p></section>
+                  <p className="recruitment__role-dialog-note">Contact HR to confirm current vacancies, requirements and employment or placement details.</p>
+                </div>
+                <footer className="recruitment__role-dialog-footer">
+                  <a className="recruitment__button" href={roleEmailHref(selectedRole.title)}><Mail size={17} aria-hidden="true" />Apply / enquire by email <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <span>hr@brutti.my</span>
+                </footer>
+              </div>
+            )}
+          </dialog>
         </section>
 
         <section className="recruitment__section recruitment__steps-section" aria-labelledby="recruitment-steps-title">
