@@ -279,30 +279,56 @@ export default function CareerPage() {
           </div>
         </section>
 
-        <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
-          <div className="recruitment__intern-copy">
-            <span className="recruitment__eyebrow">02 / Internship programme</span>
-            <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
-            <p>Put your learning into practice through real projects in workshop operations, creative work, business operations or digital initiatives, depending on project availability.</p>
-            <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
-          </div>
-          <figure className="recruitment__intern-visual">
-            <img src={asset('career-roles/internship-work.webp')} alt="Practical work at Brutti" loading="lazy" decoding="async" />
-            <figcaption className="recruitment__tags recruitment__intern-benefits">
-              {['Hands-on learning', 'Real projects', 'Multi-disciplinary team'].map((label, index) => (
-                <motion.span
-                  key={label}
-                  initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.35 }}
-                  transition={{ duration: reduceHeadlineMotion ? 0 : 0.48, delay: reduceHeadlineMotion ? 0 : index * 0.10, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {label}
-                </motion.span>
-              ))}
-            </figcaption>
-          </figure>
-        </section>
+        <div className="recruitment__path-grid">
+          <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
+            <div className="recruitment__path-copy">
+              <span className="recruitment__eyebrow">01 / Career opportunities</span>
+              <h2 id="recruitment-career-path-title">Build your career <em>with Brutti.</em></h2>
+              <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
+              <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+            <figure className="recruitment__path-visual">
+              <img src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan at work" loading="lazy" decoding="async" />
+              <figcaption className="recruitment__path-benefits">
+                {['Artisan', 'Machinist', 'Operator'].map((label, index) => (
+                  <motion.span
+                    key={label}
+                    initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.35 }}
+                    transition={{ duration: reduceHeadlineMotion ? 0 : 0.48, delay: reduceHeadlineMotion ? 0 : index * 0.10, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {label}
+                  </motion.span>
+                ))}
+              </figcaption>
+            </figure>
+          </section>
+          <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
+            <div className="recruitment__intern-copy">
+              <span className="recruitment__eyebrow">02 / Internship programme</span>
+              <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
+              <p>Put your learning into practice through real projects in workshop operations, creative work, business operations or digital initiatives, depending on project availability.</p>
+              <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+            <figure className="recruitment__intern-visual">
+              <img src={asset('career-roles/internship-work.webp')} alt="Practical work at Brutti" loading="lazy" decoding="async" />
+              <figcaption className="recruitment__tags recruitment__intern-benefits">
+                {['Hands-on learning', 'Real projects', 'Multi-disciplinary team'].map((label, index) => (
+                  <motion.span
+                    key={label}
+                    initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.35 }}
+                    transition={{ duration: reduceHeadlineMotion ? 0 : 0.48, delay: reduceHeadlineMotion ? 0 : index * 0.10, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {label}
+                  </motion.span>
+                ))}
+              </figcaption>
+            </figure>
+          </section>
+        </div>
 
         <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
           <header className="recruitment__heading">
