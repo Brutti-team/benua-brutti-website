@@ -5557,7 +5557,7 @@
 .career-page .recruitment__path-grid .recruitment__path-copy,
 .career-page .recruitment__path-grid #internship .recruitment__intern-copy {
   flex: 1 1 auto;
-  padding: clamp(18px, 2vw, 26px);
+  padding: clamp(24px, 2.5vw, 34px);
 }
 .career-page .recruitment__path-grid .recruitment__eyebrow::before,
 .career-page .recruitment__path-grid #internship .recruitment__eyebrow::before {
@@ -5566,14 +5566,14 @@
 }
 .career-page .recruitment__path-grid #recruitment-career-path-title,
 .career-page .recruitment__path-grid #internship #recruitment-intern-title {
-  font-size: clamp(26px, 2.55vw, 35px) !important;
+  font-size: clamp(28px, 2.8vw, 38px) !important;
   margin-top: 10px;
 }
 .career-page .recruitment__path-grid .recruitment__path-copy > p,
 .career-page .recruitment__path-grid #internship .recruitment__intern-copy > p {
-  margin: 12px 0 14px;
-  font-size: 13px;
-  line-height: 1.55;
+  margin: 15px 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
   max-width: 62ch;
 }
 .career-page .recruitment__path-grid .recruitment__path-benefits,
@@ -5585,34 +5585,61 @@
   justify-content: flex-start;
   align-items: center;
   gap: 6px;
-  margin: 0 0 14px;
+  margin: 0 0 19px;
   width: 100%;
 }
 .career-page .recruitment__path-grid .recruitment__path-benefits span,
 .career-page .recruitment__path-grid #internship .recruitment__intern-benefits span {
-  padding: 5px 9px;
+  padding: 6px 11px;
   font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;
 }
 .career-page .recruitment__path-grid .recruitment__path-copy .recruitment__button,
 .career-page .recruitment__path-grid #internship .recruitment__intern-copy .recruitment__button {
-  padding: 9px 16px;
-  min-height: 40px;
-  font-size: 12px;
+  padding: 11px 18px;
+  min-height: 44px;
+  font-size: 13px;
 }
 @media (max-width: 700px) {
   .career-page .recruitment__path-grid .recruitment__path-copy,
   .career-page .recruitment__path-grid #internship .recruitment__intern-copy {
-    padding: 20px 18px;
+    padding: 24px 20px;
   }
   .career-page .recruitment__path-grid #recruitment-career-path-title,
   .career-page .recruitment__path-grid #internship #recruitment-intern-title {
-    font-size: clamp(24px, 6.6vw, 30px) !important;
+    font-size: clamp(26px, 7vw, 32px) !important;
   }
   .career-page .recruitment__path-grid .recruitment__path-benefits,
   .career-page .recruitment__path-grid #internship .recruitment__intern-benefits {
     gap: 5px;
     margin-bottom: 12px;
   }
+}
+
+
+/* Careers — luminous, balanced opportunity cards */
+.career-page .recruitment__path-grid > section {
+  border: 1px solid rgba(225, 200, 159, .22);
+  background: radial-gradient(ellipse at 100% 0%, rgba(110, 182, 146, .17), transparent 60%), linear-gradient(130deg, #0b382c 0%, #174c3b 100%);
+  box-shadow: 0 8px 24px rgba(18, 60, 49, .09);
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.career-page .recruitment__path-grid #internship {
+  background: radial-gradient(ellipse at 100% 0%, rgba(225, 200, 159, .12), transparent 62%), linear-gradient(130deg, #0b382c 0%, #1b503d 100%);
+}
+.career-page .recruitment__path-grid .recruitment__path-benefits span,
+.career-page .recruitment__path-grid #internship .recruitment__intern-benefits span {
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+  border-color: rgba(255,255,255,.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .career-page .recruitment__path-grid > section:hover {
+    border-color: rgba(225, 200, 159, .48);
+    box-shadow: 0 12px 30px rgba(18, 60, 49, .17);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-page .recruitment__path-grid > section { transition: none; }
 }
