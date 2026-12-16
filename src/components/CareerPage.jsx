@@ -295,17 +295,6 @@ export default function CareerPage() {
                 </div>
                 <div className="recruitment__path-subtitle">Build your career <em>with Brutti.</em></div>
                 <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
-                <div className="recruitment__path-benefits">
-                  {[[Hammer, 'Artisan'], [Cog, 'Machinist'], [Wrench, 'Operator'], [Users, 'Creative Team']].map(([Icon, label], index) => (
-                    <motion.span key={label}
-                      initial={reduceHeadlineMotion ? false : { opacity: 0, y: 8 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: false, amount: 0.35 }}
-                      transition={{ duration: reduceHeadlineMotion ? 0 : 0.45, delay: reduceHeadlineMotion ? 0 : index * 0.07 }}>
-                      <Icon size={14} aria-hidden="true" />{label}
-                    </motion.span>
-                  ))}
-                </div>
                 <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             </section>
@@ -318,17 +307,6 @@ export default function CareerPage() {
                 </div>
                 <div className="recruitment__path-subtitle">Learn by doing. <em>Grow through experience.</em></div>
                 <p>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</p>
-                <div className="recruitment__tags recruitment__intern-benefits">
-                  {[[GraduationCap, 'Hands-on learning'], [BriefcaseBusiness, 'Real projects'], [Users, 'Multi-disciplinary team']].map(([Icon, label], index) => (
-                    <motion.span key={label}
-                      initial={reduceHeadlineMotion ? false : { opacity: 0, y: 8 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: false, amount: 0.35 }}
-                      transition={{ duration: reduceHeadlineMotion ? 0 : 0.45, delay: reduceHeadlineMotion ? 0 : index * 0.07 }}>
-                      <Icon size={14} aria-hidden="true" />{label}
-                    </motion.span>
-                  ))}
-                </div>
                 <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             </section>
