@@ -404,7 +404,7 @@ export default function CareerPage() {
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
-                  <img src={asset('career-roles/' + photos[title])} alt="" loading="lazy" decoding="async" />
+                  <img src={asset('career-roles/' + photos[title])} alt="" loading={window.location.hash === '#openings' ? 'eager' : 'lazy'} decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
