@@ -5901,3 +5901,28 @@
   }
   .career-page .recruitment__path-showcase .recruitment__path-subtitle { font-size: 16px; max-width: 92%; }
 }
+
+
+/* Careers showcase — inline numbered card headings */
+.career-page .recruitment__path-showcase .recruitment__path-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  max-width: 96%;
+  min-width: 0;
+}
+.career-page .recruitment__path-showcase .recruitment__path-title-row .recruitment__eyebrow {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row #recruitment-career-path-title,
+.career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row #recruitment-intern-title {
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+  text-wrap: initial;
+}
+@media (max-width: 760px) {
+  .career-page .recruitment__path-showcase .recruitment__path-title-row { gap: 7px; }
+}
