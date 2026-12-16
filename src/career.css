@@ -5956,6 +5956,7 @@
 .career-page .recruitment__path-showcase #recruitment-path-title em::after {
   transition: opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
   transform-origin: left center;
+  transform: scaleX(var(--showcase-line, 1));
 }
 .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button {
   position: relative;
@@ -5995,7 +5996,7 @@
   }
   .career-page .recruitment__path-showcase .recruitment__path-heading:hover #recruitment-path-title em::after {
     opacity: 1;
-    transform: scaleX(1.045);
+    transform: scaleX(calc(var(--showcase-line, 1) * 1.045));
   }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:hover {
     background-color: #fff8e9;
