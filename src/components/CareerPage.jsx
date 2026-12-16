@@ -73,35 +73,39 @@ function backHome() {
 }
 
 function CareerHeroFilm() {
+  const figureRef = useRef(null)
   const videoRef = useRef(null)
+  const nearViewport = useInView(figureRef, { once: true, margin: '150px 0px' })
+  const inViewport = useInView(figureRef, { amount: 0.1 })
   const reducedMotion = useReducedMotion()
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
+  const shouldPlay = wantsPlay && inViewport
 
   useEffect(() => {
     const video = videoRef.current
     if (!video || failed) return
-    if (wantsPlay) {
+    if (shouldPlay) {
       video.muted = true
       video.play().catch(() => {})
     } else {
       video.pause()
     }
-  }, [failed, wantsPlay])
+  }, [failed, nearViewport, shouldPlay])
 
   return (
-    <figure className="career-hero__visual">
-      {!failed && (
+    <figure className="career-hero__visual" ref={figureRef}>
+      {nearViewport && !failed && (
         <video
           ref={videoRef}
           src={asset('Brutti_Impact_Website.mp4')}
-          autoPlay={wantsPlay}
+          autoPlay={shouldPlay}
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-label="Brutti artisans and recovered pallet wood"
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -109,7 +113,7 @@ function CareerHeroFilm() {
           style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
         />
       )}
-      {!failed && (
+      {nearViewport && !failed && (
         <button
           type="button"
           aria-label={playing ? 'Pause careers video' : 'Play careers video'}
@@ -144,22 +148,24 @@ function CareerWeldingFilm() {
   const figureRef = useRef(null)
   const videoRef = useRef(null)
   const nearViewport = useInView(figureRef, { once: true, margin: '150px 0px' })
+  const inViewport = useInView(figureRef, { amount: 0.1 })
   const reducedMotion = useReducedMotion()
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
+  const shouldPlay = wantsPlay && inViewport
 
   useEffect(() => {
     const video = videoRef.current
     if (!video || failed) return
-    if (wantsPlay) {
+    if (shouldPlay) {
       video.muted = true
       video.play().catch(() => {})
     } else {
       video.pause()
     }
-  }, [nearViewport, wantsPlay, failed])
+  }, [nearViewport, shouldPlay, failed])
 
   return (
     <motion.figure
@@ -174,7 +180,7 @@ function CareerWeldingFilm() {
         <video
           ref={videoRef}
           src={weldingVideo}
-          autoPlay={wantsPlay}
+          autoPlay={shouldPlay}
           muted
           loop
           playsInline
