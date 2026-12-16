@@ -186,14 +186,28 @@ function CareerWeldingFilm() {
 
 export default function CareerPage() {
   const reduceHeadlineMotion = useReducedMotion()
+  const showcaseEase = [0.22, 1, 0.36, 1]
   const showcaseItem = {
-    hidden: { opacity: 0, y: reduceHeadlineMotion ? 0 : 8 },
-    visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] } },
+    hidden: { clipPath: reduceHeadlineMotion ? 'inset(-4px)' : 'inset(0% 0% 100% 0%)', y: reduceHeadlineMotion ? 0 : 12 },
+    visible: { clipPath: 'inset(-4px -4px -4px -4px)', y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
   }
   const showcasePhoto = {
-    hidden: { opacity: reduceHeadlineMotion ? 1 : 0.35 },
-    visible: { opacity: 1, transition: { duration: reduceHeadlineMotion ? 0 : 0.65 } },
+    hidden: { x: reduceHeadlineMotion ? 0 : 36 },
+    visible: { x: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.82, ease: showcaseEase } },
   }
+  const showcaseButton = {
+    hidden: { x: reduceHeadlineMotion ? 0 : -14, clipPath: reduceHeadlineMotion ? 'inset(-12px -12px -12px -12px)' : 'inset(0% 100% 0% 0%)' },
+    visible: { x: 0, clipPath: 'inset(-12px -12px -12px -12px)', transition: { duration: reduceHeadlineMotion ? 0 : 0.55, ease: showcaseEase } },
+  }
+  const showcaseTitle = {
+    ...showcaseItem,
+    hidden: { ...showcaseItem.hidden, '--showcase-line': reduceHeadlineMotion ? 1 : 0 },
+    visible: { ...showcaseItem.visible, '--showcase-line': 1, transition: { ...showcaseItem.visible.transition, '--showcase-line': { duration: reduceHeadlineMotion ? 0 : 0.75, delay: reduceHeadlineMotion ? 0 : 0.24, ease: showcaseEase } } },
+  }
+  const showcaseCard = (direction, delay) => ({
+    hidden: { clipPath: reduceHeadlineMotion ? 'inset(-28px -28px -28px -28px round 24px)' : direction === 'left' ? 'inset(0% 100% 0% 0% round 24px)' : 'inset(0% 0% 0% 100% round 24px)' },
+    visible: { clipPath: 'inset(-28px -28px -28px -28px round 24px)', transition: { duration: reduceHeadlineMotion ? 0 : 0.82, delay: reduceHeadlineMotion ? 0 : delay, delayChildren: reduceHeadlineMotion ? 0 : delay + 0.18, staggerChildren: reduceHeadlineMotion ? 0 : 0.07, ease: showcaseEase } },
+  })
   const applyHref = 'mailto:hr@brutti.my?subject=Career%20Application%20-%20Brutti%E2%84%A2%20Sdn%20Bhd'
 
   return (
@@ -291,22 +305,16 @@ export default function CareerPage() {
           <motion.header className="recruitment__path-heading" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              variants={{
-                hidden: { opacity: 0, y: 12 },
-                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0, delayChildren: reduceHeadlineMotion ? 0 : 0 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
-              }}>
+              variants={{ hidden: {}, visible: { transition: { staggerChildren: reduceHeadlineMotion ? 0 : 0.11 } } }}>
             <motion.span className="recruitment__path-kicker" variants={showcaseItem}>Careers at Brutti</motion.span>
-            <motion.h2 id="recruitment-path-title" variants={showcaseItem}>Be Part of <em>Our Team</em></motion.h2>
+            <motion.h2 id="recruitment-path-title" variants={showcaseTitle}>Be Part of <em>Our Team</em></motion.h2>
             <motion.p variants={showcaseItem}>Build, create and grow with a team that turns ideas into real impact.</motion.p>
           </motion.header>
           <div className="recruitment__path-grid">
             <motion.section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.04, delayChildren: reduceHeadlineMotion ? 0 : 0.04 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
-              }}>
+              variants={showcaseCard('left', 0.04)}>
               <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
               <div className="recruitment__path-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
@@ -315,16 +323,13 @@ export default function CareerPage() {
                 </motion.div>
                 <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Build your career <em>with Brutti.</em></motion.div>
                 <motion.p variants={showcaseItem}>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</motion.p>
-                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseItem} href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
+                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
             <motion.section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
               viewport={{ once: false, amount: 0.2 }}
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0, transition: { duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.12, delayChildren: reduceHeadlineMotion ? 0 : 0.12 + 0.08, staggerChildren: reduceHeadlineMotion ? 0 : 0.085, ease: [0.22, 1, 0.36, 1] } }
-              }}>
+              variants={showcaseCard('right', 0.12)}>
               <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
               <div className="recruitment__intern-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
@@ -333,7 +338,7 @@ export default function CareerPage() {
                 </motion.div>
                 <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Learn by doing. <em>Grow through experience.</em></motion.div>
                 <motion.p variants={showcaseItem}>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</motion.p>
-                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseItem} href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
+                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
           </div>
