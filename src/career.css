@@ -5759,7 +5759,7 @@
   pointer-events: none;
 }
 .career-page .recruitment__path-showcase #internship .recruitment__path-photo {
-  object-position: 25% center;
+  object-position: 0% center;
 }
 .career-page .recruitment__path-showcase .recruitment__path-grid > section::before {
   content: '';
@@ -5991,7 +5991,7 @@
     object-position: 38% 46%;
   }
   .career-page .recruitment__path-showcase .recruitment__path-grid > #internship:hover .recruitment__path-photo {
-    object-position: 25% 46%;
+    object-position: 0% 46%;
   }
   .career-page .recruitment__path-showcase .recruitment__path-heading:hover #recruitment-path-title em::after {
     opacity: 1;
