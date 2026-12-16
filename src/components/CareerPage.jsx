@@ -280,13 +280,19 @@ export default function CareerPage() {
         </section>
 
         <section className="recruitment__path-showcase" aria-labelledby="recruitment-path-title">
-          <header className="recruitment__path-heading">
+          <motion.header className="recruitment__path-heading" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0, ease: [0.22, 1, 0.36, 1] }}>
             <span className="recruitment__path-kicker">Careers at Brutti</span>
             <h2 id="recruitment-path-title">Be Part of <em>Our Team</em></h2>
             <p>Build, create and grow with a team that turns ideas into real impact.</p>
-          </header>
+          </motion.header>
           <div className="recruitment__path-grid">
-            <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
+            <motion.section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}>
               <img className="recruitment__path-photo" src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
               <div className="recruitment__path-copy">
                 <div className="recruitment__path-title-row">
@@ -297,8 +303,11 @@ export default function CareerPage() {
                 <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
                 <a className="recruitment__button recruitment__button--cream" href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-            </section>
-            <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
+            </motion.section>
+            <motion.section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}>
               <img className="recruitment__path-photo" src={asset('career-roles/internship-work.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
               <div className="recruitment__intern-copy">
                 <div className="recruitment__path-title-row">
@@ -309,7 +318,7 @@ export default function CareerPage() {
                 <p>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</p>
                 <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-            </section>
+            </motion.section>
           </div>
         </section>
 
