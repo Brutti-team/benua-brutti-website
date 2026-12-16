@@ -289,8 +289,10 @@ export default function CareerPage() {
             <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
               <img className="recruitment__path-photo" src={asset('pallet.webp')} alt="" loading="lazy" decoding="async" />
               <div className="recruitment__path-copy">
-                <span className="recruitment__eyebrow" aria-hidden="true">01</span>
-                <h2 id="recruitment-career-path-title">Career Opportunities</h2>
+                <div className="recruitment__path-title-row">
+                  <span className="recruitment__eyebrow" aria-hidden="true">01</span>
+                  <h2 id="recruitment-career-path-title">Career Opportunities</h2>
+                </div>
                 <div className="recruitment__path-subtitle">Build your career <em>with Brutti.</em></div>
                 <p>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</p>
                 <div className="recruitment__path-benefits">
@@ -310,8 +312,10 @@ export default function CareerPage() {
             <section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title">
               <img className="recruitment__path-photo" src={asset('career-roles/internship-work.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
               <div className="recruitment__intern-copy">
-                <span className="recruitment__eyebrow" aria-hidden="true">02</span>
-                <h2 id="recruitment-intern-title">Internship Programme</h2>
+                <div className="recruitment__path-title-row">
+                  <span className="recruitment__eyebrow" aria-hidden="true">02</span>
+                  <h2 id="recruitment-intern-title">Internship Programme</h2>
+                </div>
                 <div className="recruitment__path-subtitle">Learn by doing. <em>Grow through experience.</em></div>
                 <p>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</p>
                 <div className="recruitment__tags recruitment__intern-benefits">
