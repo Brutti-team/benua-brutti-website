@@ -5198,3 +5198,71 @@
   .career-page #internship .recruitment__tags { gap: 6px; }
   .career-page #internship .recruitment__tags span { font-size: 10px; }
 }
+
+
+/* Internship — animated photo benefits */
+.career-page #internship .recruitment__intern-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  background: #174737;
+}
+.career-page #internship .recruitment__intern-visual > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+.career-page #internship .recruitment__intern-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(8, 35, 26, .78) 100%);
+  pointer-events: none;
+}
+.career-page #internship .recruitment__intern-benefits {
+  position: absolute;
+  inset: auto 12px 14px;
+  z-index: 1;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.career-page #internship .recruitment__intern-benefits span {
+  padding: 7px 10px;
+  border-color: rgba(255, 255, 255, .25);
+  background: rgba(8, 35, 26, .88);
+  color: #fffaf0;
+  font-size: 11px;
+}
+@media (min-width: 641px) {
+  .career-page #internship .recruitment__intern-visual {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--intern-photo-width, 37.5%);
+  }
+}
+@media (min-width: 901px) {
+  .career-page #internship:has(.recruitment__intern-visual) {
+    min-height: clamp(300px, 27vw, 360px);
+  }
+}
+@media (max-width: 640px) {
+  .career-page #internship .recruitment__intern-visual {
+    width: 100%;
+    height: 185px;
+  }
+  .career-page #internship .recruitment__intern-benefits {
+    inset: auto 8px 10px;
+    gap: 5px;
+  }
+  .career-page #internship .recruitment__intern-benefits span {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}
