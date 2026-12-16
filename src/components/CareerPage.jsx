@@ -283,7 +283,7 @@ export default function CareerPage() {
           <div className="recruitment__intern-copy">
             <span className="recruitment__eyebrow">02 / Internship programme</span>
             <h2 id="recruitment-intern-title">Start your career <em>with real experience.</em></h2>
-            <p>For students looking beyond the classroom. Depending on current projects, explore workshop operations, creative work, business operations and digital initiatives.</p>
+            <p>Put your learning into practice through real projects in workshop operations, creative work, business operations or digital initiatives, depending on project availability.</p>
             <div className="recruitment__tags"><span>Hands-on learning</span><span>Real projects</span><span>Multi-disciplinary team</span></div>
             <a className="recruitment__button recruitment__button--cream" href={applyHref + '%20-%20Internship'}>Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
