@@ -6431,7 +6431,7 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   color: #123c31; font-size: 15px; font-weight: 700; letter-spacing: -.015em;
 }
 .career-page #openings .recruitment__role-dialog-content .recruitment__role-dialog-note {
-  border-left: 2px solid #95b39f; border-radius: 0 9px 9px 0;
+  border-left: 0; border-radius: 9px;
 }
 .career-page #openings .recruitment__role-dialog-footer {
   background: #fdfcf8; padding: 15px 26px 18px;
