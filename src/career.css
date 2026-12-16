@@ -5649,11 +5649,11 @@
 .career-page .recruitment__path-showcase {
   position: relative;
   isolation: isolate;
-  overflow: visible;
-  padding: clamp(24px,3vw,42px) 0 clamp(22px,3vw,36px);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  overflow: hidden;
+  padding: clamp(24px,3vw,42px) clamp(14px,2vw,28px) clamp(22px,3vw,36px);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0b3f32 0%, #14523f 55%, #0f4637 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
 }
 .career-page .recruitment__path-showcase::before {
   content: none;
@@ -5668,7 +5668,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #174a35;
+  color: #d9e8df;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .23em;
@@ -5679,7 +5679,7 @@
   content: '';
   width: 22px;
   height: 1px;
-  background: #8c805f;
+  background: rgba(255,255,255,.35);
 }
 .career-page .recruitment__path-showcase #recruitment-path-title {
   margin: 12px 0 0;
@@ -5688,7 +5688,7 @@
   font-weight: 500 !important;
   line-height: 1.1 !important;
   letter-spacing: -.045em !important;
-  color: #51351e;
+  color: #fffaf1;
 }
 .career-page .recruitment__path-showcase #recruitment-path-title em {
   display: inline-block;
@@ -5696,7 +5696,7 @@
   font-family: Georgia,'Times New Roman',serif !important;
   font-style: italic !important;
   font-weight: 400 !important;
-  color: #12472f;
+  color: #e1c89f;
 }
 .career-page .recruitment__path-showcase #recruitment-path-title em::after {
   content: '';
@@ -5709,7 +5709,7 @@
 }
 .career-page .recruitment__path-showcase .recruitment__path-heading > p {
   margin: 18px auto 0;
-  color: #51493c;
+  color: rgba(255,255,255,.85);
   font-size: clamp(13px,1.2vw,16px);
   line-height: 1.55;
 }
@@ -5828,7 +5828,7 @@
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy > p { max-width: 86%; }
 }
 @media (max-width: 760px) {
-  .career-page .recruitment__path-showcase { border-radius: 0; padding: 25px 0 14px; }
+  .career-page .recruitment__path-showcase { border-radius: 20px; padding: 25px 12px 14px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid { grid-template-columns: 1fr; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section { border-radius: 18px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid > section::before { width: 100%; transform: skewX(-9deg); }
