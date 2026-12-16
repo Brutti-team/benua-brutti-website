@@ -5115,3 +5115,68 @@
     min-width: 0;
   }
 }
+
+
+/* Internship — refined typography and text rhythm */
+.career-page #internship .recruitment__intern-copy {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.career-page #internship .recruitment__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.4;
+}
+.career-page #internship #recruitment-intern-title {
+  margin-top: 12px;
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+  font-size: clamp(28px, 3vw, 42px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em !important;
+  text-wrap: initial;
+}
+.career-page #internship #recruitment-intern-title em {
+  display: block;
+  margin-top: .10em;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: .88em !important;
+  line-height: 1.17;
+  letter-spacing: -.025em !important;
+  color: #e1c89f;
+}
+.career-page #internship .recruitment__intern-copy > p {
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.career-page #internship .recruitment__tags {
+  gap: 8px;
+  margin-top: 15px;
+}
+.career-page #internship .recruitment__tags span {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 6px 11px;
+}
+.career-page #internship .recruitment__button {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .career-page #internship #recruitment-intern-title {
+    font-size: clamp(27px, 7vw, 34px) !important;
+  }
+  .career-page #internship .recruitment__intern-copy > p {
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .career-page #internship .recruitment__tags { gap: 6px; }
+  .career-page #internship .recruitment__tags span { font-size: 10px; }
+}
