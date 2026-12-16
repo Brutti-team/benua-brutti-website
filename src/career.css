@@ -6190,3 +6190,123 @@
   .career-page #openings .recruitment__role-copy > a svg { transition: none; }
   .career-page #openings .recruitment__role:hover { transform: none; }
 }
+
+
+/* Careers — aligned application steps and contact panel */
+.career-page .recruitment .recruitment__steps-section,
+.career-page .recruitment #apply.recruitment__apply {
+  box-sizing: border-box;
+  width: 94%;
+  max-width: 1100px;
+  min-width: 0;
+  margin-inline: auto;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.career-page .recruitment__steps-section .recruitment__heading {
+  margin-bottom: 24px;
+}
+.career-page .recruitment__steps-section .recruitment__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.career-page .recruitment #recruitment-steps-title,
+.career-page .recruitment #apply h2 {
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+  font-size: clamp(30px,3.4vw,44px) !important;
+  font-weight: 600 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.045em !important;
+}
+.career-page .recruitment #recruitment-steps-title em,
+.career-page .recruitment #apply h2 em {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1em !important;
+  letter-spacing: -.045em !important;
+}
+.career-page .recruitment #recruitment-steps-title em { color: #175747; }
+.career-page .recruitment__steps-section .recruitment__steps {
+  gap: 18px;
+}
+.career-page .recruitment__steps-section .recruitment__steps li {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #dce3d9;
+  border-radius: 18px;
+  background: #fdfcf8;
+  box-shadow: 0 4px 14px rgba(18,60,49,.045);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.career-page .recruitment__steps-section .recruitment__steps li > span {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin-bottom: 16px;
+  background: transparent;
+  color: #27735c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.career-page .recruitment__steps-section .recruitment__steps h3 {
+  font-size: clamp(18px,1.7vw,21px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  color: #123c31;
+}
+.career-page .recruitment__steps-section .recruitment__steps p {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #58665d;
+}
+.career-page .recruitment #apply.recruitment__apply {
+  position: relative;
+  padding: clamp(24px,3.3vw,40px);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top right,rgba(225,200,159,.10),transparent 65%),linear-gradient(125deg,#0c3329,#19553e);
+  box-shadow: 0 6px 22px rgba(18,60,49,.09);
+}
+.career-page .recruitment #apply h2 { color: #fbfaf6; }
+.career-page .recruitment #apply h2 em { color: #e1c89f; }
+.career-page .recruitment #apply .recruitment__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.career-page .recruitment #apply p {
+  font-size: 13px;
+  color: #d1dfd7;
+  margin-top: 12px;
+}
+.career-page .recruitment #apply .recruitment__button {
+  min-height: 44px;
+  padding: 12px 20px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .career-page .recruitment__steps-section .recruitment__steps li:hover {
+    transform: translateY(-3px);
+    border-color: #a8bdad;
+    box-shadow: 0 10px 24px rgba(18,60,49,.09);
+  }
+}
+@media (max-width:640px) {
+  .career-page .recruitment .recruitment__steps-section,
+  .career-page .recruitment #apply.recruitment__apply { width: 100%; }
+  .career-page .recruitment #recruitment-steps-title,
+  .career-page .recruitment #apply h2 { font-size: clamp(27px,7.3vw,36px) !important; }
+  .career-page .recruitment__steps-section .recruitment__heading { margin-bottom: 18px; }
+  .career-page .recruitment__steps-section .recruitment__steps { gap: 12px; }
+  .career-page .recruitment__steps-section .recruitment__steps li { padding: 18px; border-radius: 14px; }
+  .career-page .recruitment__steps-section .recruitment__steps li > span { font-size: 24px; margin-bottom: 10px; }
+  .career-page .recruitment #apply.recruitment__apply { padding: 24px 20px; gap: 18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .career-page .recruitment__steps-section .recruitment__steps li { transition: none; }
+}
