@@ -394,7 +394,7 @@ export default function CareerPage() {
           <div className="recruitment__roles">
             {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map(title => {
               const role = roles.find(item => item.title === title)
-              const photos = { Artisan: 'artisan-work.webp', Machinist: 'machinist-work.webp', Operator: 'operator-work.webp', 'Internship Programme': 'internship-work.webp' }
+              const photos = { Artisan: 'artisan-work.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-work.webp' }
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
