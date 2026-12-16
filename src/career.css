@@ -5913,7 +5913,11 @@
 }
 .career-page .recruitment__path-showcase .recruitment__path-title-row .recruitment__eyebrow {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(24px,2.6vw,34px) !important;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
 }
 .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row #recruitment-career-path-title,
@@ -5925,4 +5929,5 @@
 }
 @media (max-width: 760px) {
   .career-page .recruitment__path-showcase .recruitment__path-title-row { gap: 7px; }
+  .career-page .recruitment__path-showcase .recruitment__path-title-row .recruitment__eyebrow { font-size: clamp(23px,6.1vw,30px) !important; }
 }
