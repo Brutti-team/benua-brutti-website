@@ -287,7 +287,7 @@ export default function CareerPage() {
           </header>
           <div className="recruitment__path-grid">
             <section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title">
-              <img className="recruitment__path-photo" src={asset('pallet.webp')} alt="" loading="lazy" decoding="async" />
+              <img className="recruitment__path-photo" src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
               <div className="recruitment__path-copy">
                 <div className="recruitment__path-title-row">
                   <span className="recruitment__eyebrow" aria-hidden="true">01</span>
