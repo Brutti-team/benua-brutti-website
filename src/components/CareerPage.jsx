@@ -308,7 +308,7 @@ export default function CareerPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: reduceHeadlineMotion ? 0 : 0.62, delay: reduceHeadlineMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}>
-              <img className="recruitment__path-photo" src={asset('career-roles/internship-work.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
+              <img className="recruitment__path-photo" src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
               <div className="recruitment__intern-copy">
                 <div className="recruitment__path-title-row">
                   <span className="recruitment__eyebrow" aria-hidden="true">02</span>
