@@ -6021,3 +6021,21 @@
     transition: none;
   }
 }
+
+
+/* Careers showcase — layered scroll entrance */
+@keyframes bruttiShowcaseAmbientLight {
+  0%, 100% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .career-page .recruitment__path-showcase::before {
+    background-image: radial-gradient(ellipse at center, rgba(225,200,159,.085) 0%, rgba(92,160,123,.04) 28%, transparent 65%);
+    background-size: 160% 150%;
+    background-repeat: no-repeat;
+    animation: bruttiShowcaseAmbientLight 12s ease-in-out 2;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button:active {
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+}
