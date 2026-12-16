@@ -361,7 +361,7 @@ export default function CareerPage() {
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
-                    <a href={applyHref + '%20-%20' + encodeURIComponent(title)}>Apply / enquire <ArrowUpRight size={15} aria-hidden="true" /></a>
+                    <a href={`mailto:hr@brutti.my?subject=${encodeURIComponent('Career Application - ' + title)}&body=${encodeURIComponent('Dear Brutti HR Team,\n\nI would like to apply or enquire about the ' + title + ' position.\n\nName: \nContact number: \n\nThank you.')}`} aria-label={`Email Brutti HR to apply or enquire about ${title}`}>Apply / enquire <ArrowUpRight size={15} aria-hidden="true" /></a>
                   </div>
                 </article>
               )
