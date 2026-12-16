@@ -5310,3 +5310,84 @@
     padding: 6px 8px;
   }
 }
+
+
+/* Internship — polished copy panel */
+.career-page #internship .recruitment__intern-copy {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(24px, 3.6vw, 48px);
+}
+.career-page #internship .recruitment__intern-copy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 0%, rgba(225, 200, 159, .065), transparent 66%);
+}
+.career-page #internship .recruitment__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.career-page #internship .recruitment__eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .8;
+}
+.career-page #internship #recruitment-intern-title {
+  margin-top: 14px;
+  font-size: clamp(30px, 3.15vw, 45px) !important;
+  letter-spacing: -.04em !important;
+}
+.career-page #internship #recruitment-intern-title em {
+  font-size: .87em !important;
+  margin-top: .09em;
+}
+.career-page #internship .recruitment__intern-copy > p {
+  max-width: 56ch;
+  margin-top: 18px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.7;
+  color: #dce8e1;
+}
+.career-page #internship .recruitment__intern-copy .recruitment__button {
+  margin-top: 22px;
+  padding: 12px 19px;
+  min-height: 44px;
+  gap: 12px;
+  border: 1px solid rgba(242, 233, 216, .8);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+}
+.career-page #internship .recruitment__button svg {
+  transition: transform .25s ease;
+}
+@media (hover: hover) {
+  .career-page #internship .recruitment__button:hover {
+    background: #fff8e9;
+    box-shadow: 0 9px 20px rgba(0, 0, 0, .15);
+  }
+  .career-page #internship .recruitment__button:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 640px) {
+  .career-page #internship .recruitment__intern-copy { padding: 24px 20px; }
+  .career-page #internship #recruitment-intern-title {
+    font-size: clamp(27px, 7vw, 34px) !important;
+    margin-top: 12px;
+  }
+  .career-page #internship .recruitment__intern-copy > p { font-size: 13px; margin-top: 14px; }
+  .career-page #internship .recruitment__intern-copy .recruitment__button { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-page #internship .recruitment__button svg { transition: none; }
+  .career-page #internship .recruitment__button:hover,
+  .career-page #internship .recruitment__button:hover svg { transform: none; }
+}
