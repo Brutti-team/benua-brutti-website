@@ -46,6 +46,7 @@ import './contact-phone-size.css'
 import './mobile-nav-saas.css'
 import './mobile-wwb-image-fit.css'
 import './nav-active-indicator.css'
+import './section-scroll.css'
 
 const App = lazy(() => import('./App.jsx'))
 const JourneyPage = lazy(() => import('./components/JourneyPage.jsx'))

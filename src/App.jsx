@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, Menu, X } from 'lucide-react'
 import Counter from './components/Counter.jsx'
 import Reveal from './components/Reveal.jsx'
 import CatalogueComingSoon from './components/CatalogueComingSoon.jsx'
 import Collaborators from './components/Collaborators.jsx'
 import WhatWeBuild from './components/WhatWeBuild.jsx'
+import { scrollToSection } from './section-scroll.js'
 import './contact-map.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
@@ -21,15 +22,6 @@ function getLandingSection(id) {
   return document.getElementById(id)
 }
 
-function scrollToId(id) {
-  const section = getLandingSection(id)
-  if (!section) return false
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  section.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' })
-  return true
-}
-
 const navItems = [
   { id: 'home', label: 'home', href: '/' },
   { id: 'about', label: 'about', href: '/about/' },
@@ -40,7 +32,8 @@ const navItems = [
   { id: 'contact', label: 'contact', href: '/contact/' },
 ]
 
-function Navigation() {
+function Navigation({ navigate }) {
+  const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -51,23 +44,39 @@ function Navigation() {
     let marker = 0
     let bottom = 0
     let frame = 0
+    let navigating = false
+    let cancelScroll
 
     // Scroll events only compare numbers. Opening the values panel, loading
     // a product or rotating the phone invalidates the cached layout.
     const update = () => {
       const y = window.scrollY
+      setScrolled(y > 20)
+      if (navigating) return
       let current = 'home'
       for (const { id, top } of positions) {
         if (top <= y + marker) current = id
       }
-      setScrolled(y > 20)
       setActiveSection(y >= bottom ? 'contact' : current)
+    }
+
+    navigate.current = (id) => {
+      const section = getLandingSection(id)
+      if (!section) return false
+      cancelScroll?.()
+      navigating = true
+      setActiveSection(id === 'impact' ? 'home' : id)
+      cancelScroll = scrollToSection(section, () => {
+        navigating = false
+        update()
+      })
+      return true
     }
 
     const measure = () => {
       frame = 0
       const y = window.scrollY
-      marker = Math.min(window.innerHeight * 0.38, 320)
+      marker = Math.max(150, Math.min(window.innerHeight * 0.38, 320))
       bottom = document.documentElement.scrollHeight - window.innerHeight - 8
       positions = sections
         .filter(({ element }) => element?.getClientRects().length)
@@ -86,29 +95,24 @@ function Navigation() {
     window.addEventListener('resize', requestMeasure)
 
     return () => {
+      navigate.current = null
+      cancelScroll?.()
       observer.disconnect()
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', requestMeasure)
       window.cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [navigate])
 
   const openNavItem = (event, item) => {
-    event.preventDefault()
-    setActiveSection(item.id)
-
-    if (scrollToId(item.id)) return
-
-    window.requestAnimationFrame(() => {
-      if (scrollToId(item.id)) return
-      window.location.href = item.href
-    })
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (navigate.current?.(item.id)) event.preventDefault()
   }
 
   return (
     <>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-        <button className="brand" onClick={() => scrollToId('home')} aria-label="Brutti™ Sdn Bhd home">
+        <button className="brand" onClick={() => navigate.current?.('home')} aria-label="Brutti™ Sdn Bhd home">
           <img
             className="brutti-logo-img"
             src={asset('logo-brutti-white.png')}
@@ -140,9 +144,9 @@ function Navigation() {
       {menuOpen && (
         <motion.div
           className="mobile-menu"
-          initial={{ opacity: 0, y: -20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
         >
           <button className="mobile-menu__close" onClick={() => setMenuOpen(false)}><X /></button>
           {navItems.map((item, index) => {
@@ -166,6 +170,7 @@ function Navigation() {
 }
 
 function App() {
+  const navigate = useRef(null)
   const [valuesOpen, setValuesOpen] = useState(false)
 
   useEffect(() => {
@@ -194,7 +199,7 @@ function App() {
 
   return (
     <main>
-      <Navigation />
+      <Navigation navigate={navigate} />
       <section id="home" className="hero">
         <div className="hero__image-wrap">
           <img
@@ -239,7 +244,7 @@ function App() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.16, duration: 0.35 }}
             className="hero__explore"
-            onClick={() => scrollToId('impact')}
+            onClick={() => navigate.current?.('impact')}
           >
             Explore our story <ArrowDown size={18} />
           </motion.button>
@@ -590,7 +595,7 @@ function App() {
                 </div>
               </div>
 
-              <button className="footer__backtop" onClick={() => scrollToId('home')}>
+              <button className="footer__backtop" onClick={() => navigate.current?.('home')}>
                 Back to top <span>↑</span>
               </button>
             </div>
