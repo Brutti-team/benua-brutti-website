@@ -16,13 +16,13 @@ const roles = [
     title: 'Machinist',
     tag: 'Workshop',
     icon: Wrench,
-    description: 'Support precise workshop production and machine-based fabrication as part of our hands-on build team.',
+    description: 'Support artisan production through technical design, precision machining and component preparation',
   },
   {
     title: 'Operator',
     tag: 'Production',
     icon: Cog,
-    description: 'Operate workshop machinery and support day-to-day production with a focus on safety, consistency and quality.',
+    description: 'Operate woodworking machinery and support daily production while ensuring safe, efficient and consistent operations.',
   },
   {
     title: 'Artisan',
