@@ -390,7 +390,6 @@ export default function CareerPage() {
         <section id="openings" className="recruitment__section" aria-labelledby="recruitment-roles-title">
           <header className="recruitment__heading">
             <div><span className="recruitment__eyebrow">03 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
-            <p>Role availability may change. Contact HR for current openings and details.</p>
           </header>
           <div className="recruitment__roles">
             {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map(title => {
