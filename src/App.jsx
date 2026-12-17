@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, Menu, X } from 'lucide-react'
 import Counter from './components/Counter.jsx'
 import Reveal from './components/Reveal.jsx'
-import CareerTeaser from './components/CareerTeaser.jsx'
+import CatalogueComingSoon from './components/CatalogueComingSoon.jsx'
+import Collaborators from './components/Collaborators.jsx'
+import WhatWeBuild from './components/WhatWeBuild.jsx'
 import './contact-map.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
+
+const whatsappUrl = 'https://wa.me/601136043432?text=' +
+  encodeURIComponent('Hi! I’m interested in your products and would like to know more.')
 
 function getLandingSection(id) {
   if (id === 'catalogue') {
@@ -20,83 +25,73 @@ function scrollToId(id) {
   const section = getLandingSection(id)
   if (!section) return false
 
-  section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  section.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' })
   return true
 }
 
-function App() {
+const navItems = [
+  { id: 'home', label: 'home', href: '/' },
+  { id: 'about', label: 'about', href: '/about/' },
+  { id: 'our-journey', label: 'our journey', href: '/journey/' },
+  { id: 'catalogue', label: 'catalogue', href: '/catalogue/' },
+  { id: 'impact-report', label: 'impact report', href: '/impact/' },
+  { id: 'career', label: 'career', href: '/career/' },
+  { id: 'contact', label: 'contact', href: '/contact/' },
+]
+
+function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [valuesOpen, setValuesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const heroRef = useRef(null)
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '16%'])
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.35])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const sections = navItems.map(({ id }) => ({ id, element: getLandingSection(id) }))
+    let positions = []
+    let marker = 0
+    let bottom = 0
+    let frame = 0
 
-  useEffect(() => {
-    const trackedIds = ['home', 'about', 'our-journey', 'catalogue', 'impact-report', 'career', 'contact']
-    let frame = null
-
-    const updateActiveSection = () => {
-      frame = null
-      const marker = Math.min(window.innerHeight * 0.38, 320)
+    // Scroll events only compare numbers. Opening the values panel, loading
+    // a product or rotating the phone invalidates the cached layout.
+    const update = () => {
+      const y = window.scrollY
       let current = 'home'
-      let closestTop = -Infinity
-
-      trackedIds.forEach((id) => {
-        const section = getLandingSection(id)
-        if (!section || section.getClientRects().length === 0) return
-        const rect = section.getBoundingClientRect()
-        if (rect.top <= marker && rect.top >= closestTop) {
-          closestTop = rect.top
-          current = id
-        }
-      })
-
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-        current = 'contact'
+      for (const { id, top } of positions) {
+        if (top <= y + marker) current = id
       }
-
-      setActiveSection((previous) => (previous === current ? previous : current))
+      setScrolled(y > 20)
+      setActiveSection(y >= bottom ? 'contact' : current)
     }
 
-    const requestUpdate = () => {
-      if (frame !== null) return
-      frame = window.requestAnimationFrame(updateActiveSection)
+    const measure = () => {
+      frame = 0
+      const y = window.scrollY
+      marker = Math.min(window.innerHeight * 0.38, 320)
+      bottom = document.documentElement.scrollHeight - window.innerHeight - 8
+      positions = sections
+        .filter(({ element }) => element?.getClientRects().length)
+        .map(({ id, element }) => ({ id, top: element.getBoundingClientRect().top + y }))
+        .sort((a, b) => a.top - b.top)
+      update()
     }
 
-    requestUpdate()
-    window.addEventListener('scroll', requestUpdate, { passive: true })
-    window.addEventListener('resize', requestUpdate)
-
-    const observer = new MutationObserver(requestUpdate)
-    observer.observe(document.body, { childList: true, subtree: true })
+    const requestMeasure = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure)
+    }
+    const observer = new ResizeObserver(requestMeasure)
+    document.querySelectorAll('main > *, #catalogue-coming-soon > section').forEach(element => observer.observe(element))
+    requestMeasure()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', requestMeasure)
 
     return () => {
-      window.removeEventListener('scroll', requestUpdate)
-      window.removeEventListener('resize', requestUpdate)
       observer.disconnect()
-      if (frame !== null) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', requestMeasure)
+      window.cancelAnimationFrame(frame)
     }
   }, [])
-
-  const navItems = [
-    { id: 'home', label: 'home', href: '/' },
-    { id: 'about', label: 'about', href: '/about/' },
-    { id: 'our-journey', label: 'our journey', href: '/journey/' },
-    { id: 'catalogue', label: 'catalogue', href: '/catalogue/' },
-    { id: 'impact-report', label: 'impact report', href: '/impact/' },
-    { id: 'career', label: 'career', href: '/career/' },
-    { id: 'contact', label: 'contact', href: '/contact/' },
-  ]
 
   const openNavItem = (event, item) => {
     event.preventDefault()
@@ -111,7 +106,7 @@ function App() {
   }
 
   return (
-    <main>
+    <>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
         <button className="brand" onClick={() => scrollToId('home')} aria-label="Brutti™ Sdn Bhd home">
           <img
@@ -166,14 +161,46 @@ function App() {
           })}
         </motion.div>
       )}
+    </>
+  )
+}
 
-      <section id="home" className="hero" ref={heroRef}>
+function App() {
+  const [valuesOpen, setValuesOpen] = useState(false)
+
+  useEffect(() => {
+    // Pause decorative loops off screen without affecting entry animations.
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('is-offscreen', !isIntersecting)
+      }
+    }, { rootMargin: '100px 0px' })
+    document.querySelectorAll('.hero, .impact, .catalogue-coming').forEach(section => observer.observe(section))
+    // Unlike <img loading="lazy">, CSS backgrounds normally start
+    // downloading immediately even when many screens below the fold.
+    const backgrounds = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.removeAttribute('data-defer-background')
+        backgrounds.unobserve(target)
+      }
+    }, { rootMargin: '1200px 0px' })
+    document.querySelectorAll('[data-defer-background]').forEach(section => backgrounds.observe(section))
+    return () => {
+      observer.disconnect()
+      backgrounds.disconnect()
+    }
+  }, [])
+
+  return (
+    <main>
+      <Navigation />
+      <section id="home" className="hero">
         <div className="hero__image-wrap">
-          <motion.img
-            style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
-            src={import.meta.env.PROD ? asset('brutti-hero-1280.webp') : asset('brutti team.webp')}
-            srcSet={import.meta.env.PROD ? [768, 1280, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
+          <img
             sizes="100vw"
+            srcSet={import.meta.env.PROD ? [768, 1024, 1280, 1536, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
+            src={import.meta.env.PROD ? asset('brutti-hero-1280.webp') : asset('brutti team.webp')}
             alt="Brutti™ Sdn Bhd team"
             className="hero__image"
             loading="eager"
@@ -234,12 +261,30 @@ function App() {
 
         <div className="page-shell impact__numbers">
           <Reveal className="impact-stat">
+            <img
+              className="impact-stat__visual impact-stat__visual--pallet"
+              src={asset('pallet.webp')}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+            />
             <strong><Counter end={57} /></strong>
             <span>Tonnes of pallet wood</span>
             <b>RESCUED</b>
           </Reveal>
           <div className="impact__line" />
           <Reveal delay={0.1} className="impact-stat">
+            <img
+              className="impact-stat__visual impact-stat__visual--tree"
+              src={asset('tree.webp')}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+            />
             <strong><Counter end={600} /></strong>
             <span>Trees being</span>
             <b>SAVED</b>
@@ -247,7 +292,11 @@ function App() {
         </div>
       </section>
 
-      <section id="about" className="vision-mission section-pad">
+      <div id="what-we-build">
+        <WhatWeBuild />
+      </div>
+
+      <section id="about" className="vision-mission section-pad" data-defer-background="">
         <div className="page-shell vm-shell">
           <Reveal className="vm-intro">
             <p className="eyebrow">About Brutti</p>
@@ -373,7 +422,13 @@ function App() {
 
       <section id="catalogue" className="catalogue catalogue--anchor-only" aria-hidden="true" />
 
-      <CareerTeaser />
+      <div id="catalogue-coming-soon">
+        <CatalogueComingSoon />
+      </div>
+
+      <div id="strategic-collaborators">
+        <Collaborators />
+      </div>
 
       <section id="contact" className="contact section-pad">
         <div className="page-shell contact__head">
@@ -382,7 +437,13 @@ function App() {
             <h2>Let’s make something<br /><em>worth keeping.</em></h2>
           </Reveal>
           <Reveal delay={0.12}>
-            <a className="contact__phone" href="tel:+601136043432"><Phone size={19} /> +60 11-3604 3432</a>
+            <a className="contact__phone" href={whatsappUrl} target="_blank" rel="noreferrer"
+              aria-label="Chat with Brutti™ Sdn Bhd on WhatsApp" title="Chat on WhatsApp">
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="19" height="19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="currentColor" fillRule="evenodd" d="M16 3.2c-7.06 0-12.8 5.58-12.8 12.45 0 2.19.59 4.33 1.71 6.2L3.2 28.8l7.16-1.82A13.1 13.1 0 0 0 16 28.1c7.06 0 12.8-5.58 12.8-12.45S23.06 3.2 16 3.2Zm0 22.8c-1.9 0-3.76-.5-5.37-1.45l-.39-.23-4.25 1.08 1.13-4.04-.26-.4a10.14 10.14 0 0 1-1.56-5.31C5.3 9.94 10.1 5.3 16 5.3s10.7 4.64 10.7 10.35S21.9 26 16 26Zm5.87-7.72c-.32-.16-1.9-.91-2.2-1.01-.29-.1-.5-.16-.71.16-.21.31-.82 1.01-1 1.22-.18.21-.37.24-.69.08-.32-.16-1.35-.48-2.57-1.54-.95-.82-1.59-1.84-1.78-2.15-.18-.31-.02-.48.14-.63.14-.14.32-.36.48-.54.16-.18.21-.31.32-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.67-.98-2.29-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.11 1.06-1.11 2.58s1.14 2.99 1.3 3.2c.16.21 2.24 3.33 5.43 4.67.76.32 1.35.51 1.81.65.76.23 1.45.2 2 .12.61-.09 1.9-.75 2.17-1.48.27-.73.27-1.35.19-1.48-.08-.13-.29-.21-.61-.37Z" clipRule="evenodd"/>
+              </svg>
+              <span>+60 11-3604 3432</span>
+            </a>
           </Reveal>
         </div>
 
@@ -524,6 +585,8 @@ function App() {
                   <a data-logo-applied="true" href="https://www.threads.com/@brutti.my?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Threads" title="Threads">
                     <img className="footer__social-logo" src={asset('threads.png')} alt="Threads logo" loading="lazy" decoding="async" />
                   </a>
+                  <a className="footer__social-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"
+                    aria-label="Brutti™ Sdn Bhd on WhatsApp" title="WhatsApp" />
                 </div>
               </div>
 

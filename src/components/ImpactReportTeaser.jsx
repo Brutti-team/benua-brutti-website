@@ -5,6 +5,8 @@ import '../impact-report-teaser.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
+const preview = page => asset('impact-report/' + (import.meta.env.PROD ? 'preview-' : 'page-') + page + '.webp')
+
 export default function ImpactReportTeaser() {
   // Render a single CTA in the correct DOM position for the current viewport.
   const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 900px)').matches)
@@ -111,7 +113,7 @@ export default function ImpactReportTeaser() {
           <div className="impact-teaser__book-shadow" aria-hidden="true" />
           <div className="impact-teaser__page impact-teaser__page--back" aria-hidden="true">
             <img
-              src={asset('impact-report/page-02.webp')}
+              src={preview('02')}
               alt=""
               loading="lazy"
               decoding="async"
@@ -119,7 +121,7 @@ export default function ImpactReportTeaser() {
           </div>
           <div className="impact-teaser__page impact-teaser__page--cover">
             <img
-              src={asset('impact-report/page-01.webp')}
+              src={preview('01')}
               alt="Brutti Impact Report 2026 cover"
               loading="lazy"
               decoding="async"

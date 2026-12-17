@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react'
 import '../selesaai-viewer-fix.css'
 
@@ -43,7 +43,7 @@ function BuildCard({ className = '', children, delay = 0 }) {
   )
 }
 
-function ServiceCard({ item, index, onOpen, active }) {
+function ServiceCard({ item, index, onOpen, active, loadImages }) {
   return (
     <BuildCard className={`wwb-service-card${active ? " is-active-work" : ""}`} delay={(index % 5) * 0.035}>
       <button
@@ -53,10 +53,12 @@ function ServiceCard({ item, index, onOpen, active }) {
         aria-label={`View ${item.title} image`}
       >
         <img
-          src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)}
-          srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
           sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 25vw"
-          alt={`Brutti™ Sdn Bhd ${item.title}`}
+          srcSet={!loadImages || import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
+          src={loadImages ? (import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)) : undefined}
+          width={1414}
+          height={2000}
+          alt={loadImages ? `Brutti™ Sdn Bhd ${item.title}` : ''}
           loading="lazy"
           decoding="async"
           fetchPriority="auto"
@@ -230,6 +232,8 @@ export default function WhatWeBuild() {
 
   const servicesSliderRef = useRef(null)
   const selesaSliderRef = useRef(null)
+  const nearGallery = useInView(servicesSliderRef, { once: true, margin: '850px 0px' })
+  const nearSelesa = useInView(selesaSliderRef, { once: true, margin: '850px 0px' })
   const [isSelesaVisible, setIsSelesaVisible] = useState(false)
   const [activeWorkIndex, setActiveWorkIndex] = useState(0)
   const [workAutoplayPaused, setWorkAutoplayPaused] = useState(false)
@@ -240,37 +244,43 @@ export default function WhatWeBuild() {
 
   const deferWorkAutoplay = () => { workInteractionUntil.current = Date.now() + 5000 }
 
-  const getNearestWork = (slider) => {
-    const cards = Array.from(slider.querySelectorAll('.wwb-service-card'))
-    if (!cards.length) return { cards, index: 0 }
-    const origin = cards[0].offsetLeft
-    let index = 0
-    let nearestDistance = Infinity
-    cards.forEach((card, i) => {
-      const distance = Math.abs(card.offsetLeft - origin - slider.scrollLeft)
-      if (distance < nearestDistance) {
-        nearestDistance = distance
-        index = i
-      }
-    })
-    return { cards, index }
+  const workOffsets = useRef([])
+  useEffect(() => {
+    const slider = servicesSliderRef.current
+    const cards = Array.from(slider.children)
+    const measure = () => {
+      const origin = cards[0]?.offsetLeft ?? 0
+      workOffsets.current = cards.map(card => card.offsetLeft - origin)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(slider)
+    cards.forEach(card => observer.observe(card))
+    measure()
+    return () => observer.disconnect()
+  }, [])
+
+  const getNearestWork = (scrollLeft) => {
+    const offsets = workOffsets.current
+    return offsets.reduce((best, offset, i) =>
+      Math.abs(offset - scrollLeft) < Math.abs(offsets[best] - scrollLeft) ? i : best, 0)
   }
 
   const updateActiveWork = (event) => {
     if (window.matchMedia('(max-width: 700px)').matches) {
-      setActiveWorkIndex(getNearestWork(event.currentTarget).index)
+      setActiveWorkIndex(getNearestWork(event.currentTarget.scrollLeft))
     }
   }
 
   const scrollServices = (direction, manual = true) => {
     const slider = servicesSliderRef.current
     if (!slider) return
-    const { cards, index } = getNearestWork(slider)
-    if (!cards.length) return
+    const offsets = workOffsets.current
+    if (!offsets.length) return
+    const index = getNearestWork(slider.scrollLeft)
     if (manual) deferWorkAutoplay()
-    const target = (index + direction + cards.length) % cards.length
+    const target = (index + direction + offsets.length) % offsets.length
     slider.scrollTo({
-      left: cards[target].offsetLeft - cards[0].offsetLeft,
+      left: offsets[target],
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     })
   }
@@ -387,7 +397,7 @@ export default function WhatWeBuild() {
             onTouchEnd={() => { workPointerDown.current = false; deferWorkAutoplay() }}
           >
             {physicalWorks.map((item, index) => (
-              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} active={index === activeWorkIndex} />
+              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} active={index === activeWorkIndex} loadImages={nearGallery} />
             ))}
           </div>
 
@@ -491,7 +501,7 @@ export default function WhatWeBuild() {
                       <motion.img
                         key={selesaSlides[selesaSlideIndex].image}
                         className="wwb-selesa-home-preview"
-                        src={selesaSlides[selesaSlideIndex].image}
+                        src={nearSelesa ? selesaSlides[selesaSlideIndex].image : undefined}
                         alt={selesaSlides[selesaSlideIndex].alt}
                         loading="lazy"
                         decoding="async"

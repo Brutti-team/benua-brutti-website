@@ -327,11 +327,9 @@
 @keyframes brutti-sdg-float {
   0%, 100% {
     transform: translate3d(0, 0, 0);
-    filter: drop-shadow(0 10px 20px rgba(18, 45, 34, .05));
   }
   50% {
     transform: translate3d(0, -4px, 0);
-    filter: drop-shadow(0 16px 28px rgba(18, 45, 34, .09));
   }
 }
 
@@ -339,7 +337,7 @@
   .impact__grid::after {
     animation: brutti-sdg-float 5.2s cubic-bezier(.45, 0, .55, 1) infinite;
     transform-origin: center center;
-    will-change: transform, filter;
+    filter: drop-shadow(0 12px 22px rgba(18, 45, 34, .07));
   }
 }
 

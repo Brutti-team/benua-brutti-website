@@ -194,7 +194,7 @@ function bruttiWorkThumbnails() {
 
 // Responsive home hero: retain the original asset and generate smaller delivery copies.
 function bruttiResponsiveHero() {
-  const widths = [768, 1280, 1920]
+  const widths = [768, 1024, 1280, 1536, 1920]
   const srcset = widths.map(width => '/assets/brutti-hero-' + width + '.webp ' + width + 'w').join(', ')
   return {
     name: 'brutti-responsive-hero',
@@ -251,14 +251,32 @@ function bruttiImageDelivery() {
       const images = [...career,
         ['belakang rumah.webp', 1100, 1100],
         ['karya anak bangsa.webp', 1100, 1100],
+        ['kilang jalan ramayah.webp', 960, 1200],
+        ['kilang kinarut.webp', 960, 1200],
+        ['kilang kkip.webp', 960, 1200],
+        ['pallet.webp', 800, 600],
+        ['tree.webp', 800, 600],
+        ['racks.webp', 1080, 1440],
+        ['visi.jpeg', 900, 1200],
+        ['malaysia.jpg', 900, 600],
+        ['career-roles/machinist-work-restored.webp', 640, 1200],
       ]
+      // The homepage book is small. Keep full pages for the reader and zoom.
+      for (const page of ['01', '02']) {
+        const folder = join(root, 'impact-report')
+        await sharp(join(folder, 'page-' + page + '.webp'))
+          .resize({ width: 720, withoutEnlargement: true })
+          .webp({ quality: 82 }).toFile(join(folder, 'preview-' + page + '.webp'))
+      }
       for (const [name, width, height] of images) {
         const file = join(root, name)
         try {
           const original = await readFile(file)
-          const optimized = await sharp(original).rotate()
+          const resized = sharp(original).rotate()
             .resize({ width, height, fit: 'inside', withoutEnlargement: true })
-            .webp({ quality: 78, effort: 5 }).toBuffer()
+          const optimized = await (/\.jpe?g$/i.test(name)
+            ? resized.jpeg({ quality: 79, mozjpeg: true })
+            : resized.webp({ quality: 78, effort: 5 })).toBuffer()
           if (optimized.length < original.length) {
             await writeFile(file, optimized)
             console.info('[image delivery] ' + name + ': ' + original.length + ' -> ' + optimized.length + ' bytes')

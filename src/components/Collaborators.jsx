@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
+import { useInView } from 'framer-motion'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -66,7 +67,7 @@ const adjacentLogo = (file, step) => {
   return collaboratorFiles[(currentIndex + step + collaboratorFiles.length) % collaboratorFiles.length]
 }
 
-function LogoCard({ file, onOpen }) {
+function LogoCard({ file, onOpen, loadLogo }) {
   return (
     <button
       type="button"
@@ -75,19 +76,21 @@ function LogoCard({ file, onOpen }) {
       aria-label={`View ${displayName(file)} logo`}
       onClick={() => onOpen(file)}
     >
-      <img
+      {loadLogo && <img
         src={asset(`collabolator brutti/${file}`)}
         alt={`${displayName(file)} logo`}
         loading="lazy"
+        decoding="async"
         draggable="false"
         style={{ '--logo-scale': logoScale[file] || 1 }}
-      />
+      />}
     </button>
   )
 }
 
 function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
   const rowRef = useRef(null)
+  const nearRow = useInView(rowRef, { once: true, margin: '1100px 0px' })
   const frameRef = useRef(null)
   const lastFrameRef = useRef(0)
   const pauseUntilRef = useRef(0)
@@ -305,7 +308,7 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
     >
       <div className="collaborators-track">
         {repeatedFiles.map((file, index) => (
-          <LogoCard key={`${label}-${file}-${index}`} file={file} onOpen={onOpen} />
+          <LogoCard key={`${label}-${file}-${index}`} file={file} onOpen={onOpen} loadLogo={nearRow} />
         ))}
       </div>
     </div>

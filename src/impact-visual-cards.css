@@ -74,8 +74,7 @@
   border-radius: 21px !important;
 }
 
-/* Real DOM images are injected in main.jsx so they cannot disappear behind
-   browser mask/background handling. */
+/* The impact photos are rendered directly inside each card. */
 .impact-stat__visual {
   position: absolute !important;
   z-index: 0 !important;
