@@ -159,7 +159,17 @@ function CareerFilm({ kind }) {
 
   return (
     <figure className={hero ? 'career-hero__visual' : 'recruitment__team'} ref={figureRef}>
-      <video
+      {typeof window === 'undefined' ? (
+        <img
+          src={asset(mediaName + '-poster.webp')}
+          alt={videoLabel}
+          loading={hero ? 'eager' : 'lazy'}
+          fetchPriority={hero ? 'high' : 'low'}
+          decoding="async"
+          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
+        />
+      ) : (
+        <video
         ref={videoRef}
         src={readyToLoad && !failed ? asset(hero ? 'career-impact-quick.mp4' : 'career-welding-smooth.mp4') : undefined}
         poster={asset(mediaName + '-poster.webp')}
@@ -174,6 +184,7 @@ function CareerFilm({ kind }) {
         onError={() => { setFailed(true); setPlaying(false) }}
         style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
       />
+      )}
       {readyToLoad && !failed && (
         <button
           type="button"
