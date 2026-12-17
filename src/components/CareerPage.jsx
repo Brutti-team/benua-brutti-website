@@ -73,6 +73,34 @@ function roleEmailHref(title) {
   return careerEmailHref(subject, body)
 }
 
+
+function openCareerEmail(event) {
+  // Preserve normal link actions and let mobile browsers handle Gmail normally.
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) return
+
+  const width = Math.min(780, window.screen.availWidth - 40)
+  const height = Math.min(660, window.screen.availHeight - 60)
+  const left = Math.round(window.screenX + (window.outerWidth - width) / 2)
+  const top = Math.round(window.screenY + (window.outerHeight - height) / 2)
+  const href = event.currentTarget.href
+
+  // Open a compact compose window above Brutti rather than a full browser tab.
+  // If a popup is blocked, the original link remains a working fallback.
+  let popup
+  try {
+    popup = window.open('about:blank', '_blank', `popup=yes,width=${width},height=${height},left=${left},top=${top}`)
+    if (!popup) return
+    popup.opener = null
+    popup.location.replace(href)
+  } catch {
+    popup?.close()
+    return
+  }
+  event.preventDefault()
+  popup.focus()
+}
+
 function backHome() {
   window.location.href = '/'
 }
@@ -262,7 +290,7 @@ export default function CareerPage() {
                   <span>Explore Opportunities</span>
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
-                <a className="career-hero__secondary" href={applyHref} target="_blank" rel="noopener noreferrer">
+                <a className="career-hero__secondary" href={applyHref} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">
                   <Mail size={16} aria-hidden="true" />
                   <span>Send Your Application</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -342,7 +370,7 @@ export default function CareerPage() {
                 </motion.div>
                 <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Learn by doing. <em>Grow through experience.</em></motion.div>
                 <motion.p variants={showcaseItem}>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</motion.p>
-                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href={careerEmailHref('Career Application - Internship')} target="_blank" rel="noopener noreferrer">Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
+                <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href={careerEmailHref('Career Application - Internship')} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
           </div>
@@ -380,7 +408,7 @@ export default function CareerPage() {
           <div className="recruitment__general">
             <span className="recruitment__icon"><BriefcaseBusiness size={21} aria-hidden="true" /></span>
             <div><h3>Don't see your role?</h3><p>Send a general application for future opportunities.</p></div>
-            <a className="recruitment__button" href={careerEmailHref('Career Application - General Application')} target="_blank" rel="noopener noreferrer">General application <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="recruitment__button" href={careerEmailHref('Career Application - General Application')} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">General application <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
           <dialog ref={roleDialogRef} className="recruitment__role-dialog" aria-labelledby="recruitment-role-dialog-title" onClose={onRoleDialogClose} onClick={event => {
             if (event.target === event.currentTarget) closeRoleDetails()
@@ -405,7 +433,7 @@ export default function CareerPage() {
                   <p className="recruitment__role-dialog-note">Contact HR to confirm current vacancies, requirements and employment or placement details.</p>
                 </div>
                 <footer className="recruitment__role-dialog-footer">
-                  <a className="recruitment__button" href={roleEmailHref(selectedRole.title)} target="_blank" rel="noopener noreferrer"><Mail size={17} aria-hidden="true" />Apply / enquire by email <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <a className="recruitment__button" href={roleEmailHref(selectedRole.title)} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer"><Mail size={17} aria-hidden="true" />Apply / enquire by email <ArrowUpRight size={15} aria-hidden="true" /></a>
                   <span>hr@brutti.my</span>
                 </footer>
               </div>
@@ -426,7 +454,7 @@ export default function CareerPage() {
 
         <section id="apply" className="recruitment__apply">
           <div><span className="recruitment__eyebrow">Let's work together</span><h2>Tell us what <em>you can bring.</em></h2><p>Send your CV, portfolio or a short introduction to our HR team.</p></div>
-          <a className="recruitment__button recruitment__button--cream" href={applyHref} target="_blank" rel="noopener noreferrer"><Mail size={18} aria-hidden="true" /> hr@brutti.my <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="recruitment__button recruitment__button--cream" href={applyHref} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer"><Mail size={18} aria-hidden="true" /> hr@brutti.my <ArrowUpRight size={16} aria-hidden="true" /></a>
         </section>
       </div>
 
