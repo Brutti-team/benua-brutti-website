@@ -61,16 +61,15 @@ const roleDetails = {
   },
 }
 
-function careerEmailHref(subject, body = '') {
+function careerEmailHref(subject) {
   const recipient = 'hr@brutti.my'
-  const params = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject, body })
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject })
   return 'https://mail.google.com/mail/?' + params.toString()
 }
 
 function roleEmailHref(title) {
   const subject = 'Career Application - ' + title
-  const body = 'Dear Brutti HR Team,\n\nI would like to apply or enquire about the ' + title + ' position.\n\nName: \nContact number: \n\nThank you.'
-  return careerEmailHref(subject, body)
+  return careerEmailHref(subject)
 }
 
 
