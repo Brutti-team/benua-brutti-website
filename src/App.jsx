@@ -201,20 +201,7 @@ function App() {
       }
     }, { rootMargin: '100px 0px' })
     document.querySelectorAll('.hero, .impact, .catalogue-coming').forEach(section => observer.observe(section))
-    // Unlike <img loading="lazy">, CSS backgrounds normally start
-    // downloading immediately even when many screens below the fold.
-    const backgrounds = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        target.removeAttribute('data-defer-background')
-        backgrounds.unobserve(target)
-      }
-    }, { rootMargin: '1200px 0px' })
-    document.querySelectorAll('[data-defer-background]').forEach(section => backgrounds.observe(section))
-    return () => {
-      observer.disconnect()
-      backgrounds.disconnect()
-    }
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -224,7 +211,7 @@ function App() {
         <div className="hero__image-wrap">
           <img
             sizes="100vw"
-            srcSet={import.meta.env.PROD ? [768, 1024, 1280, 1536, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
+            srcSet={import.meta.env.PROD ? [480, 640, 768, 1024, 1280, 1536, 1920].map(width => asset('brutti-hero-' + width + '.webp') + ' ' + width + 'w').join(', ') : undefined}
             src={import.meta.env.PROD ? asset('brutti-hero-1280.webp') : asset('brutti team.webp')}
             alt="Brutti™ Sdn Bhd team"
             className="hero__image"
@@ -291,7 +278,7 @@ function App() {
               src={asset('pallet.webp')}
               alt=""
               aria-hidden="true"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               fetchPriority="low"
             />
@@ -306,7 +293,7 @@ function App() {
               src={asset('tree.webp')}
               alt=""
               aria-hidden="true"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               fetchPriority="low"
             />
@@ -321,7 +308,7 @@ function App() {
         <WhatWeBuild />
       </div>
 
-      <section id="about" className="vision-mission section-pad" data-defer-background="">
+      <section id="about" className="vision-mission section-pad">
         <div className="page-shell vm-shell">
           <Reveal className="vm-intro">
             <p className="eyebrow">About Brutti</p>
@@ -403,7 +390,7 @@ function App() {
               <img
                 src={asset('founders.jpg')}
                 alt="Brutti™ Sdn Bhd founder and co-founder"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 fetchPriority="low"
               />
@@ -526,7 +513,7 @@ function App() {
           <motion.img
             src={asset('showroom-web.jpg')}
             alt="Brutti™ Sdn Bhd shared showroom"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             fetchPriority="low"
             initial={{ scale: 1.07, opacity: 0 }}
@@ -545,7 +532,7 @@ function App() {
               className="brutti-logo-img"
               src={asset('logo-brutti-white.png')}
               alt="Brutti™ Sdn Bhd"
-              loading="lazy"
+              loading="eager" fetchPriority="low"
               decoding="async"
               style={{ width: 110, height: 'auto', marginBottom: 12, borderRadius: 4 }}
             />
@@ -567,7 +554,7 @@ function App() {
                 aria-label="Compose an email to Brutti™ Sdn Bhd in Gmail"
               >
                 <span className="footer__email-icon" aria-hidden="true">
-                  <img src={asset('gmail.png')} alt="" loading="lazy" decoding="async" />
+                  <img src={asset('gmail.png')} alt="" loading="eager" fetchPriority="low" decoding="async" />
                 </span>
                 <span className="footer__email-copy">
                   <small>General enquiries</small>
@@ -584,7 +571,7 @@ function App() {
                 aria-label="Compose an email to Brutti™ Sdn Bhd HR in Gmail"
               >
                 <span className="footer__email-icon" aria-hidden="true">
-                  <img src={asset('gmail.png')} alt="" loading="lazy" decoding="async" />
+                  <img src={asset('gmail.png')} alt="" loading="eager" fetchPriority="low" decoding="async" />
                 </span>
                 <span className="footer__email-copy">
                   <small>Careers & HR</small>
@@ -599,16 +586,16 @@ function App() {
                 <span className="footer__social-label">Follow Brutti</span>
                 <div className="footer__social-links">
                   <a data-logo-applied="true" href="https://www.tiktok.com/@brutti.my?_r=1&_t=ZS-99FmWlcm2fQ" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on TikTok" title="TikTok">
-                    <img className="footer__social-logo" src={asset('tiktok.jpg')} alt="TikTok logo" loading="lazy" decoding="async" />
+                    <img className="footer__social-logo" src={asset('tiktok.jpg')} alt="TikTok logo" loading="eager" fetchPriority="low" decoding="async" />
                   </a>
                   <a data-logo-applied="true" href="https://www.instagram.com/brutti.my?igsi=ZnU3dHVqOXRnZTJk" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Instagram" title="Instagram">
-                    <img className="footer__social-logo" src={asset('ig.jpg')} alt="Instagram logo" loading="lazy" decoding="async" />
+                    <img className="footer__social-logo" src={asset('ig.jpg')} alt="Instagram logo" loading="eager" fetchPriority="low" decoding="async" />
                   </a>
                   <a data-logo-applied="true" href="https://www.facebook.com/share/1EfVN5HMJm/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Facebook" title="Facebook">
-                    <img className="footer__social-logo" src={asset('fb.png')} alt="Facebook logo" loading="lazy" decoding="async" />
+                    <img className="footer__social-logo" src={asset('fb.png')} alt="Facebook logo" loading="eager" fetchPriority="low" decoding="async" />
                   </a>
                   <a data-logo-applied="true" href="https://www.threads.com/@brutti.my?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer" aria-label="Brutti™ Sdn Bhd on Threads" title="Threads">
-                    <img className="footer__social-logo" src={asset('threads.png')} alt="Threads logo" loading="lazy" decoding="async" />
+                    <img className="footer__social-logo" src={asset('threads.png')} alt="Threads logo" loading="eager" fetchPriority="low" decoding="async" />
                   </a>
                   <a className="footer__social-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"
                     aria-label="Brutti™ Sdn Bhd on WhatsApp" title="WhatsApp" />

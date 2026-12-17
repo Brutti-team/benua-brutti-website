@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react'
 import '../selesaai-viewer-fix.css'
 
@@ -43,7 +43,7 @@ function BuildCard({ className = '', children, delay = 0 }) {
   )
 }
 
-function ServiceCard({ item, index, onOpen, active, loadImages }) {
+function ServiceCard({ item, index, onOpen, active }) {
   return (
     <BuildCard className={`wwb-service-card${active ? " is-active-work" : ""}`} delay={(index % 5) * 0.035}>
       <button
@@ -54,14 +54,14 @@ function ServiceCard({ item, index, onOpen, active, loadImages }) {
       >
         <img
           sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 25vw"
-          srcSet={!loadImages || import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
-          src={loadImages ? (import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)) : undefined}
+          srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
+          src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)}
           width={1414}
           height={2000}
-          alt={loadImages ? `Brutti™ Sdn Bhd ${item.title}` : ''}
-          loading="lazy"
+          alt={`Brutti™ Sdn Bhd ${item.title}`}
+          loading="eager"
           decoding="async"
-          fetchPriority="auto"
+          fetchPriority="low"
           onError={(event) => {
             const image = event.currentTarget
             if (image.dataset.originalFallback === 'true') return
@@ -232,10 +232,6 @@ export default function WhatWeBuild() {
 
   const servicesSliderRef = useRef(null)
   const selesaSliderRef = useRef(null)
-  // Preload on the way down, but don't start the entire gallery when
-  // navigating straight to About, several rows below it.
-  const nearGallery = useInView(servicesSliderRef, { once: true, margin: '260px 0px 850px 0px' })
-  const nearSelesa = useInView(selesaSliderRef, { once: true, margin: '850px 0px' })
   const [isSelesaVisible, setIsSelesaVisible] = useState(false)
   const [activeWorkIndex, setActiveWorkIndex] = useState(0)
   const [workAutoplayPaused, setWorkAutoplayPaused] = useState(false)
@@ -399,7 +395,7 @@ export default function WhatWeBuild() {
             onTouchEnd={() => { workPointerDown.current = false; deferWorkAutoplay() }}
           >
             {physicalWorks.map((item, index) => (
-              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} active={index === activeWorkIndex} loadImages={nearGallery} />
+              <ServiceCard key={item.title} item={item} index={index} onOpen={setLightboxIndex} active={index === activeWorkIndex} />
             ))}
           </div>
 
@@ -437,7 +433,7 @@ export default function WhatWeBuild() {
                 width={322}
                 height={150}
                 alt="SelesaAI"
-                loading="lazy"
+                loading="eager" fetchPriority="low"
                 decoding="async"
               />
               <p className="wwb-selesa-showcase__tagline">Ambil gambar. SelesaAI uruskan.</p>
@@ -505,9 +501,9 @@ export default function WhatWeBuild() {
                       <motion.img
                         key={selesaSlides[selesaSlideIndex].image}
                         className="wwb-selesa-home-preview"
-                        src={nearSelesa ? selesaSlides[selesaSlideIndex].image : undefined}
+                        src={selesaSlides[selesaSlideIndex].image}
                         alt={selesaSlides[selesaSlideIndex].alt}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         fetchPriority="low"
                         draggable={false}

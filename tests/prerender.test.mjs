@@ -25,3 +25,25 @@ for (const [file, route, heading] of pages) {
     }
   })
 }
+
+test('static website photo sources and lightweight previews are present before scrolling', async () => {
+  for (const [file] of pages) {
+    const html = await readFile('dist/' + file, 'utf8')
+    const preview = html.match(/<style id="brutti-image-previews">([\s\S]*?)<\/style>/)
+    assert.ok(preview, file)
+    assert.match(preview[1], /data:image\/webp;base64,/)
+    assert.ok(preview[1].length < 120_000, 'Preview CSS must stay small: ' + file)
+    for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(image, /\ssrc="[^"]+"/, file + ': ' + image)
+      assert.doesNotMatch(image, /loading="lazy"/, file)
+      const source = image.match(/\ssrc="([^"]+)"/)[1].replaceAll('&amp;', '&')
+      if (source.startsWith('/assets/')) {
+        await access('dist' + decodeURIComponent(new URL(source, 'https://brutti.my').pathname))
+      }
+    }
+  }
+  const home = await readFile('dist/index.html', 'utf8')
+  assert.equal((home.match(/<img[^>]+src="\/assets\/what-we-build\/thumbs\//g) || []).length, 11)
+  assert.ok((home.match(/<img[^>]+src="\/assets\/collabolator brutti\/thumbs\//g) || []).length >= 30)
+  assert.doesNotMatch(home, /data-defer-background/)
+})

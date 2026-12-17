@@ -163,7 +163,7 @@ function CareerFilm({ kind }) {
         <img
           src={asset(mediaName + '-poster.webp')}
           alt={videoLabel}
-          loading={hero ? 'eager' : 'lazy'}
+          loading="eager"
           fetchPriority={hero ? 'high' : 'low'}
           decoding="async"
           style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
@@ -359,7 +359,7 @@ export default function CareerPage() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={showcaseCard('left', 0.04)}>
-              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" fetchPriority="low" />
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="eager" decoding="async" fetchPriority="low" />
               <div className="recruitment__path-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">01</span>
@@ -374,7 +374,7 @@ export default function CareerPage() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={showcaseCard('right', 0.12)}>
-              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" fetchPriority="low" />
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="eager" decoding="async" fetchPriority="low" />
               <div className="recruitment__intern-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">02</span>
@@ -400,7 +400,7 @@ export default function CareerPage() {
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
-                  <img src={asset('career-roles/' + photos[title])} alt="" loading={typeof window !== 'undefined' && window.location.hash === '#openings' ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={asset('career-roles/' + photos[title])} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
@@ -477,7 +477,7 @@ export default function CareerPage() {
               className="career-page__footer-logo brutti-logo-img"
               src={asset('logo-brutti-white.png')}
               alt="Brutti™ Sdn Bhd"
-              loading="lazy"
+              loading="eager" fetchPriority="low"
               decoding="async"
             />
           </button>

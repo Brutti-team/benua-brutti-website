@@ -85,7 +85,7 @@ export default function JourneyPage() {
           </motion.div>
 
           <motion.figure className="journey-origin__image" {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
-            <img src={asset('belakang rumah.webp')} alt="The early Brutti™ Sdn Bhd journey" loading="lazy" decoding="async" />
+            <img src={asset('belakang rumah.webp')} alt="The early Brutti™ Sdn Bhd journey" loading="eager" fetchPriority="low" decoding="async" />
             <figcaption>Where the idea began</figcaption>
           </motion.figure>
         </div>
@@ -115,7 +115,7 @@ export default function JourneyPage() {
                 viewport={{ once: false, amount: 0.18 }}
                 transition={{ duration: 0.75, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
-                <img src={asset(image)} alt={`Brutti™ Sdn Bhd workshop in ${label}`} loading="lazy" decoding="async" />
+                <img src={asset(image)} alt={`Brutti™ Sdn Bhd workshop in ${label}`} loading="eager" fetchPriority="low" decoding="async" />
                 <figcaption><span>0{index + 1}</span>{label}</figcaption>
               </motion.figure>
             ))}
@@ -126,7 +126,7 @@ export default function JourneyPage() {
       <section className="journey-section journey-section--light journey-section--purpose">
         <div className="journey-shell journey-purpose">
           <motion.figure className="journey-purpose__image" {...reveal}>
-            <img src={asset('karya anak bangsa.webp')} alt="Brutti™ Sdn Bhd custom work" loading="lazy" decoding="async" />
+            <img src={asset('karya anak bangsa.webp')} alt="Brutti™ Sdn Bhd custom work" loading="eager" fetchPriority="low" decoding="async" />
           </motion.figure>
 
           <motion.div className="journey-purpose__copy" {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
@@ -171,7 +171,7 @@ export default function JourneyPage() {
               <img
                 src={`${asset('brutti-hd.webp')}?v=20260908-clean-original-position`}
                 alt="The Brutti™ Sdn Bhd team"
-                loading="lazy"
+                loading="eager" fetchPriority="low"
                 decoding="async"
               />
             </figure>
