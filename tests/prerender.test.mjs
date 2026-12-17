@@ -47,3 +47,15 @@ test('static website photo sources and lightweight previews are present before s
   assert.ok((home.match(/<img[^>]+src="\/assets\/collabolator brutti\/thumbs\//g) || []).length >= 30)
   assert.doesNotMatch(home, /data-defer-background/)
 })
+
+test('career email buttons prefill only recipient and subject', async () => {
+  const html = await readFile('dist/career/index.html', 'utf8')
+  const links = [...html.matchAll(/href="(https:\/\/mail\.google\.com\/mail\/\?[^"]+)"/g)]
+    .map(([, href]) => new URL(href.replaceAll('&amp;', '&')))
+  assert.ok(links.length >= 3, 'Expected Career email actions')
+  for (const url of links) {
+    assert.equal(url.searchParams.get('to'), 'hr@brutti.my')
+    assert.match(url.searchParams.get('su'), /^Career Application - .+/)
+    assert.deepEqual([...url.searchParams.keys()].sort(), ['fs', 'su', 'to', 'view'])
+  }
+})
