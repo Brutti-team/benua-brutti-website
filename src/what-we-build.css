@@ -5,10 +5,8 @@
   position: relative;
   overflow: hidden;
   padding: 86px 0 92px;
-  background:
-    radial-gradient(circle at 8% 14%, rgba(23,87,71,.05), transparent 26%),
-    radial-gradient(circle at 92% 82%, rgba(23,87,71,.04), transparent 26%),
-    linear-gradient(180deg, #f8f9f6 0%, #f2f5f0 100%);
+  /* This section spans several screens. Keep its background cheap to paint. */
+  background: linear-gradient(180deg, #f8f9f6 0%, #f2f5f0 100%);
   border-top: 1px solid rgba(23,87,71,.065);
   border-bottom: 1px solid rgba(23,87,71,.065);
 }

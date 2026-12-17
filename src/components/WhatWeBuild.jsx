@@ -232,7 +232,9 @@ export default function WhatWeBuild() {
 
   const servicesSliderRef = useRef(null)
   const selesaSliderRef = useRef(null)
-  const nearGallery = useInView(servicesSliderRef, { once: true, margin: '850px 0px' })
+  // Preload on the way down, but don't start the entire gallery when
+  // navigating straight to About, several rows below it.
+  const nearGallery = useInView(servicesSliderRef, { once: true, margin: '260px 0px 850px 0px' })
   const nearSelesa = useInView(selesaSliderRef, { once: true, margin: '850px 0px' })
   const [isSelesaVisible, setIsSelesaVisible] = useState(false)
   const [activeWorkIndex, setActiveWorkIndex] = useState(0)
@@ -432,6 +434,8 @@ export default function WhatWeBuild() {
               <img
                 className="wwb-selesa-showcase__logo"
                 src={asset('logo selesaai.jpg')}
+                width={322}
+                height={150}
                 alt="SelesaAI"
                 loading="lazy"
                 decoding="async"
