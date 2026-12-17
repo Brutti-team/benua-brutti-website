@@ -53,15 +53,15 @@ function ServiceCard({ item, index, onOpen, active }) {
         aria-label={`View ${item.title} image`}
       >
         <img
-          sizes="(max-width: 700px) 85vw, (max-width: 1000px) 45vw, 25vw"
-          srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
-          src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 480)}
+          sizes="(max-width: 780px) 85vw, (max-width: 1180px) 30vw, (max-width: 1500px) 23vw, 320px"
+          srcSet={import.meta.env.DEV ? undefined : `${workThumbnail(item.image, 360).replace(/ /g, '%20')} 360w, ${workThumbnail(item.image, 480).replace(/ /g, '%20')} 480w, ${workThumbnail(item.image, 800).replace(/ /g, '%20')} 800w`}
+          src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 360)}
           width={1414}
           height={2000}
           alt={`Brutti™ Sdn Bhd ${item.title}`}
           loading="eager"
           decoding="async"
-          fetchPriority="low"
+          fetchPriority="auto"
           onError={(event) => {
             const image = event.currentTarget
             if (image.dataset.originalFallback === 'true') return

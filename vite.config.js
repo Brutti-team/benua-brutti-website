@@ -174,13 +174,13 @@ function bruttiWorkThumbnails() {
       await mkdir(destination, { recursive: true })
       const files = (await readdir(source)).filter((file) => /\.webp$/i.test(file))
       for (const file of files) {
-        for (const width of [480, 800]) {
+        for (const width of [360, 480, 800]) {
           const output = join(destination, file.replace(/\.webp$/i, '-' + width + '.webp'))
           try {
             await sharp(join(source, file))
               .rotate()
               .resize({ width, withoutEnlargement: true })
-              .webp({ quality: 80 })
+              .webp({ quality: width === 360 ? 76 : 80 })
               .toFile(output)
           } catch (error) {
             console.warn('Thumbnail fallback for ' + file + ': ' + error.message)
