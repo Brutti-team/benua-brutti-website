@@ -30,10 +30,18 @@ async function imagePreviewStyles(content) {
       // Icons and transparent logos are tiny already and must retain their original alpha.
       if (meta.hasAlpha || meta.width < 140 || !meta.height) continue
       const hero = /brutti-hero-|career-impact-poster|our-journey-web/.test(src)
-      const preview = await image.rotate().resize({ width: hero ? 144 : 72, height: hero ? 144 : 72, fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: 52 }).toBuffer()
+      const portfolio = src.includes('/what-we-build/thumbs/')
+      // Text-heavy portfolio collages need a near-display-size thumbnail:
+      // tiny 72px placeholders make labels illegible on refresh. Keep more
+      // modest previews for the other images to bound the HTML payload.
+      const preview = await image.rotate().resize({
+        width: portfolio ? 320 : hero ? 224 : 96,
+        height: portfolio ? 480 : hero ? 224 : 96,
+        fit: 'inside',
+        withoutEnlargement: true,
+      }).webp({ quality: portfolio ? 66 : 54 }).toBuffer()
       const selector = JSON.stringify(src)
-      const fit = /collabolator brutti|impact-report|logo|selesaai/i.test(src) ? 'contain' : 'cover'
+      const fit = portfolio || /collabolator brutti|impact-report|logo|selesaai/i.test(src) ? 'contain' : 'cover'
       rules.push('img[src=' + selector + '],video[poster=' + selector + ']{background-image:url(data:image/webp;base64,' +
         preview.toString('base64') + ')!important;background-repeat:no-repeat!important;background-size:' + fit + '!important;background-position:center!important}')
     } catch (error) {
