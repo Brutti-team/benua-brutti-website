@@ -28,18 +28,18 @@ export default function JourneyPage() {
   return (
     <main className="journey-page">
       <header className="journey-nav impact-report-nav">
-        <button className="journey-nav__brand impact-report-nav__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
+        <a className="journey-nav__brand impact-report-nav__brand" href="/" aria-label="Back to Brutti™ Sdn Bhd home">
           <img src={asset('logo-brutti-white.png')} alt="Brutti™ Sdn Bhd" />
-        </button>
-        <button className="journey-nav__back impact-report-nav__back" onClick={backHome}>
+        </a>
+        <a className="journey-nav__back impact-report-nav__back" href="/">
           <ArrowLeft size={16} /> Back to home
-        </button>
+        </a>
       </header>
 
       <section className="journey-hero">
         <motion.div
           className="journey-hero__media"
-          initial={{ opacity: 0, scale: 1.035 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -50,14 +50,14 @@ export default function JourneyPage() {
         <div className="journey-shell journey-hero__content">
           <motion.p
             className="journey-kicker journey-kicker--light"
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.65 }}
           >
             Our journey · Sabah
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 34 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.22, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -65,7 +65,7 @@ export default function JourneyPage() {
           </motion.h1>
           <motion.p
             className="journey-hero__intro"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.75 }}
           >

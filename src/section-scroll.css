@@ -6,3 +6,13 @@
     backdrop-filter: none !important;
   }
 }
+
+/* Above-the-fold content must never fade from zero opacity after a refresh.
+   Keep other decorative loops and below-the-fold entry animations. */
+html body .career-page .career-page__hero .career-hero__copy,
+html body .career-page .career-page__hero .career-hero__visual,
+html body .career-page .career-page__hero .career-hero__benefits,
+html body .nav {
+  animation: none !important;
+  opacity: 1 !important;
+}

@@ -9,7 +9,7 @@ const preview = page => asset('impact-report/' + (import.meta.env.PROD ? 'previe
 
 export default function ImpactReportTeaser() {
   // Render a single CTA in the correct DOM position for the current viewport.
-  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 900px)').matches)
+  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches)
   useEffect(() => {
     const query = window.matchMedia('(max-width: 900px)')
     const sync = () => setIsPhone(query.matches)

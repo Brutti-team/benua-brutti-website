@@ -4,7 +4,7 @@ import { useInView } from 'framer-motion'
 export default function Counter({ end, suffix = '', duration = 1500 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: false, amount: 0.6 })
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(() => typeof window === 'undefined' ? end : 0)
 
   useEffect(() => {
     if (!inView) {

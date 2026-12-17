@@ -292,4 +292,5 @@ function bruttiImageDelivery() {
 export default defineConfig({
   plugins: [react(), bruttiStructuredData(), bruttiAppPageSeo(), bruttiWorkThumbnails(), bruttiResponsiveHero(), bruttiMachinistPhoto(), bruttiImageDelivery()],
   base: '/',
+  build: { manifest: true },
 })

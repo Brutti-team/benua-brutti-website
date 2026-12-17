@@ -115,12 +115,12 @@ function CareerFilm({ kind }) {
   // Keep playing through partial visibility; pause only when well out of view.
   const inPlaybackArea = useInView(figureRef, { margin: '0px 0px', amount: 'some' })
   const reducedMotion = useReducedMotion()
-  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+  const [pageVisible, setPageVisible] = useState(() => typeof document === 'undefined' || !document.hidden)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
-  const readyToLoad = hero || nearViewport || inPlaybackArea
+  const readyToLoad = typeof window !== 'undefined' && (hero || nearViewport || inPlaybackArea)
   const shouldPlay = readyToLoad && inPlaybackArea && pageVisible && wantsPlay
 
   useEffect(() => {
@@ -246,17 +246,17 @@ export default function CareerPage() {
   return (
     <main className="career-page">
       <header className="career-page__nav">
-        <button className="career-page__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
+        <a className="career-page__brand" href="/" aria-label="Back to Brutti™ Sdn Bhd home">
           <img
             className="career-page__brand-logo brutti-logo-img"
             src={asset('logo-brutti-white.png')}
             alt="Brutti™ Sdn Bhd"
             decoding="async"
           />
-        </button>
-        <button className="career-page__back" onClick={backHome}>
+        </a>
+        <a className="career-page__back" href="/">
           <ArrowLeft size={17} /> Back to home
-        </button>
+        </a>
       </header>
 
       <nav className="career-page__section-nav" aria-label="Career page sections">
@@ -274,7 +274,7 @@ export default function CareerPage() {
               <h1 id="career-hero-title">
                 Build your future
                 <motion.em
-                  initial={reduceHeadlineMotion ? false : { opacity: 0, y: 18 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: reduceHeadlineMotion ? 0 : 0.85, delay: reduceHeadlineMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
@@ -389,7 +389,7 @@ export default function CareerPage() {
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
-                  <img src={asset('career-roles/' + photos[title])} alt="" loading={window.location.hash === '#openings' ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={asset('career-roles/' + photos[title])} alt="" loading={typeof window !== 'undefined' && window.location.hash === '#openings' ? 'eager' : 'lazy'} decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
