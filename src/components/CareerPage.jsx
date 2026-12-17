@@ -479,7 +479,7 @@ export default function CareerPage() {
               decoding="async"
             />
           </button>
-          <p>Furniture with a second life. · Crafted in Sabah.</p>
+          <p>Karya Anak Bangsa · Crafted in Sabah.</p>
         </div>
         <div className="career-page__footer-meta">
           <span>© {new Date().getFullYear()} Brutti™ Sdn Bhd.</span>
