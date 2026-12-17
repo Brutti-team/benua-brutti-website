@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles, MapPin, X } from 'lucide-react'
 import '../career.css'
-import weldingVideo from '../career-hero.mp4?url'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -78,140 +77,79 @@ function backHome() {
   window.location.href = '/'
 }
 
-function CareerHeroFilm() {
+// Load posters immediately, prebuffer nearby video, and keep a single playback
+// controller so autoplay is not interrupted repeatedly by scroll observers.
+function CareerFilm({ kind }) {
+  const hero = kind === 'hero'
   const figureRef = useRef(null)
   const videoRef = useRef(null)
-  const nearViewport = useInView(figureRef, { once: true, margin: '150px 0px' })
-  const inViewport = useInView(figureRef, { amount: 0.1 })
+  const nearViewport = useInView(figureRef, { once: true, margin: '360px 0px' })
+  // Keep playing through partial visibility; pause only when well out of view.
+  const inPlaybackArea = useInView(figureRef, { margin: '80px 0px', amount: 'some' })
   const reducedMotion = useReducedMotion()
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
-  const shouldPlay = wantsPlay && inViewport
+  const readyToLoad = hero || nearViewport
+  const shouldPlay = readyToLoad && inPlaybackArea && pageVisible && wantsPlay
+
+  useEffect(() => {
+    const updateVisibility = () => setPageVisible(!document.hidden)
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => document.removeEventListener('visibilitychange', updateVisibility)
+  }, [])
 
   useEffect(() => {
     const video = videoRef.current
-    if (!video || failed) return
+    if (!video || !readyToLoad || failed) return
     if (shouldPlay) {
+      video.muted = true
+      if (video.paused) video.play().catch(() => {})
+    } else if (!video.paused) {
+      video.pause()
+    }
+  }, [readyToLoad, shouldPlay, failed])
+
+  function togglePlayback() {
+    const video = videoRef.current
+    if (!video) return
+    const next = video.paused
+    setUserPlayback(next)
+    if (next) {
       video.muted = true
       video.play().catch(() => {})
     } else {
       video.pause()
     }
-  }, [failed, nearViewport, shouldPlay])
+  }
+
+  const mediaName = hero ? 'career-impact' : 'career-welding'
+  const videoLabel = hero ? 'Brutti artisans and recovered pallet wood' : 'Brutti artisan working in the workshop'
+  const controlLabel = hero ? 'careers video' : 'workshop video'
 
   return (
-    <figure className="career-hero__visual" ref={figureRef}>
-      {nearViewport && !failed && (
-        <video
-          ref={videoRef}
-          src={asset('Brutti_Impact_Website.mp4')}
-          autoPlay={shouldPlay}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label="Brutti artisans and recovered pallet wood"
-          onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onError={() => { setFailed(true); setPlaying(false) }}
-          style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
-        />
-      )}
-      {nearViewport && !failed && (
+    <figure className={hero ? 'career-hero__visual' : 'recruitment__team'} ref={figureRef}>
+      <video
+        ref={videoRef}
+        src={readyToLoad && !failed ? asset(mediaName + '-smooth.mp4') : undefined}
+        poster={asset(mediaName + '-poster.webp')}
+        muted
+        loop
+        playsInline
+        preload={wantsPlay ? 'auto' : 'metadata'}
+        aria-label={videoLabel}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => { setFailed(true); setPlaying(false) }}
+        style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', background: '#153f32' }}
+      />
+      {readyToLoad && !failed && (
         <button
           type="button"
-          aria-label={playing ? 'Pause careers video' : 'Play careers video'}
-          onClick={() => {
-            const video = videoRef.current
-            if (!video) return
-            const shouldPlay = video.paused
-            setUserPlayback(shouldPlay)
-            if (shouldPlay) {
-              video.muted = true
-              video.play().catch(() => {})
-            } else {
-              video.pause()
-            }
-          }}
-          style={{ position: 'absolute', top: 12, right: 12, zIndex: 2, display: 'grid', placeItems: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.4)', background: 'rgba(8,35,26,.75)', color: '#fff', cursor: 'pointer' }}
-        >
-          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-        </button>
-      )}
-      {failed && (
-        <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, color: '#fff', textAlign: 'center' }}>
-          Video temporarily unavailable.
-        </div>
-      )}
-      <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
-    </figure>
-  )
-}
-
-function CareerWeldingFilm() {
-  const figureRef = useRef(null)
-  const videoRef = useRef(null)
-  const nearViewport = useInView(figureRef, { once: true, margin: '0px' })
-  const inViewport = useInView(figureRef, { amount: 0.5 })
-  const reducedMotion = useReducedMotion()
-  const [playing, setPlaying] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [userPlayback, setUserPlayback] = useState(null)
-  const wantsPlay = userPlayback ?? !reducedMotion
-  const shouldPlay = wantsPlay && inViewport
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video || failed) return
-    if (shouldPlay) {
-      video.muted = true
-      video.play().catch(() => {})
-    } else {
-      video.pause()
-    }
-  }, [nearViewport, shouldPlay, failed])
-
-  return (
-    <motion.figure
-      className="recruitment__team"
-      ref={figureRef}
-      initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {nearViewport && !failed && (
-        <video
-          ref={videoRef}
-          src={weldingVideo}
-          autoPlay={shouldPlay}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label="Brutti artisan working in the workshop"
-          onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onError={() => { setFailed(true); setPlaying(false) }}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'center' }}
-        />
-      )}
-      {nearViewport && !failed && (
-        <button
-          type="button"
-          aria-label={playing ? 'Pause workshop video' : 'Play workshop video'}
-          onClick={() => {
-            const video = videoRef.current
-            if (!video) return
-            const shouldPlay = video.paused
-            setUserPlayback(shouldPlay)
-            if (shouldPlay) {
-              video.muted = true
-              video.play().catch(() => {})
-            } else video.pause()
-          }}
+          aria-label={(playing ? 'Pause ' : 'Play ') + controlLabel}
+          onClick={togglePlayback}
           style={{ position: 'absolute', top: 12, right: 12, zIndex: 2, display: 'grid', placeItems: 'center', width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,.4)', background: 'rgba(8,35,26,.75)', color: '#fff', cursor: 'pointer' }}
         >
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
@@ -220,9 +158,21 @@ function CareerWeldingFilm() {
       {failed && (
         <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, color: '#fff', textAlign: 'center' }}>Video temporarily unavailable.</div>
       )}
-      <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
-    </motion.figure>
+      {hero ? (
+        <figcaption><span>Made with purpose</span><strong>Real work. Real impact.</strong></figcaption>
+      ) : (
+        <figcaption><Users size={17} aria-hidden="true" /> One team. Many talents.</figcaption>
+      )}
+    </figure>
   )
+}
+
+function CareerHeroFilm() {
+  return <CareerFilm kind="hero" />
+}
+
+function CareerWeldingFilm() {
+  return <CareerFilm kind="workshop" />
 }
 
 export default function CareerPage() {
