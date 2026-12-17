@@ -358,7 +358,7 @@ export default function CareerPage() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={showcaseCard('left', 0.04)}>
-              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/career-opportunities-workshop.webp')} alt="Brutti artisan preparing a timber component" loading="eager" decoding="async" fetchPriority="low" />
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/career-opportunities-workshop-centered.webp')} alt="Brutti artisan preparing a timber component" loading="eager" decoding="async" fetchPriority="low" />
               <div className="recruitment__path-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">01</span>
