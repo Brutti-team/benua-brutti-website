@@ -147,8 +147,8 @@ function CareerHeroFilm() {
 function CareerWeldingFilm() {
   const figureRef = useRef(null)
   const videoRef = useRef(null)
-  const nearViewport = useInView(figureRef, { once: true, margin: '150px 0px' })
-  const inViewport = useInView(figureRef, { amount: 0.1 })
+  const nearViewport = useInView(figureRef, { once: true, margin: '0px' })
+  const inViewport = useInView(figureRef, { amount: 0.5 })
   const reducedMotion = useReducedMotion()
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -173,7 +173,7 @@ function CareerWeldingFilm() {
       ref={figureRef}
       initial={reducedMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
       {nearViewport && !failed && (
@@ -184,7 +184,7 @@ function CareerWeldingFilm() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label="Brutti artisan working in the workshop"
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -291,7 +291,7 @@ export default function CareerPage() {
                 <motion.em
                   initial={reduceHeadlineMotion ? false : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.4 }}
+                  viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: reduceHeadlineMotion ? 0 : 0.85, delay: reduceHeadlineMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
                 >
                   with Brutti.
@@ -324,15 +324,15 @@ export default function CareerPage() {
           <div className="recruitment__why-copy">
             <motion.span className="recruitment__eyebrow" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}>01 / Why with us</motion.span>
             <motion.h2 id="recruitment-why-title" initial={reduceHeadlineMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}>Your work has <em>purpose.</em></motion.h2>
             <motion.p initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}>Brutti is a hands-on environment where ideas move from conversations into real projects. Bring your curiosity, learn alongside the team and see the results of your work.</motion.p>
             <div className="recruitment__reasons">
               {[
@@ -342,7 +342,7 @@ export default function CareerPage() {
               ].map(({ icon: Icon, title, text }, index) => (
                 <motion.div key={title} initial={reduceHeadlineMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: reduceHeadlineMotion ? 0 : 0.55, delay: reduceHeadlineMotion ? 0 : 0.08 + index * 0.09, ease: [0.22, 1, 0.36, 1] }}><span className="recruitment__icon"><Icon size={19} aria-hidden="true" /></span><div><strong>{title}</strong><small>{text}</small></div></motion.div>
               ))}
             </div>
@@ -352,7 +352,7 @@ export default function CareerPage() {
         <section className="recruitment__path-showcase" aria-labelledby="recruitment-path-title">
           <motion.header className="recruitment__path-heading" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               variants={{ hidden: {}, visible: { transition: { staggerChildren: reduceHeadlineMotion ? 0 : 0.11 } } }}>
             <motion.span className="recruitment__path-kicker" variants={showcaseItem}>Careers at Brutti</motion.span>
             <motion.h2 id="recruitment-path-title" variants={showcaseTitle}>Be Part of <em>Our Team</em></motion.h2>
@@ -361,9 +361,9 @@ export default function CareerPage() {
           <div className="recruitment__path-grid">
             <motion.section className="recruitment__career-path" aria-labelledby="recruitment-career-path-title" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               variants={showcaseCard('left', 0.04)}>
-              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" />
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/artisan-work.webp')} alt="Brutti artisan working with timber" loading="lazy" decoding="async" fetchPriority="low" />
               <div className="recruitment__path-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">01</span>
@@ -376,9 +376,9 @@ export default function CareerPage() {
             </motion.section>
             <motion.section id="internship" className="recruitment__internship" aria-labelledby="recruitment-intern-title" initial={reduceHeadlineMotion ? false : 'hidden'}
               whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               variants={showcaseCard('right', 0.12)}>
-              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" />
+              <motion.img className="recruitment__path-photo" variants={showcasePhoto} src={asset('career-roles/internship-card-new.webp')} alt="Intern working on a Brutti workshop project" loading="lazy" decoding="async" fetchPriority="low" />
               <div className="recruitment__intern-copy">
                 <motion.div className="recruitment__path-title-row" variants={showcaseItem}>
                   <span className="recruitment__eyebrow" aria-hidden="true">02</span>
