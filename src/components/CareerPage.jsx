@@ -41,17 +41,17 @@ const roles = [
 const roleDetails = {
   Artisan: {
     type: 'Full-time',
-    focus: ['Working with timber, materials and hand tools', 'Turning practical designs into finished pieces', 'Careful workmanship and attention to quality'],
+    focus: ['Woodworking, assembly and finishing, materials and hand tools', 'Turning practical designs into finished products', 'Maintaining high standards of craftsmanship and quality'],
     skills: 'Tell us about your woodworking experience, practical skills or examples of things you have made.',
   },
   Machinist: {
     type: 'Full-time',
-    focus: ['Workshop machining and fabrication', 'Supporting precise production work', 'Collaborating with the build team'],
-    skills: 'Share any relevant machining, fabrication or workshop experience.',
+    focus: ['Machine setup and precision machining', 'Preparing technical drawings for machining and production', 'Cutting, shaping and machining timber with precision', 'Collaborating with the artisan team'],
+    skills: 'Share any relevant machining, designing.',
   },
   Operator: {
     type: 'Full-time',
-    focus: ['Workshop machine operation', 'Supporting day-to-day production', 'Safety, consistency and quality'],
+    focus: ['Machine operation', 'Supporting day-to-day production', 'Safety, consistency and quality'],
     skills: 'Share your experience with machinery, production tasks or workshop safety.',
   },
   'Internship Programme': {
