@@ -6491,3 +6491,35 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   .career-page #openings .recruitment__general p { font-size: 12px; }
   .career-page #openings .recruitment__general .recruitment__button { grid-column: 1 / -1; width: 100%; box-sizing: border-box; }
 }
+
+
+/* Career navigation — one clean underline, no duplicate gold marker. */
+.career-page .career-page__section-nav {
+  background: #f7f5ef;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  gap: clamp(24px, 4vw, 56px);
+}
+.career-page .career-page__section-nav a {
+  transform: none;
+  transition: color .18s ease;
+}
+.career-page .career-page__section-nav a::before { content: none; display: none; }
+.career-page .career-page__section-nav a::after {
+  left: 0; right: 0; bottom: 5px; height: 2px;
+  border-radius: 2px; background: #175747;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform .18s ease;
+}
+.career-page .career-page__section-nav a:hover,
+.career-page .career-page__section-nav a:focus-visible { color: #175747; transform: none; }
+.career-page .career-page__section-nav a:hover::after,
+.career-page .career-page__section-nav a:focus-visible::after { transform: scaleX(1); }
+@media (max-width:640px) {
+  .career-page .career-page__section-nav { gap: 20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .career-page .career-page__section-nav a,
+  .career-page .career-page__section-nav a::after { transition: none; }
+}
