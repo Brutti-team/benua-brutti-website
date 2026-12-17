@@ -6523,3 +6523,21 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   .career-page .career-page__section-nav a,
   .career-page .career-page__section-nav a::after { transition: none; }
 }
+
+
+/* Enlarge numbered career section labels only. */
+.career-page #why-us .recruitment__why-copy > .recruitment__eyebrow,
+.career-page #openings .recruitment__heading .recruitment__eyebrow,
+.career-page .recruitment__steps-section .recruitment__heading .recruitment__eyebrow {
+  font-size: 14px !important;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+@media (max-width:640px) {
+  .career-page #why-us .recruitment__why-copy > .recruitment__eyebrow,
+  .career-page #openings .recruitment__heading .recruitment__eyebrow,
+  .career-page .recruitment__steps-section .recruitment__heading .recruitment__eyebrow {
+    font-size: 12px !important;
+  }
+}
