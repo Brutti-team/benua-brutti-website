@@ -398,7 +398,7 @@ export default function CareerPage() {
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
-                  <img src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: 'center' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
+                  <img src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: '65% 52%', objectFit: 'cover', objectViewBox: 'inset(19% 7% 19% 22%)' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
