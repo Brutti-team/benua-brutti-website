@@ -237,7 +237,7 @@ function App() {
 
         <div className="hero__content page-shell">
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05, duration: 0.4 }}
             className="eyebrow eyebrow--light"
@@ -245,14 +245,14 @@ function App() {
             Upcycled furniture · Sabah
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 36 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             Brutti<sup style={{ fontSize: '0.28em', lineHeight: 0, verticalAlign: 'super', marginLeft: '0.12em' }}>™</sup><br />Sdn Bhd
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.12, duration: 0.4 }}
             className="hero__intro"
@@ -260,7 +260,7 @@ function App() {
             We rescue pallet wood and turn it into functional, beautiful pieces. Built in Sabah and made to live longer.
           </motion.p>
           <motion.button
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.16, duration: 0.35 }}
             className="hero__explore"

@@ -69,7 +69,7 @@ export default function ImpactReportPage() {
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
   const [zoom, setZoom] = useState(1)
-  const [isMobileReader, setIsMobileReader] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  const [isMobileReader, setIsMobileReader] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches)
   // Stable page elements prevent react-pageflip from rebuilding the book
   // when the toolbar or current page changes.
   const pages = useMemo(() => Array.from({ length: TOTAL_PAGES }, (_, index) => (
@@ -307,13 +307,13 @@ export default function ImpactReportPage() {
   return (
     <main className="impact-report-page">
       <header className="impact-report-nav">
-        <button className="impact-report-nav__brand" onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
+        <a className="impact-report-nav__brand" href="/" aria-label="Back to Brutti™ Sdn Bhd home">
           <img src={`${import.meta.env.BASE_URL}assets/logo-brutti-white.png`} alt="Brutti™ Sdn Bhd" />
-        </button>
+        </a>
 
-        <button className="impact-report-nav__back" onClick={backHome}>
+        <a className="impact-report-nav__back" href="/">
           <ArrowLeft size={16} /> Back to home
-        </button>
+        </a>
       </header>
 
       <section className="impact-report-viewer-section">
@@ -384,7 +384,9 @@ export default function ImpactReportPage() {
               <div className={`impact-report-reader__viewport${zoom > 1 ? ' is-zoomed' : ''}`}>
                 <div className="impact-report-reader__zoom" style={{ '--impact-zoom': zoom }}>
                   <div className={`impact-report-reader__book-wrap${bookPositionClass}`}>
-                    {isMobileReader ? (
+                    {typeof window === 'undefined' ? (
+                      <img src={pageImage(1)} alt="Brutti Impact Report 2026 cover" fetchPriority="high" decoding="async" style={{ display: 'block', maxWidth: '100%', width: 350, height: 'auto', margin: '0 auto' }} />
+                    ) : isMobileReader ? (
                       <MobileImpactSlider
                         ref={mobileBookRef}
                         totalPages={TOTAL_PAGES}

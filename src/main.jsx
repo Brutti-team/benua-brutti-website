@@ -47,10 +47,13 @@ import './mobile-wwb-image-fit.css'
 import './nav-active-indicator.css'
 import './section-scroll.css'
 
-const App = lazy(() => import('./App.jsx'))
-const JourneyPage = lazy(() => import('./components/JourneyPage.jsx'))
-const CareerPage = lazy(() => import('./components/CareerPage.jsx'))
-const ImpactReportPage = lazy(() => import('./components/ImpactReportPage.jsx'))
+const pageLoaders = {
+  home: () => import('./App.jsx'),
+  journey: () => import('./components/JourneyPage.jsx'),
+  career: () => import('./components/CareerPage.jsx'),
+  'impact-report': () => import('./components/ImpactReportPage.jsx'),
+}
+const lazyPages = Object.fromEntries(Object.entries(pageLoaders).map(([view, load]) => [view, lazy(load)]))
 
 function SiteLoading({ failed = false }) {
   return <main role="status" aria-busy={!failed} style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#f3f0e9', color: '#123c31', fontFamily: 'system-ui, sans-serif' }}>
@@ -77,8 +80,10 @@ function getViewFromLocation() {
   return 'home'
 }
 
-function BruttiSite() {
+function BruttiSite({ initialView, initialPage }) {
   const [view, setView] = useState(getViewFromLocation)
+
+  useEffect(() => { document.getElementById('root')?.removeAttribute('data-prerendered') }, [])
 
   useEffect(() => {
     if (window.location.hash === '#journey') {
@@ -169,27 +174,31 @@ function BruttiSite() {
     return () => intersectionObserver.disconnect()
   }, [view])
 
-  if (view === 'journey') {
-    return <JourneyPage />
-  }
-
-  if (view === 'impact-report') {
-    return <Suspense fallback={<main aria-busy="true" role="status" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>Loading impact report…</main>}><ImpactReportPage /></Suspense>
-  }
-
-  if (view === 'career') {
-    return <CareerPage />
-  }
-
-  return <App />
+  const Page = view === initialView ? initialPage : lazyPages[view]
+  return <Page />
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <SiteLoadBoundary>
-      <Suspense fallback={<SiteLoading />}>
-        <BruttiSite />
-      </Suspense>
-    </SiteLoadBoundary>
-  </React.StrictMode>,
-)
+// Keep the actual prerendered page in the DOM while the current route's
+// JS and CSS download. Do not replace it with Suspense's loading screen.
+const rootElement = document.getElementById('root')
+const initialView = getViewFromLocation()
+pageLoaders[initialView]().then(({ default: InitialPage }) => {
+  ReactDOM.createRoot(rootElement).render(
+    <React.StrictMode>
+      <SiteLoadBoundary>
+        <Suspense fallback={null}>
+          <BruttiSite initialView={initialView} initialPage={InitialPage} />
+        </Suspense>
+      </SiteLoadBoundary>
+    </React.StrictMode>,
+  )
+}).catch(error => {
+  console.error('Unable to load Brutti page:', error)
+  // Keep the readable HTML even if JS failed, and give visitors a retry.
+  const retry = document.createElement('button')
+  retry.type = 'button'
+  retry.textContent = 'Page interactions could not load. Retry'
+  retry.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;padding:12px 18px;border:0;border-radius:10px;background:#175747;color:white;cursor:pointer'
+  retry.addEventListener('click', () => window.location.reload())
+  document.body.appendChild(retry)
+})

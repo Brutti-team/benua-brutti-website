@@ -218,45 +218,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Create clean page routes
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          base_path = Path('dist/index.html')
-          base = base_path.read_text(encoding='utf-8')
-
-          pages = {
-              'journey': {
-                  'title': 'Our Journey | Brutti™',
-                  'description': 'Discover the Benua Brutti journey, from a backyard DIY idea to a growing upcycled furniture business in Sabah.',
-                  'url': 'https://brutti.my/journey/',
-              },
-              'impact': {
-                  'title': 'Impact Report | Brutti™',
-                  'description': 'Explore Benua Brutti’s impact in Sabah, including recovered pallet wood, materials kept in use and the upcoming interactive impact report.',
-                  'url': 'https://brutti.my/impact/',
-              },
-              'career': {
-                  'title': 'Careers at Brutti | Benua Brutti Sdn Bhd',
-                  'description': 'Explore career opportunities at Benua Brutti in Sabah, including internships, machinist, artisan and other workshop or production roles.',
-                  'url': 'https://brutti.my/career/',
-              },
-          }
-
-          for slug, meta in pages.items():
-              html = base
-              html = html.replace('<title>Benua Brutti | Upcycled Furniture & Custom Builds Sabah</title>', f"<title>{meta['title']}</title>")
-              html = html.replace('content="Benua Brutti Sdn Bhd designs and builds custom furniture in Sabah using upcycled pallet wood to create functional pieces while giving materials a longer life."', f"content=\"{meta['description']}\"")
-              html = html.replace('<link rel="canonical" href="https://brutti.my/" />', f"<link rel=\"canonical\" href=\"{meta['url']}\" />")
-              html = html.replace('<meta property="og:title" content="Benua Brutti | Upcycled Furniture & Custom Builds Sabah" />', f"<meta property=\"og:title\" content=\"{meta['title']}\" />")
-              html = html.replace('<meta property="og:url" content="https://brutti.my/" />', f"<meta property=\"og:url\" content=\"{meta['url']}\" />")
-              html = html.replace('<meta name="twitter:title" content="Benua Brutti | Upcycled Furniture & Custom Builds Sabah" />', f"<meta name=\"twitter:title\" content=\"{meta['title']}\" />")
-
-              output = Path('dist') / slug / 'index.html'
-              output.parent.mkdir(parents=True, exist_ok=True)
-              output.write_text(html, encoding='utf-8')
-          PY
+      - name: Verify prerendered page routes
+        run: node --test tests/prerender.test.mjs tests/section-scroll.test.mjs
 
       # Brutti Catalog is a separate, reviewed GitHub repository. Assemble
       # only its static /admin/, /catalog/, and /catalog-assets/ paths.

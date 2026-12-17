@@ -181,7 +181,7 @@ function ProductCarousel({ products, categoryNames }) {
   const [paused, setPaused] = useState(false)
   const [quickProduct, setQuickProduct] = useState(null)
   const [reducedMotion, setReducedMotion] = useState(false)
-  const [tabVisible, setTabVisible] = useState(() => !document.hidden)
+  const [tabVisible, setTabVisible] = useState(() => typeof document === 'undefined' || !document.hidden)
   const maxIndex = Math.max(0, products.length - visibleCount)
 
   const stepWidth = () => {
