@@ -28,7 +28,7 @@ function ProductPhoto({ product, onQuickView }) {
   return <div className="brutti-preview-photo">
     <a className="brutti-preview-photo-link" href={catalogUrl + '/product/' + encodeURIComponent(product.id)} aria-label={'View ' + product.name}>
       {photo && !failed
-        ? <img src={photo.url} alt={product.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        ? <img src={photo.url} alt={product.name} loading="eager" fetchPriority="low" decoding="async" onError={() => setFailed(true)} />
         : <span className="brutti-preview-placeholder"><Package size={28} strokeWidth={1.2} /><span>Image unavailable</span></span>}
     </a>
     {onSale(product) && <span className="brutti-preview-sale">Sale</span>}
@@ -348,7 +348,9 @@ export default function CatalogueComingSoon() {
       }
     }, { rootMargin: '900px 0px' })
     observer.observe(titleRef.current)
-    return () => observer.disconnect()
+    // Start the live collection in the background even when the visitor has not scrolled.
+    const timer = window.setTimeout(() => setNearCatalog(true), 1200)
+    return () => { observer.disconnect(); window.clearTimeout(timer) }
   }, [])
   useEffect(() => {
     if (!nearCatalog) return

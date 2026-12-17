@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { useInView } from 'framer-motion'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -67,7 +66,7 @@ const adjacentLogo = (file, step) => {
   return collaboratorFiles[(currentIndex + step + collaboratorFiles.length) % collaboratorFiles.length]
 }
 
-function LogoCard({ file, onOpen, loadLogo }) {
+function LogoCard({ file, onOpen }) {
   return (
     <button
       type="button"
@@ -76,21 +75,21 @@ function LogoCard({ file, onOpen, loadLogo }) {
       aria-label={`View ${displayName(file)} logo`}
       onClick={() => onOpen(file)}
     >
-      {loadLogo && <img
-        src={asset(`collabolator brutti/${file}`)}
+      <img
+        src={asset(import.meta.env.DEV ? `collabolator brutti/${file}` : `collabolator brutti/thumbs/${file}.webp`)}
+        onError={event => { if (!event.currentTarget.dataset.originalFallback) { event.currentTarget.dataset.originalFallback = "true"; event.currentTarget.src = asset(`collabolator brutti/${file}`) } }}
         alt={`${displayName(file)} logo`}
-        loading="lazy"
+        loading="eager" fetchPriority="low"
         decoding="async"
         draggable="false"
         style={{ '--logo-scale': logoScale[file] || 1 }}
-      />}
+      />
     </button>
   )
 }
 
 function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
   const rowRef = useRef(null)
-  const nearRow = useInView(rowRef, { once: true, margin: '1100px 0px' })
   const frameRef = useRef(null)
   const lastFrameRef = useRef(0)
   const pauseUntilRef = useRef(0)
@@ -308,7 +307,7 @@ function DraggableRow({ files, label, onOpen, reverse = false, speed = 30 }) {
     >
       <div className="collaborators-track">
         {repeatedFiles.map((file, index) => (
-          <LogoCard key={`${label}-${file}-${index}`} file={file} onOpen={onOpen} loadLogo={nearRow} />
+          <LogoCard key={`${label}-${file}-${index}`} file={file} onOpen={onOpen} />
         ))}
       </div>
     </div>

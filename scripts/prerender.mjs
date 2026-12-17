@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { readFile, writeFile, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import sharp from 'sharp'
 
 const temp = '.prerender-temp'
 const routes = {
@@ -10,6 +11,36 @@ const routes = {
   career: ['dist/career/index.html', 'src/components/CareerPage.jsx'],
   journey: ['dist/journey/index.html', 'src/components/JourneyPage.jsx'],
   impact: ['dist/impact/index.html', 'src/components/ImpactReportPage.jsx'],
+}
+
+// Embed small, real-photo previews in the first HTML response. Keep the normal
+// responsive image request: it replaces the preview once the pixels arrive.
+// Never include remote photos, or the original full-resolution artwork here.
+async function imagePreviewStyles(content) {
+  const sources = new Set([...content.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(match =>
+    match[1].replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"')
+  ))
+  const rules = []
+  for (const src of sources) {
+    if (!src.startsWith('/assets/')) continue
+    try {
+      const file = resolve('dist', '.' + decodeURIComponent(new URL(src, 'https://brutti.my').pathname))
+      const image = sharp(file)
+      const meta = await image.metadata()
+      // Icons and transparent logos are tiny already and must retain their original alpha.
+      if (meta.hasAlpha || meta.width < 140 || !meta.height) continue
+      const hero = /brutti-hero-|career-impact-poster|our-journey-web/.test(src)
+      const preview = await image.rotate().resize({ width: hero ? 144 : 72, height: hero ? 144 : 72, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 52 }).toBuffer()
+      const selector = JSON.stringify(src)
+      const fit = /collabolator brutti|impact-report|logo|selesaai/i.test(src) ? 'contain' : 'cover'
+      rules.push('img[src=' + selector + '],video[poster=' + selector + ']{background-image:url(data:image/webp;base64,' +
+        preview.toString('base64') + ')!important;background-repeat:no-repeat!important;background-size:' + fit + '!important;background-position:center!important}')
+    } catch (error) {
+      console.warn('[prerender] Preview skipped for ' + src + ': ' + error.message)
+    }
+  }
+  return '<style id="brutti-image-previews">' + rules.join('\n') + '</style>'
 }
 
 try {
@@ -48,7 +79,8 @@ try {
     // below-the-fold animations once React is interactive.
     const styles = '<style>#root[data-prerendered] [style^="opacity:0;"],#root[data-prerendered] [style="opacity:0"],#root[data-prerendered] [style*=";opacity:0;"],#root[data-prerendered] [style$=";opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}#root[data-prerendered] [style*="clip-path:inset(100%"]{clip-path:none!important}</style>'
     const content = renderPage(route)
-    html = html.replace('</head>', tags + '\n' + styles + '\n</head>')
+    const previews = await imagePreviewStyles(content)
+    html = html.replace('</head>', tags + '\n' + styles + '\n' + previews + '\n</head>')
       .replace('<div id="root"><!--BRUTTI_PRERENDER--></div>', () => '<div id="root" data-prerendered="' + route + '">' + content + '</div>')
     await writeFile(filename, html)
     console.info('[prerender] ' + filename + ': ' + content.length + ' characters of page content')

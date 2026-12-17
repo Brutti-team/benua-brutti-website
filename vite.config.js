@@ -194,7 +194,7 @@ function bruttiWorkThumbnails() {
 
 // Responsive home hero: retain the original asset and generate smaller delivery copies.
 function bruttiResponsiveHero() {
-  const widths = [768, 1024, 1280, 1536, 1920]
+  const widths = [480, 640, 768, 1024, 1280, 1536, 1920]
   const srcset = widths.map(width => '/assets/brutti-hero-' + width + '.webp ' + width + 'w').join(', ')
   return {
     name: 'brutti-responsive-hero',
@@ -208,7 +208,7 @@ function bruttiResponsiveHero() {
       await mkdir(output, { recursive: true })
       for (const width of widths) {
         await sharp(source).rotate().resize({ width, withoutEnlargement: true })
-          .webp({ quality: 76, effort: 5 }).toFile(join(output, 'brutti-hero-' + width + '.webp'))
+          .webp({ quality: 69, effort: 5 }).toFile(join(output, 'brutti-hero-' + width + '.webp'))
       }
     },
   }
@@ -249,6 +249,9 @@ function bruttiImageDelivery() {
         'operator-new.webp', 'internship-work.webp', 'internship-card-new.webp',
       ].map(name => ['career-roles/' + name, 640, 900])
       const images = [...career,
+        ['our-journey-web.jpg', 1600, 1200],
+        ['founders.jpg', 1200, 1200],
+        ['showroom-web.jpg', 1400, 1000],
         ['belakang rumah.webp', 1100, 1100],
         ['karya anak bangsa.webp', 1100, 1100],
         ['kilang jalan ramayah.webp', 960, 1200],
@@ -261,6 +264,18 @@ function bruttiImageDelivery() {
         ['malaysia.jpg', 900, 600],
         ['career-roles/machinist-work-restored.webp', 640, 1200],
       ]
+      const logoFolder = join(root, 'collabolator brutti')
+      const logoThumbs = join(logoFolder, 'thumbs')
+      await mkdir(logoThumbs, { recursive: true })
+      for (const file of await readdir(logoFolder, { withFileTypes: true })) {
+        if (!file.isFile()) continue
+        try {
+          await sharp(join(logoFolder, file.name)).resize({ width: 256, height: 180, fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: 88 }).toFile(join(logoThumbs, file.name + '.webp'))
+        } catch (error) {
+          console.warn('[image delivery] Logo thumbnail skipped: ' + file.name + ': ' + error.message)
+        }
+      }
       // The homepage book is small. Keep full pages for the reader and zoom.
       for (const page of ['01', '02']) {
         const folder = join(root, 'impact-report')

@@ -385,7 +385,7 @@ export default function ImpactReportPage() {
                 <div className="impact-report-reader__zoom" style={{ '--impact-zoom': zoom }}>
                   <div className={`impact-report-reader__book-wrap${bookPositionClass}`}>
                     {typeof window === 'undefined' ? (
-                      <img src={pageImage(1)} alt="Brutti Impact Report 2026 cover" fetchPriority="high" decoding="async" style={{ display: 'block', maxWidth: '100%', width: 350, height: 'auto', margin: '0 auto' }} />
+                      <img src={import.meta.env.DEV ? pageImage(1) : `${import.meta.env.BASE_URL}assets/impact-report/preview-01.webp`} alt="Brutti Impact Report 2026 cover" fetchPriority="high" decoding="async" style={{ display: 'block', maxWidth: '100%', width: 350, height: 'auto', margin: '0 auto' }} />
                     ) : isMobileReader ? (
                       <MobileImpactSlider
                         ref={mobileBookRef}

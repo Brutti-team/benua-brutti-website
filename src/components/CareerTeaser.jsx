@@ -34,7 +34,7 @@ export default function CareerTeaser() {
   const reduceMotion = useReducedMotion()
   const [photoCycles, setPhotoCycles] = useState({})
   return (
-    <section id="career" className="career-teaser section-pad" data-defer-background="" aria-labelledby="career-teaser-title">
+    <section id="career" className="career-teaser section-pad" aria-labelledby="career-teaser-title">
       <div className="career-teaser__ambient" aria-hidden="true" />
 
       <div className="page-shell career-teaser__shell">

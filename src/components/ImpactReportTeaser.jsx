@@ -115,7 +115,7 @@ export default function ImpactReportTeaser() {
             <img
               src={preview('02')}
               alt=""
-              loading="lazy"
+              loading="eager" fetchPriority="low"
               decoding="async"
             />
           </div>
@@ -123,7 +123,7 @@ export default function ImpactReportTeaser() {
             <img
               src={preview('01')}
               alt="Brutti Impact Report 2026 cover"
-              loading="lazy"
+              loading="eager" fetchPriority="low"
               decoding="async"
             />
           </div>
