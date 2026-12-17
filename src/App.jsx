@@ -44,6 +44,9 @@ function Navigation({ navigate }) {
     let marker = 0
     let bottom = 0
     let frame = 0
+    let scrollFrame = 0
+    let lastScrolled = false
+    let lastSection = 'home'
     let navigating = false
     let cancelScroll
 
@@ -51,13 +54,21 @@ function Navigation({ navigate }) {
     // a product or rotating the phone invalidates the cached layout.
     const update = () => {
       const y = window.scrollY
-      setScrolled(y > 20)
+      const nextScrolled = y > 20
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled
+        setScrolled(nextScrolled)
+      }
       if (navigating) return
       let current = 'home'
       for (const { id, top } of positions) {
         if (top <= y + marker) current = id
       }
-      setActiveSection(y >= bottom ? 'contact' : current)
+      const nextSection = y >= bottom ? 'contact' : current
+      if (nextSection !== lastSection) {
+        lastSection = nextSection
+        setActiveSection(nextSection)
+      }
     }
 
     navigate.current = (id) => {
@@ -65,12 +76,20 @@ function Navigation({ navigate }) {
       if (!section) return false
       cancelScroll?.()
       navigating = true
-      setActiveSection(id === 'impact' ? 'home' : id)
+      lastSection = id === 'impact' ? 'home' : id
+      setActiveSection(lastSection)
       cancelScroll = scrollToSection(section, () => {
         navigating = false
         update()
       })
       return true
+    }
+
+    const requestUpdate = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0
+        update()
+      })
     }
 
     const measure = () => {
@@ -91,16 +110,17 @@ function Navigation({ navigate }) {
     const observer = new ResizeObserver(requestMeasure)
     document.querySelectorAll('main > *, #catalogue-coming-soon > section').forEach(element => observer.observe(element))
     requestMeasure()
-    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('scroll', requestUpdate, { passive: true })
     window.addEventListener('resize', requestMeasure)
 
     return () => {
       navigate.current = null
       cancelScroll?.()
       observer.disconnect()
-      window.removeEventListener('scroll', update)
+      window.removeEventListener('scroll', requestUpdate)
       window.removeEventListener('resize', requestMeasure)
       window.cancelAnimationFrame(frame)
+      window.cancelAnimationFrame(scrollFrame)
     }
   }, [navigate])
 

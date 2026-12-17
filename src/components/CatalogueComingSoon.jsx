@@ -335,7 +335,23 @@ export default function CatalogueComingSoon() {
   const [categoryNames, setCategoryNames] = useState({})
   const [state, setState] = useState('loading')
   const [attempt, setAttempt] = useState(0)
+  const [nearCatalog, setNearCatalog] = useState(false)
   useEffect(() => {
+    if (!titleRef.current || !('IntersectionObserver' in window)) {
+      setNearCatalog(true)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearCatalog(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '900px 0px' })
+    observer.observe(titleRef.current)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!nearCatalog) return
     const controller = new AbortController()
     let active = true
     const timer = window.setTimeout(() => controller.abort(), 12000)
@@ -378,7 +394,7 @@ export default function CatalogueComingSoon() {
       })
       .finally(() => window.clearTimeout(timer))
     return () => { active = false; controller.abort(); window.clearTimeout(timer) }
-  }, [attempt])
+  }, [attempt, nearCatalog])
 
   return (
     <>
