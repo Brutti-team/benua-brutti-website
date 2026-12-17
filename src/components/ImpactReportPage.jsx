@@ -1,8 +1,9 @@
-import { forwardRef, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, forwardRef, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import HTMLFlipBook from 'react-pageflip'
 import MobileImpactSlider from './MobileImpactSlider.jsx'
 import '../impact-report-tweaks.css'
 import '../impact-report-nav-home.css'
+import '../impact-report-mobile-book.css'
 import {
   ArrowLeft,
   ChevronLeft,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react'
 
 const TOTAL_PAGES = 40
+const ReaderPosition = createContext(1)
 
 // Public-domain recording: "Turning a page.ogg" by planish, hosted on Wikimedia Commons.
 const PAPER_SOUND_URL = 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Turning_a_page.ogg'
@@ -30,7 +32,11 @@ function pageImage(page) {
 }
 
 const ReportPage = forwardRef(function ReportPage({ page }, ref) {
+  const current = useContext(ReaderPosition)
   const isCover = page === 1 || page === TOTAL_PAGES
+  // Keep the cover ready for Reset and both sides of the adjacent spreads
+  // available for forward and backward turns.
+  const nearby = page === 1 || Math.abs(page - current) <= 3
 
   return (
     <div
@@ -38,12 +44,13 @@ const ReportPage = forwardRef(function ReportPage({ page }, ref) {
       ref={ref}
       data-density={isCover ? 'hard' : 'soft'}
     >
-      <img
+      {nearby && <img
         src={pageImage(page)}
         alt={page === 1 ? 'Brutti Impact Report 2026 cover' : `Brutti Impact Report 2026 page ${page}`}
         draggable="false"
         decoding="async"
-      />
+        fetchPriority={page === current ? 'high' : 'auto'}
+      />}
     </div>
   )
 })
@@ -62,7 +69,12 @@ export default function ImpactReportPage() {
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
   const [zoom, setZoom] = useState(1)
-  const [isMobileReader, setIsMobileReader] = useState(false)
+  const [isMobileReader, setIsMobileReader] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  // Stable page elements prevent react-pageflip from rebuilding the book
+  // when the toolbar or current page changes.
+  const pages = useMemo(() => Array.from({ length: TOTAL_PAGES }, (_, index) => (
+    <ReportPage page={index + 1} key={index + 1} />
+  )), [])
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -187,17 +199,6 @@ export default function ImpactReportPage() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [isFlipping, isMobileReader, isMobileFullscreen])
-
-  useEffect(() => {
-    const preload = (page) => {
-      if (page < 1 || page > TOTAL_PAGES) return
-      const image = new Image()
-      image.src = pageImage(page)
-    }
-
-    ;[currentPage - 3, currentPage - 2, currentPage - 1, currentPage, currentPage + 1, currentPage + 2, currentPage + 3]
-      .forEach(preload)
-  }, [currentPage])
 
   const toggleFullscreen = async () => {
     if (isMobileReader) {
@@ -392,51 +393,51 @@ export default function ImpactReportPage() {
                         onPageTurn={playPaperSound}
                       />
                     ) : (
-                      <HTMLFlipBook
-                        ref={bookRef}
-                        width={447}
-                        height={632}
-                        size="stretch"
-                        minWidth={300}
-                        maxWidth={540}
-                        minHeight={424}
-                        maxHeight={764}
-                        startPage={0}
-                        drawShadow
-                        flippingTime={860}
-                        usePortrait
-                        startZIndex={10}
-                        autoSize
-                        maxShadowOpacity={0.34}
-                        showCover
-                        mobileScrollSupport
-                        clickEventForward={false}
-                        useMouseEvents
-                        swipeDistance={28}
-                        showPageCorners
-                        disableFlipByClick={false}
-                        className="impact-html-flipbook"
-                        onFlip={(event) => setCurrentPage(event.data + 1)}
-                        onChangeState={(event) => {
-                          const state = event.data
-                          const userTurningPage = state === 'user_fold' || state === 'flipping'
+                      <ReaderPosition.Provider value={currentPage}>
+                        <HTMLFlipBook
+                          ref={bookRef}
+                          width={447}
+                          height={632}
+                          size="stretch"
+                          minWidth={300}
+                          maxWidth={540}
+                          minHeight={424}
+                          maxHeight={764}
+                          startPage={currentPage - 1}
+                          drawShadow
+                          flippingTime={860}
+                          usePortrait
+                          startZIndex={10}
+                          autoSize
+                          maxShadowOpacity={0.34}
+                          showCover
+                          mobileScrollSupport
+                          clickEventForward={false}
+                          useMouseEvents
+                          swipeDistance={28}
+                          showPageCorners
+                          disableFlipByClick={false}
+                          className="impact-html-flipbook"
+                          onFlip={(event) => setCurrentPage(event.data + 1)}
+                          onChangeState={(event) => {
+                            const state = event.data
+                            const userTurningPage = state === 'user_fold' || state === 'flipping'
 
-                          if (userTurningPage && !paperGestureSoundPlayedRef.current) {
-                            playPaperSound()
-                            paperGestureSoundPlayedRef.current = true
-                          }
+                            if (userTurningPage && !paperGestureSoundPlayedRef.current) {
+                              playPaperSound()
+                              paperGestureSoundPlayedRef.current = true
+                            }
 
-                          if (state === 'read') {
-                            paperGestureSoundPlayedRef.current = false
-                          }
+                            if (state === 'read') {
+                              paperGestureSoundPlayedRef.current = false
+                            }
 
-                          setIsFlipping(state === 'flipping')
-                        }}
-                      >
-                        {Array.from({ length: TOTAL_PAGES }, (_, index) => (
-                          <ReportPage page={index + 1} key={index + 1} />
-                        ))}
-                      </HTMLFlipBook>
+                            setIsFlipping(state === 'flipping')
+                          }}
+                        >
+                          {pages}
+                        </HTMLFlipBook>
+                      </ReaderPosition.Provider>
                     )}
                   </div>
                 </div>

@@ -78,3 +78,27 @@
     transition: none !important;
   }
 }
+
+/* Offscreen loops can keep painting even while unrelated sections scroll. */
+.hero.is-offscreen::before,
+.hero.is-offscreen .hero__image,
+.impact.is-offscreen::before,
+.impact.is-offscreen::after,
+.impact.is-offscreen .impact__grid::after,
+.impact.is-offscreen .impact__grid > div:first-child::before,
+.impact.is-offscreen .impact__grid > div:first-child::after,
+.impact.is-offscreen .impact-stat__visual,
+.impact.is-offscreen .eyebrow::before,
+.catalogue-coming.is-offscreen .catalogue-coming__ambient {
+  animation-play-state: paused !important;
+}
+
+/* Keep card dimensions and colours while waiting for nearby backgrounds. */
+#career[data-defer-background] .career-role-preview {
+  --career-role-photo: none !important;
+}
+
+html body #about.vision-mission[data-defer-background] .vm-card::after,
+#about[data-defer-background] .vm-intro h2 {
+  background-image: none !important;
+}

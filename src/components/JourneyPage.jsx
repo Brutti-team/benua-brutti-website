@@ -9,6 +9,7 @@ import '../journey-team-mobile-final.css'
 import '../journey-team-laptop-fit.css'
 import '../journey-mobile-text-spacing.css'
 import '../journey-hero-mobile-zoomout.css'
+import '../journey.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
 
