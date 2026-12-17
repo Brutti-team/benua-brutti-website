@@ -111,16 +111,16 @@ function CareerFilm({ kind }) {
   const hero = kind === 'hero'
   const figureRef = useRef(null)
   const videoRef = useRef(null)
-  const nearViewport = useInView(figureRef, { once: true, margin: '360px 0px' })
+  const nearViewport = useInView(figureRef, { once: true, margin: '120px 0px' })
   // Keep playing through partial visibility; pause only when well out of view.
-  const inPlaybackArea = useInView(figureRef, { margin: '80px 0px', amount: 'some' })
+  const inPlaybackArea = useInView(figureRef, { margin: '0px 0px', amount: 'some' })
   const reducedMotion = useReducedMotion()
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [userPlayback, setUserPlayback] = useState(null)
   const wantsPlay = userPlayback ?? !reducedMotion
-  const readyToLoad = hero || nearViewport
+  const readyToLoad = hero || nearViewport || inPlaybackArea
   const shouldPlay = readyToLoad && inPlaybackArea && pageVisible && wantsPlay
 
   useEffect(() => {
@@ -143,7 +143,7 @@ function CareerFilm({ kind }) {
   function togglePlayback() {
     const video = videoRef.current
     if (!video) return
-    const next = video.paused
+    const next = video.paused || video.ended
     setUserPlayback(next)
     if (next) {
       video.muted = true
@@ -161,12 +161,13 @@ function CareerFilm({ kind }) {
     <figure className={hero ? 'career-hero__visual' : 'recruitment__team'} ref={figureRef}>
       <video
         ref={videoRef}
-        src={readyToLoad && !failed ? asset(mediaName + '-smooth.mp4') : undefined}
+        src={readyToLoad && !failed ? asset(hero ? 'career-impact-quick.mp4' : 'career-welding-smooth.mp4') : undefined}
         poster={asset(mediaName + '-poster.webp')}
         muted
         loop
         playsInline
-        preload={wantsPlay ? 'auto' : 'metadata'}
+        autoPlay={shouldPlay}
+        preload={!readyToLoad ? 'none' : (hero && wantsPlay || shouldPlay) ? 'auto' : 'metadata'}
         aria-label={videoLabel}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

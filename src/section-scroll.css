@@ -1,45 +1,8 @@
-/* A fixed header stays interactive while the page moves beneath it. */
-html[data-section-slide] .nav {
-  view-transition-name: site-nav;
-}
-
-html[data-section-slide]::view-transition {
-  pointer-events: none;
-}
-
-html[data-section-slide]::view-transition-group(site-nav) {
-  animation: none;
-  z-index: 1;
-}
-
-html[data-section-slide]::view-transition-old(site-nav) {
-  display: none;
-}
-
-html[data-section-slide]::view-transition-new(site-nav) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html[data-section-slide="up"]::view-transition-old(root),
-html[data-section-slide="up"]::view-transition-new(root) {
-  --section-travel: -100%;
-}
-
-html[data-section-slide]::view-transition-old(root),
-html[data-section-slide]::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation: section-arrive 460ms cubic-bezier(.3, 0, .16, 1) both;
-}
-html[data-section-slide]::view-transition-old(root) {
-  animation-name: section-depart;
-}
-
-@keyframes section-arrive {
-  from { transform: translateY(var(--section-travel, 100%)); }
-  to { transform: translateY(0); }
-}
-@keyframes section-depart {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(-1 * var(--section-travel, 100%))); }
+/* Keep the fixed navigation cheap to repaint while scrolling on touch screens.
+   The existing opaque/translucent colour, borders and spacing are unchanged. */
+@media (max-width: 760px) {
+  html body .nav.nav--scrolled {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }

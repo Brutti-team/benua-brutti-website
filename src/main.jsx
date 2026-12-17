@@ -1,6 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
-import './career.css'
 import './contact-map.css'
 import './impact-report-nav-home.css'
 import './impact-report-tweaks.css'
