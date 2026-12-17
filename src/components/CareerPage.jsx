@@ -394,11 +394,11 @@ export default function CareerPage() {
           <div className="recruitment__roles">
             {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map(title => {
               const role = roles.find(item => item.title === title)
-              const photos = { Artisan: 'artisan-work.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
+              const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
               const Icon = role.icon
               return (
                 <article className="recruitment__role" key={title}>
-                  <img src={asset('career-roles/' + photos[title])} alt="" loading="eager" fetchPriority="low" decoding="async" />
+                  <img src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: 'center' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
                     <h3>{title}</h3><p>{role.description}</p>
