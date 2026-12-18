@@ -473,7 +473,7 @@ export default function CareerPage() {
         <div className="career-page__footer-brand">
           <button onClick={backHome} aria-label="Back to Brutti™ Sdn Bhd home">
             <img
-              className="career-page__footer-logo brutti-logo-img"
+              className="career-page__footer-logo"
               src={asset('logo-brutti-white.png')}
               alt="Brutti™ Sdn Bhd"
               loading="eager" fetchPriority="low"

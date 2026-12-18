@@ -1838,13 +1838,14 @@
 
 .career-page__footer-brand > button {
   padding: 0;
+  flex: 0 0 auto;
 }
 
 .career-page__footer-logo {
-  width: 100px;
+  width: 112px;
   height: auto;
   display: block;
-  border-radius: 4px;
+  object-fit: contain;
 }
 
 .career-page__footer-brand p {
@@ -1936,6 +1937,10 @@
 
   .career-page__footer-brand {
     gap: 18px;
+  }
+
+  .career-page__footer-logo {
+    width: 92px;
   }
 
   .career-page__footer-brand p {
