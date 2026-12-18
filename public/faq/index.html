@@ -109,6 +109,18 @@
       .faq-wrap details p { padding: 0 15px 16px 14px; font-size: 14px; line-height: 1.65; }
       .faq-page .sp-footer__inner { flex-direction: row; align-items: center; gap: 12px; }
     }
+    /* Desktop photo composition: keep faces above the title and search area. */
+    @media (min-width: 700px) {
+      .faq-header {
+        align-items: flex-end;
+        min-height: clamp(410px, 33vw, 530px);
+        padding: 32px 0 26px;
+        background: linear-gradient(0deg, rgba(8,35,27,.96) 0%, rgba(8,35,27,.82) 27%, rgba(8,35,27,.18) 64%, rgba(8,35,27,.05) 100%), url('/assets/faq-team.webp') center 52% / cover no-repeat, var(--faq-forest);
+      }
+    }
+    @media (min-width: 1500px) {
+      .faq-header { background-position: center, center 48%; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
