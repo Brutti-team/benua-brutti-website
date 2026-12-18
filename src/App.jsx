@@ -602,6 +602,9 @@ function App() {
                 </div>
               </div>
 
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <a className="footer__backtop" href="/faq/" style={{ textDecoration: 'none' }}>FAQ <span aria-hidden="true">↗</span></a>
               <button className="footer__backtop" onClick={() => navigate.current?.('home')}>
                 Back to top <span>↑</span>
               </button>
