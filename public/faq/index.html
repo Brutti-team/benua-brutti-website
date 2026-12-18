@@ -78,39 +78,41 @@
     .faq-no-results { padding: 25px 20px; background: #fffdf9; border: 1px solid var(--faq-line); border-radius: 12px; color: #525c53; line-height: 1.6; }
     .faq-no-results button { border: 0; background: none; color: var(--faq-green); font: inherit; font-weight: 600; text-decoration: underline; padding: 0; cursor: pointer; }
     .faq-page .sp-footer { padding: 24px 0; font-size: 13px; }
-    /* Full-bleed photograph on desktop; preserve the stacked mobile hero. */
+    /* A compact hero keeps the complete team photograph visible and makes the
+       questions accessible without a large full-screen banner. */
     @media (min-width: 701px) {
-      .faq-header { padding: 0; }
+      .faq-header { padding: 24px 0; }
       .faq-hero.sp-shell {
-        width: 100%;
-        max-width: none;
-        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-        align-items: stretch;
-        gap: 0;
+        width: min(1120px, calc(100% - 56px));
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: clamp(24px, 4vw, 58px);
       }
-      .faq-hero-copy {
-        align-self: center;
-        padding: clamp(32px, 5vw, 70px) clamp(26px, 3vw, 54px) clamp(32px, 5vw, 70px) clamp(28px, calc((100vw - 1180px) / 2), 22vw);
-      }
-      .faq-team-photo {
+      .faq-hero-copy { padding: 0; }
+      .faq-hero .faq-team-photo {
         width: 100%;
-        height: 100%;
+        max-width: 480px;
+        height: auto;
         aspect-ratio: 2048 / 1365;
-        object-fit: cover;
-        object-position: center;
-        border-radius: 0;
+        justify-self: end;
+        object-fit: contain;
+        border-radius: 14px;
         box-shadow: none;
       }
-      .faq-header h1 { font-size: clamp(34px, 3.3vw, 58px); }
+      .faq-header h1 { font-size: clamp(32px, 3vw, 46px); }
+      .faq-header p { margin-top: 12px; font-size: 15px; }
+      .faq-search { margin-top: 19px; min-height: 44px; max-width: 440px; }
+      .faq-search input { padding-block: 8px; }
     }
     @media (min-width: 701px) and (max-width: 900px) {
-      .faq-hero-copy { padding-left: 17px; }
+      .faq-hero.sp-shell { width: calc(100% - 34px); gap: 24px; }
+      .faq-header { padding: 20px 0; }
     }
     @media(max-width: 700px) {
-      .faq-header { padding: 26px 0 32px; }
-      .faq-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-      .faq-team-photo { grid-row: 1; border-radius: 14px; }
-      .faq-header h1 { font-size: clamp(37px, 6vw, 51px); }
+      .faq-header { padding: 20px 0 24px; }
+      .faq-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .faq-hero .faq-team-photo { grid-row: 1; max-width: 420px; justify-self: center; border-radius: 14px; }
+      .faq-header h1 { font-size: clamp(30px, 6vw, 40px); }
     }
     @media(max-width: 800px) {
       .faq-layout { grid-template-columns: 1fr; grid-template-areas: "topics" "questions" "contact"; grid-template-rows: auto; gap: 24px; padding-block: 26px 40px; }
@@ -123,12 +125,12 @@
       .faq-page .sp-nav, .faq-nav { min-height: 62px; }
       .faq-nav .sp-brand img { width: 70px; }
       .faq-page a.faq-home { font-size: 12px; padding: 8px 13px; }
-      .faq-header { padding: 22px 0 28px; }
-      .faq-hero { gap: 20px; }
+      .faq-header { padding: 18px 0 22px; }
+      .faq-hero { gap: 15px; }
       .faq-team-photo { border-radius: 12px; }
-      .faq-header h1 { font-size: clamp(33px, 8.5vw, 45px); }
+      .faq-header h1 { font-size: clamp(29px, 7.9vw, 38px); }
       .faq-header p { margin-top: 12px; font-size: 14px; }
-      .faq-search { margin-top: 19px; min-height: 48px; }
+      .faq-search { margin-top: 14px; min-height: 46px; }
       .faq-search input { font-size: 16px; }
       .faq-group { scroll-margin-top: 16px; }
       .faq-group + .faq-group { margin-top: 25px; }
