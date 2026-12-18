@@ -27,18 +27,21 @@
     .faq-page :is(a,button,input,summary):focus-visible { outline: 2px solid #187054; outline-offset: 4px; }
     .faq-page .faq-nav a:focus-visible { outline-color: var(--faq-gold); }
     .faq-header {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-height: clamp(360px, 31vw, 490px);
-      background: linear-gradient(90deg, rgba(8,35,27,.97) 0%, rgba(13,47,38,.91) 28%, rgba(13,47,38,.67) 50%, rgba(13,47,38,.22) 72%, rgba(13,47,38,.14) 100%), url('/assets/faq-team.webp') center 44% / cover no-repeat, var(--faq-forest);
-      color: #fff; padding: 44px 0;
+      padding: clamp(30px, 4vw, 58px) 0;
+      background: radial-gradient(ellipse at 92% 10%, #225344 0%, transparent 56%), var(--faq-forest);
+      color: #fff;
     }
-    .faq-hero { display: block; }
-    .faq-hero > div { max-width: 710px; }
-    .faq-header h1 { margin: 0; max-width: 720px; font-size: clamp(42px, 5vw, 67px); font-weight: 500; letter-spacing: -.052em; line-height: 1.02; }
+    .faq-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: clamp(24px, 3.3vw, 54px);
+    }
+    .faq-hero-copy { min-width: 0; }
+    .faq-header h1 { margin: 0; font-size: clamp(34px, 3.5vw, 62px); font-weight: 500; letter-spacing: -.052em; line-height: 1.06; }
     .faq-header h1 em { display: block; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; color: var(--faq-gold); letter-spacing: -.045em; }
-    .faq-header p { margin: 16px 0 0; color: #e3e9df; font-size: 16px; line-height: 1.55; }
+    .faq-header p { margin: 18px 0 0; color: #e3e9df; font-size: 16px; line-height: 1.6; max-width: 410px; }
+    .faq-team-photo { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 16px 42px rgba(5,25,19,.16); }
     .faq-search { margin-top: 24px; display: flex; align-items: center; gap: 12px; max-width: 540px; padding: 4px 14px 4px 17px; min-height: 52px; background: #fffdf7; border: 1px solid transparent; border-radius: 11px; color: var(--faq-forest); }
     .faq-search:focus-within { outline: 2px solid var(--faq-gold); outline-offset: 3px; }
     .faq-search-icon { width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #175747; position: relative; flex: 0 0 15px; margin-right: 4px; }
@@ -75,14 +78,13 @@
     .faq-no-results { padding: 25px 20px; background: #fffdf9; border: 1px solid var(--faq-line); border-radius: 12px; color: #525c53; line-height: 1.6; }
     .faq-no-results button { border: 0; background: none; color: var(--faq-green); font: inherit; font-weight: 600; text-decoration: underline; padding: 0; cursor: pointer; }
     .faq-page .sp-footer { padding: 24px 0; font-size: 13px; }
-    /* Keep the full title on one line on laptop and larger tablet screens. */
-    @media (min-width: 700px) {
-      .faq-hero > div { max-width: none; }
-      .faq-header h1 { max-width: none; font-size: clamp(36px, 4.2vw, 62px); white-space: nowrap; text-shadow: 0 2px 12px rgba(7,28,20,.35); }
-      .faq-header h1 em { display: inline; }
+    @media(max-width: 700px) {
+      .faq-header { padding: 26px 0 32px; }
+      .faq-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .faq-team-photo { grid-row: 1; border-radius: 14px; }
+      .faq-header h1 { font-size: clamp(37px, 6vw, 51px); }
     }
     @media(max-width: 800px) {
-      .faq-header { min-height: 340px; }
       .faq-layout { grid-template-columns: 1fr; grid-template-areas: "topics" "questions" "contact"; grid-template-rows: auto; gap: 24px; padding-block: 26px 40px; }
       .faq-topics { padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
       .faq-topics h2 { width: 100%; margin: 0 0 3px; }
@@ -93,11 +95,9 @@
       .faq-page .sp-nav, .faq-nav { min-height: 62px; }
       .faq-nav .sp-brand img { width: 70px; }
       .faq-page a.faq-home { font-size: 12px; padding: 8px 13px; }
-      .faq-header {
-        min-height: 300px;
-        padding: 32px 0 30px;
-        background: linear-gradient(90deg, rgba(8,35,27,.89), rgba(13,47,38,.63)), url('/assets/faq-team.webp') center 53% / cover no-repeat, var(--faq-forest);
-      }
+      .faq-header { padding: 22px 0 28px; }
+      .faq-hero { gap: 20px; }
+      .faq-team-photo { border-radius: 12px; }
       .faq-header h1 { font-size: clamp(33px, 8.5vw, 45px); }
       .faq-header p { margin-top: 12px; font-size: 14px; }
       .faq-search { margin-top: 19px; min-height: 48px; }
@@ -108,18 +108,6 @@
       .faq-wrap summary::after { width: 28px; height: 28px; flex-basis: 28px; font-size: 19px; }
       .faq-wrap details p { padding: 0 15px 16px 14px; font-size: 14px; line-height: 1.65; }
       .faq-page .sp-footer__inner { flex-direction: row; align-items: center; gap: 12px; }
-    }
-    /* Desktop photo composition: keep faces above the title and search area. */
-    @media (min-width: 700px) {
-      .faq-header {
-        align-items: flex-end;
-        min-height: clamp(410px, 33vw, 530px);
-        padding: 32px 0 26px;
-        background: linear-gradient(0deg, rgba(8,35,27,.96) 0%, rgba(8,35,27,.82) 27%, rgba(8,35,27,.18) 64%, rgba(8,35,27,.05) 100%), url('/assets/faq-team.webp') center 52% / cover no-repeat, var(--faq-forest);
-      }
-    }
-    @media (min-width: 1500px) {
-      .faq-header { background-position: center, center 48%; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -134,7 +122,7 @@
   <main>
     <section class="faq-header" aria-labelledby="faq-title">
       <div class="sp-shell faq-hero">
-        <div>
+        <div class="faq-hero-copy">
           <h1 id="faq-title">Frequently asked <em>questions.</em></h1>
           <p>Furniture, custom builds and visiting Brutti in Sabah.</p>
           <div class="faq-search" id="faq-search" hidden>
@@ -145,6 +133,7 @@
           </div>
           <span id="faq-status" class="faq-sr-only" role="status" aria-live="polite"></span>
         </div>
+        <img class="faq-team-photo" src="/assets/faq-team.webp" alt="Brutti team together at the workshop" width="2048" height="1365" loading="eager" fetchpriority="high" decoding="async" />
       </div>
     </section>
     <div class="sp-shell faq-layout">
