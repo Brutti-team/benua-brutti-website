@@ -6552,3 +6552,12 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
     font-size: 12px !important;
   }
 }
+
+
+/* Phone: keep both Careers actions immediately below the hero film. */
+.career-page .career-hero__actions--mobile { display: none; }
+@media (max-width: 640px) {
+  .career-page .career-hero__actions--desktop { display: none; }
+  .career-page .career-hero__actions--mobile { display: flex; margin-top: 0; }
+  .career-page .career-hero__layout { row-gap: 20px; }
+}
