@@ -15,76 +15,210 @@
   <meta property="og:type" content="website" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"Frequently Asked Questions | Brutti™ Sdn Bhd","url":"https://brutti.my/faq/","mainEntity":[{"@type":"Question","name":"What is Brutti?","acceptedAnswer":{"@type":"Answer","text":"Brutti™ Sdn Bhd is a Sabah-based company that turns recovered pallet wood into functional furniture and creates custom builds, commercial works and creative products."}},{"@type":"Question","name":"What types of furniture and custom builds does Brutti make?","acceptedAnswer":{"@type":"Answer","text":"Brutti’s work includes beds and bunk beds, built-in cabinets, racks and shelves, tables and counters, kiosks, signage, camper builds and custom pieces."}},{"@type":"Question","name":"What materials does Brutti use?","acceptedAnswer":{"@type":"Answer","text":"Recovered pallet wood is a key material in Brutti’s furniture. Upcycling it helps extend the useful life of wood that might otherwise be discarded."}},{"@type":"Question","name":"Where is Brutti located?","acceptedAnswer":{"@type":"Answer","text":"Brutti’s workshop is at Kilang 5, Taman Industri Perabot, Kota Kinabalu Industrial Park (KKIP), 88450 Kota Kinabalu, Sabah, Malaysia."}},{"@type":"Question","name":"Can I visit a showroom?","acceptedAnswer":{"@type":"Answer","text":"Brutti has a shared showroom at The Art Attic, 7 Lorong Dewan, Pusat Bandar Kota Kinabalu, 88000 Kota Kinabalu, Sabah. Contact the team to confirm visiting details."}},{"@type":"Question","name":"Where can I browse Brutti furniture?","acceptedAnswer":{"@type":"Answer","text":"Browse Brutti’s collections in its online catalogue, which is available at catalog.brutti.my."}},{"@type":"Question","name":"How can I enquire about a custom build or product?","acceptedAnswer":{"@type":"Answer","text":"Contact Brutti at hi@brutti.my or via WhatsApp at +60 11-3604 3432 to discuss your requirements. The team can confirm availability, pricing and project details."}}]}</script>
   <style>
-    .faq-header { background: #0d2f26; color: #fff; padding: clamp(42px, 7vw, 92px) 0; }
-    .faq-header h1 { margin: 0; max-width: 850px; font-size: clamp(37px, 6vw, 76px); letter-spacing: -.045em; line-height: 1.05; font-weight: 500; }
-    .faq-header p { margin: 16px 0 0; color: rgba(255,255,255,.73); font-size: 16px; line-height: 1.65; }
-    .faq-wrap { width: min(820px, calc(100% - 36px)); margin: 0 auto; padding: clamp(30px, 5vw, 64px) 0; }
-    .faq-wrap details { border-bottom: 1px solid var(--sp-line); padding: 0; }
-    .faq-wrap details:first-child { border-top: 1px solid var(--sp-line); }
-    .faq-wrap summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 0; font-size: clamp(17px, 2vw, 20px); font-weight: 600; color: var(--sp-green-deep); cursor: pointer; list-style: none; }
-    .faq-wrap summary::-webkit-details-marker { display: none; }
-    .faq-wrap summary::after { content: '+'; flex-shrink: 0; font-weight: 400; color: var(--sp-green); font-size: 24px; }
-    .faq-wrap details[open] summary::after { content: '−'; }
-    .faq-wrap details p { margin: 0; padding: 0 28px 22px 0; color: var(--sp-muted); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
-    .faq-wrap details p a { color: var(--sp-green); text-decoration: underline; }
-    .faq-wrap summary:focus-visible { outline: 2px solid var(--sp-green); outline-offset: 4px; }
-    .faq-cta { margin-top: 32px; }
-    .faq-cta p { color: var(--sp-muted); }
+    .faq-page { --faq-forest: #0d3026; --faq-green: #175747; --faq-gold: #e4cfa5; --faq-paper: #f7f5ef; --faq-line: #dcded4; }
+    body.faq-page { background: var(--faq-paper); }
+    .faq-page [hidden] { display: none !important; }
+    .faq-page .sp-nav { background: var(--faq-forest); min-height: 68px; backdrop-filter: none; }
     .faq-nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
-    .faq-nav .sp-brand img { width: 84px; }
-    .faq-nav .faq-home { color: white; font-size: 14px; padding: 12px 0; }
-    .faq-home:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .faq-nav .sp-brand { margin: 0; color: #fff; }
+    .faq-nav .sp-brand img { width: 78px; height: auto; }
+    .faq-page a.faq-home { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #ffffff36; padding: 10px 17px; border-radius: 999px; font-size: 13px; color: #fff; }
+    .faq-page a.faq-home:hover { background: #ffffff10; }
+    .faq-page :is(a,button,input,summary):focus-visible { outline: 2px solid #187054; outline-offset: 4px; }
+    .faq-page .faq-nav a:focus-visible { outline-color: var(--faq-gold); }
+    .faq-header { background: radial-gradient(ellipse at 92% 18%, #245b46 0%, transparent 56%), var(--faq-forest); color: #fff; padding: 38px 0 44px; }
+    .faq-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); gap: clamp(28px, 6vw, 92px); align-items: center; }
+    .faq-header h1 { margin: 0; max-width: 720px; font-size: clamp(42px, 5vw, 67px); font-weight: 500; letter-spacing: -.052em; line-height: 1.02; }
+    .faq-header h1 em { display: block; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; color: var(--faq-gold); letter-spacing: -.045em; }
+    .faq-header p { margin: 16px 0 0; color: #e3e9df; font-size: 16px; line-height: 1.55; }
+    .faq-hero-image { margin: 0; height: 276px; border-radius: 18px; overflow: hidden; border: 1px solid #e4cfa54d; background: #245340; }
+    .faq-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .faq-search { margin-top: 24px; display: flex; align-items: center; gap: 12px; max-width: 540px; padding: 4px 14px 4px 17px; min-height: 52px; background: #fffdf7; border: 1px solid transparent; border-radius: 11px; color: var(--faq-forest); }
+    .faq-search:focus-within { outline: 2px solid var(--faq-gold); outline-offset: 3px; }
+    .faq-search-icon { width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #175747; position: relative; flex: 0 0 15px; margin-right: 4px; }
+    .faq-search-icon::after { content: ''; position: absolute; width: 7px; height: 1.8px; right: -5px; bottom: -3px; background: #175747; transform: rotate(45deg); border-radius: 2px; }
+    .faq-search input { appearance: none; outline: none !important; width: 100%; min-width: 0; border: 0; color: var(--faq-forest); background: transparent; font: inherit; font-size: 15px; padding: 10px 0; }
+    .faq-search input::-webkit-search-cancel-button { display: none; }
+    .faq-clear { border: 0; color: var(--faq-green); background: none; font: inherit; font-weight: 600; font-size: 12px; cursor: pointer; padding: 10px 2px; }
+    .faq-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .faq-layout { display: grid; grid-template-columns: minmax(215px, 260px) minmax(0, 1fr); grid-template-areas: "topics questions" "contact questions"; grid-template-rows: auto 1fr; column-gap: clamp(30px, 5vw, 72px); row-gap: 22px; align-items: start; padding-block: 42px 66px; }
+    .faq-topics { grid-area: topics; padding: 6px 0; }
+    .faq-topics h2 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .13em; color: #626760; font-weight: 600; }
+    .faq-topics a { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-radius: 7px; min-height: 46px; padding: 11px 13px; font-size: 14px; font-weight: 600; color: var(--faq-forest); }
+    .faq-topics a::after { content: '→'; font-size: 16px; font-weight: 400; color: #547d68; flex-shrink: 0; }
+    .faq-topics a:hover { background: #e9ede3; }
+    .faq-contact { grid-area: contact; padding: 22px 20px; border: 1px solid #d7dfd0; border-radius: 15px; background: #eaf0e5; color: var(--faq-forest); }
+    .faq-contact h2 { font-size: 21px; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 8px; font-weight: 600; }
+    .faq-contact p { font-size: 13px; line-height: 1.55; color: #536359; margin: 0 0 17px; }
+    .faq-contact .sp-button { display: flex; justify-content: space-between; gap: 10px; padding: 0 15px; border-radius: 9px; min-height: 44px; font-size: 13px; }
+    .faq-email { display: block; color: var(--faq-green) !important; text-align: center; margin-top: 13px; font-size: 13px; text-decoration: underline !important; text-underline-offset: 3px; }
+    .faq-wrap { grid-area: questions; min-width: 0; }
+    .faq-group { scroll-margin-top: 90px; }
+    .faq-group + .faq-group { margin-top: 30px; }
+    .faq-group h2 { color: var(--faq-forest); margin: 0 0 12px; font-weight: 600; letter-spacing: -.025em; font-size: clamp(19px, 2vw, 24px); }
+    .faq-wrap details { border: 1px solid var(--faq-line); background: #fffdf9; border-radius: 11px; overflow: clip; margin: 0 0 8px; }
+    .faq-wrap details[open] { border-color: #a7b9a7; background: #fffefb; }
+    .faq-wrap summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; min-height: 62px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--faq-forest); cursor: pointer; list-style: none; }
+    .faq-wrap summary::-webkit-details-marker { display: none; }
+    .faq-wrap summary::after { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid #d9e4d6; border-radius: 50%; color: var(--faq-green); font-size: 21px; font-weight: 400; background: #f0f5ec; content: '+'; flex: 0 0 31px; }
+    .faq-wrap details[open] summary::after { content: '−'; background: var(--faq-green); color: #fff; border-color: var(--faq-green); }
+    .faq-wrap summary:hover { background: #f2f5ed; }
+    .faq-wrap details p { padding: 0 20px 20px 18px; margin: 0; color: #555d55; font-size: 15px; line-height: 1.72; overflow-wrap: anywhere; }
+    .faq-wrap details p a { color: var(--faq-green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-wrap summary:focus-visible { outline-offset: -4px; border-radius: 10px; }
+    .faq-no-results { padding: 25px 20px; background: #fffdf9; border: 1px solid var(--faq-line); border-radius: 12px; color: #525c53; line-height: 1.6; }
+    .faq-no-results button { border: 0; background: none; color: var(--faq-green); font: inherit; font-weight: 600; text-decoration: underline; padding: 0; cursor: pointer; }
+    .faq-page .sp-footer { padding: 24px 0; font-size: 13px; }
+    @media(max-width: 800px) {
+      .faq-hero { grid-template-columns: minmax(0, 1fr) minmax(160px, 220px); gap: 24px; }
+      .faq-hero-image { height: 210px; }
+      .faq-layout { grid-template-columns: 1fr; grid-template-areas: "topics" "questions" "contact"; grid-template-rows: auto; gap: 24px; padding-block: 26px 40px; }
+      .faq-topics { padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+      .faq-topics h2 { width: 100%; margin: 0 0 3px; }
+      .faq-topics a { min-height: 40px; background: #e8ede3; border: 1px solid #d9e2d3; padding: 8px 12px; font-size: 12px; }
+      .faq-contact { max-width: 520px; }
+    }
+    @media(max-width: 580px) {
+      .faq-page .sp-nav, .faq-nav { min-height: 62px; }
+      .faq-nav .sp-brand img { width: 70px; }
+      .faq-page a.faq-home { font-size: 12px; padding: 8px 13px; }
+      .faq-header { padding: 32px 0 28px; }
+      .faq-hero { display: block; }
+      .faq-hero-image { display: none; }
+      .faq-header h1 { font-size: clamp(33px, 8.5vw, 45px); }
+      .faq-header p { margin-top: 12px; font-size: 14px; }
+      .faq-search { margin-top: 19px; min-height: 48px; }
+      .faq-search input { font-size: 16px; }
+      .faq-group { scroll-margin-top: 16px; }
+      .faq-group + .faq-group { margin-top: 25px; }
+      .faq-wrap summary { min-height: 58px; padding: 14px; font-size: 15px; gap: 11px; }
+      .faq-wrap summary::after { width: 28px; height: 28px; flex-basis: 28px; font-size: 19px; }
+      .faq-wrap details p { padding: 0 15px 16px 14px; font-size: 14px; line-height: 1.65; }
+      .faq-page .sp-footer__inner { flex-direction: row; align-items: center; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-<body class="static-page">
+<body class="static-page faq-page">
   <header class="sp-nav">
     <div class="sp-shell faq-nav">
-      <a class="sp-brand" href="/" aria-label="Brutti home"><img src="/assets/logo-brutti-white.png" alt="Brutti™ Sdn Bhd" width="84" /></a>
-      <a class="faq-home" href="/">← Home</a>
+      <a class="sp-brand" href="/" aria-label="Brutti home"><img src="/assets/logo-brutti-white.png" alt="Brutti™ Sdn Bhd" width="78" /></a>
+      <a class="faq-home" href="/">← <span>Back to home</span></a>
     </div>
   </header>
   <main>
-    <section class="faq-header">
-      <div class="sp-shell">
-        <h1>Frequently asked questions.</h1>
-        <p>Furniture, custom builds and visiting Brutti in Sabah.</p>
+    <section class="faq-header" aria-labelledby="faq-title">
+      <div class="sp-shell faq-hero">
+        <div>
+          <h1 id="faq-title">Frequently asked <em>questions.</em></h1>
+          <p>Furniture, custom builds and visiting Brutti in Sabah.</p>
+          <div class="faq-search" id="faq-search" hidden>
+            <span class="faq-search-icon" aria-hidden="true"></span>
+            <label class="faq-sr-only" for="faq-query">Search questions</label>
+            <input id="faq-query" type="search" placeholder="Search questions…" autocomplete="off" />
+            <button class="faq-clear" id="faq-clear" type="button" hidden>Clear</button>
+          </div>
+          <span id="faq-status" class="faq-sr-only" role="status" aria-live="polite"></span>
+        </div>
+        <figure class="faq-hero-image"><img src="/assets/career-roles/career-opportunities-workshop-centered.webp" alt="Brutti artisan working with timber in the workshop" width="640" height="941" /></figure>
       </div>
     </section>
-    <section class="faq-wrap" aria-label="Frequently asked questions">
-      <details open>
-        <summary>What is Brutti?</summary>
-        <p>Brutti™ Sdn Bhd is a Sabah-based company that turns recovered pallet wood into functional furniture and creates custom builds, commercial works and creative products.</p>
-      </details>
-      <details>
-        <summary>What types of furniture and custom builds does Brutti make?</summary>
-        <p>Brutti’s work includes beds and bunk beds, built-in cabinets, racks and shelves, tables and counters, kiosks, signage, camper builds and custom pieces.</p>
-      </details>
-      <details>
-        <summary>What materials does Brutti use?</summary>
-        <p>Recovered pallet wood is a key material in Brutti’s furniture. Upcycling it helps extend the useful life of wood that might otherwise be discarded.</p>
-      </details>
-      <details>
-        <summary>Where is Brutti located?</summary>
-        <p>Brutti’s workshop is at Kilang 5, Taman Industri Perabot, Kota Kinabalu Industrial Park (KKIP), 88450 Kota Kinabalu, Sabah, Malaysia.</p>
-      </details>
-      <details>
-        <summary>Can I visit a showroom?</summary>
-        <p>Brutti has a shared showroom at The Art Attic, 7 Lorong Dewan, Pusat Bandar Kota Kinabalu, 88000 Kota Kinabalu, Sabah. Contact the team to confirm visiting details.</p>
-      </details>
-      <details>
-        <summary>Where can I browse Brutti furniture?</summary>
-        <p>Browse Brutti’s collections in its online catalogue, which is available at catalog.brutti.my. <a href="https://catalog.brutti.my/">View catalogue</a>.</p>
-      </details>
-      <details>
-        <summary>How can I enquire about a custom build or product?</summary>
-        <p>Contact Brutti at hi@brutti.my or via WhatsApp at +60 11-3604 3432 to discuss your requirements. The team can confirm availability, pricing and project details. <a href="mailto:hi@brutti.my">Email Brutti</a> or <a href="https://wa.me/601136043432">WhatsApp</a>.</p>
-      </details>
-      <div class="faq-cta">
-        <h2>Still have a question?</h2>
-        <a class="sp-button" href="https://wa.me/601136043432">Contact Brutti</a>
-      </div>
-    </section>
+    <div class="sp-shell faq-layout">
+      <nav class="faq-topics" aria-label="FAQ topics">
+        <h2>Browse by topic</h2>
+        <a href="#about-brutti">About Brutti</a>
+        <a href="#products-enquiries">Products &amp; enquiries</a>
+        <a href="#visiting-brutti">Visiting Brutti</a>
+      </nav>
+      <section class="faq-wrap" aria-label="Frequently asked questions">
+        <section class="faq-group" id="about-brutti" aria-labelledby="about-brutti-heading">
+          <h2 id="about-brutti-heading">About Brutti</h2>
+          <details open>
+            <summary>What is Brutti?</summary>
+            <p>Brutti™ Sdn Bhd is a Sabah-based company that turns recovered pallet wood into functional furniture and creates custom builds, commercial works and creative products.</p>
+          </details>
+          <details>
+            <summary>What materials does Brutti use?</summary>
+            <p>Recovered pallet wood is a key material in Brutti’s furniture. Upcycling it helps extend the useful life of wood that might otherwise be discarded.</p>
+          </details>
+        </section>
+        <section class="faq-group" id="products-enquiries" aria-labelledby="products-enquiries-heading">
+          <h2 id="products-enquiries-heading">Products &amp; enquiries</h2>
+          <details>
+            <summary>What types of furniture and custom builds does Brutti make?</summary>
+            <p>Brutti’s work includes beds and bunk beds, built-in cabinets, racks and shelves, tables and counters, kiosks, signage, camper builds and custom pieces.</p>
+          </details>
+          <details>
+            <summary>Where can I browse Brutti furniture?</summary>
+            <p>Browse Brutti’s collections in its online catalogue, which is available at catalog.brutti.my. <a href="https://catalog.brutti.my/">View catalogue</a>.</p>
+          </details>
+          <details>
+            <summary>How can I enquire about a custom build or product?</summary>
+            <p>Contact Brutti at hi@brutti.my or via WhatsApp at +60 11-3604 3432 to discuss your requirements. The team can confirm availability, pricing and project details. <a href="mailto:hi@brutti.my">Email Brutti</a> or <a href="https://wa.me/601136043432">WhatsApp</a>.</p>
+          </details>
+        </section>
+        <section class="faq-group" id="visiting-brutti" aria-labelledby="visiting-brutti-heading">
+          <h2 id="visiting-brutti-heading">Visiting Brutti</h2>
+          <details>
+            <summary>Where is Brutti located?</summary>
+            <p>Brutti’s workshop is at Kilang 5, Taman Industri Perabot, Kota Kinabalu Industrial Park (KKIP), 88450 Kota Kinabalu, Sabah, Malaysia.</p>
+          </details>
+          <details>
+            <summary>Can I visit a showroom?</summary>
+            <p>Brutti has a shared showroom at The Art Attic, 7 Lorong Dewan, Pusat Bandar Kota Kinabalu, 88000 Kota Kinabalu, Sabah. Contact the team to confirm visiting details.</p>
+          </details>
+        </section>
+        <div class="faq-no-results" id="faq-no-results" hidden>No questions match your search. <button type="button" id="faq-reset">Clear search</button> to see all questions.</div>
+      </section>
+      <aside class="faq-contact" aria-labelledby="faq-contact-heading">
+        <h2 id="faq-contact-heading">Still have a question?</h2>
+        <p>Talk with our team about furniture, custom builds or your visit.</p>
+        <a class="sp-button" href="https://wa.me/601136043432">Contact Brutti <span aria-hidden="true">↗</span></a>
+        <a class="faq-email" href="mailto:hi@brutti.my">Email Brutti</a>
+      </aside>
+    </div>
   </main>
   <footer class="sp-footer"><div class="sp-shell sp-footer__inner"><span>Brutti™ Sdn Bhd · Crafted in Sabah.</span><a href="/">Home</a></div></footer>
+  <script>
+    (() => {
+      const search = document.getElementById('faq-search');
+      const input = document.getElementById('faq-query');
+      const clear = document.getElementById('faq-clear');
+      const reset = document.getElementById('faq-reset');
+      const status = document.getElementById('faq-status');
+      const noResults = document.getElementById('faq-no-results');
+      const groups = [...document.querySelectorAll('.faq-group')];
+      const questions = [...document.querySelectorAll('.faq-wrap details')];
+      function filterQuestions() {
+        const query = input.value.trim().toLowerCase();
+        const words = query.split(/\s+/).filter(Boolean);
+        let count = 0;
+        questions.forEach(question => {
+          const text = question.textContent.toLowerCase();
+          const match = words.every(word => text.includes(word));
+          question.hidden = !match;
+          if (match) count++;
+        });
+        groups.forEach(group => {
+          group.hidden = ![...group.querySelectorAll('details')].some(question => !question.hidden);
+        });
+        noResults.hidden = count > 0;
+        clear.hidden = !input.value;
+        status.textContent = query ? count + (count === 1 ? ' matching question' : ' matching questions') : '';
+      }
+      function clearSearch(focus) {
+        input.value = '';
+        filterQuestions();
+        if (focus) input.focus();
+      }
+      input.addEventListener('input', filterQuestions);
+      clear.addEventListener('click', () => clearSearch(true));
+      reset.addEventListener('click', () => clearSearch(true));
+      document.querySelectorAll('.faq-topics a').forEach(link => {
+        link.addEventListener('click', () => clearSearch(false));
+      });
+      search.hidden = false;
+    })();
+  </script>
 </body>
 </html>
