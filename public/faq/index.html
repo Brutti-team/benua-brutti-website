@@ -78,25 +78,35 @@
     .faq-no-results { padding: 25px 20px; background: #fffdf9; border: 1px solid var(--faq-line); border-radius: 12px; color: #525c53; line-height: 1.6; }
     .faq-no-results button { border: 0; background: none; color: var(--faq-green); font: inherit; font-weight: 600; text-decoration: underline; padding: 0; cursor: pointer; }
     .faq-page .sp-footer { padding: 24px 0; font-size: 13px; }
-    /* A compact hero keeps the complete team photograph visible and makes the
-       questions accessible without a large full-screen banner. */
+    /* Fill the right-hand side edge to edge without increasing the hero
+       height. The crop is anchored at the bottom so the team stays visible. */
     @media (min-width: 701px) {
-      .faq-header { padding: 24px 0; }
+      .faq-header { padding: 0; }
       .faq-hero.sp-shell {
-        width: min(1120px, calc(100% - 56px));
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-        align-items: center;
-        gap: clamp(24px, 4vw, 58px);
+        width: 100%;
+        max-width: none;
+        min-height: clamp(240px, 34.65vw, 368px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(52vw, 720px));
+        grid-template-rows: minmax(clamp(240px, 34.65vw, 368px), auto);
+        align-items: stretch;
+        gap: 0;
       }
-      .faq-hero-copy { padding: 0; }
+      .faq-hero-copy {
+        align-self: center;
+        padding: 12px clamp(20px, 3vw, 48px) 12px max(28px, calc((100vw - 1120px) / 2));
+      }
       .faq-hero .faq-team-photo {
         width: 100%;
-        max-width: 480px;
-        height: auto;
-        aspect-ratio: 2048 / 1365;
-        justify-self: end;
-        object-fit: contain;
-        border-radius: 14px;
+        max-width: none;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        max-height: clamp(240px, 34.65vw, 368px);
+        aspect-ratio: auto;
+        align-self: stretch;
+        object-fit: cover;
+        object-position: center bottom;
+        border-radius: 0;
         box-shadow: none;
       }
       .faq-header h1 { font-size: clamp(32px, 3vw, 46px); }
@@ -105,8 +115,10 @@
       .faq-search input { padding-block: 8px; }
     }
     @media (min-width: 701px) and (max-width: 900px) {
-      .faq-hero.sp-shell { width: calc(100% - 34px); gap: 24px; }
-      .faq-header { padding: 20px 0; }
+      .faq-hero-copy { padding: 10px 17px; }
+      .faq-header h1 { font-size: clamp(29px, 3.6vw, 34px); }
+      .faq-header p { font-size: 14px; margin-top: 8px; }
+      .faq-search { margin-top: 12px; }
     }
     @media(max-width: 700px) {
       .faq-header { padding: 20px 0 24px; }
