@@ -6646,3 +6646,22 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy > p { font-size: 11px; line-height: 1.3; }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button { margin-top: 3px; min-height: 44px; padding: 6px 10px; font-size: 11px; }
 }
+
+/* Phone: description left, uncropped workshop photo right. */
+@media (max-width: 640px) {
+  .career-page .recruitment__path-showcase .recruitment__path-grid > section {
+    display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-photo {
+    grid-column: 2; grid-row: 1; width: 100%; height: 100%; min-height: 0;
+    object-fit: contain; object-position: center; background: #123e30;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy {
+    grid-column: 1; grid-row: 1; min-width: 0; padding: 10px; gap: 5px;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-title-row { gap: 5px; }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row #recruitment-career-path-title,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row #recruitment-intern-title { font-size: clamp(15px,4vw,18px) !important; }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button { margin-top: auto; gap: 5px; }
+}
