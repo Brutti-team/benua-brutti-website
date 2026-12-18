@@ -211,6 +211,22 @@ function CareerHeroFilm() {
   return <CareerFilm kind="hero" />
 }
 
+function CareerHeroActions({ applyHref, placement }) {
+  return (
+    <div className={`career-hero__actions career-hero__actions--${placement}`}>
+      <a className="career-primary-button" href="#openings">
+        <span>Explore Opportunities</span>
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
+      <a className="career-hero__secondary" href={applyHref} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">
+        <Mail size={16} aria-hidden="true" />
+        <span>Send Your Application</span>
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+
 function CareerWeldingFilm() {
   return <CareerFilm kind="workshop" />
 }
@@ -297,19 +313,10 @@ export default function CareerPage() {
                 Create meaningful work, develop your skills and grow with our team.
                 We turn practical ideas into furniture, spaces and solutions right here in Sabah.
               </p>
-              <div className="career-hero__actions">
-                <a className="career-primary-button" href="#openings">
-                  <span>Explore Opportunities</span>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
-                <a className="career-hero__secondary" href={applyHref} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">
-                  <Mail size={16} aria-hidden="true" />
-                  <span>Send Your Application</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
+              <CareerHeroActions applyHref={applyHref} placement="desktop" />
             </div>
             <CareerHeroFilm />
+            <CareerHeroActions applyHref={applyHref} placement="mobile" />
           </div>
         </div>
       </section>
