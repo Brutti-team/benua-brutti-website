@@ -113,20 +113,23 @@
         align-self: stretch;
         object-fit: cover;
         object-position: center 55%;
-        transform: scale(1.12);
-        transform-origin: center 20%;
+        transform: scale(1.24);
+        transform-origin: center 40%;
         border-radius: 0;
         box-shadow: none;
       }
-      .faq-header h1 { font-size: clamp(32px, 3vw, 46px); }
-      .faq-header p { margin-top: 12px; font-size: 15px; }
+      .faq-header h1 { font-size: clamp(38px, 3.75vw, 58px); }
+      .faq-header p { margin-top: 12px; font-size: 17px; }
       .faq-search { margin-top: 19px; min-height: 44px; max-width: 440px; }
-      .faq-search input { padding-block: 8px; }
+      .faq-search input { padding-block: 8px; font-size: 16px; }
+    }
+    @media (min-width: 701px) and (max-width: 1100px) {
+      .faq-hero .faq-team-photo { transform: scale(1.14); }
     }
     @media (min-width: 701px) and (max-width: 900px) {
       .faq-hero-copy { padding: 10px 17px; }
-      .faq-header h1 { font-size: clamp(29px, 3.6vw, 34px); }
-      .faq-header p { font-size: 14px; margin-top: 8px; }
+      .faq-header h1 { font-size: clamp(31px, 4vw, 37px); }
+      .faq-header p { font-size: 15px; margin-top: 8px; }
       .faq-search { margin-top: 12px; }
     }
     @media(max-width: 700px) {
