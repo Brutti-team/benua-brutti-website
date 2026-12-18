@@ -121,6 +121,24 @@
     @media (min-width: 1500px) {
       .faq-header { background-position: center, center 48%; }
     }
+    /* On desktop, use the open wall above the team for the FAQ controls. */
+    @media (min-width: 960px) {
+      .faq-header {
+        align-items: flex-start;
+        min-height: clamp(490px, 39vw, 690px);
+        padding: clamp(22px, 2vw, 34px) 0 28px;
+        background: linear-gradient(180deg, rgba(8,35,27,.94) 0%, rgba(8,35,27,.79) 22%, rgba(8,35,27,.23) 38%, rgba(8,35,27,0) 53%), url('/assets/faq-team.webp') center 8% / cover no-repeat, var(--faq-forest);
+      }
+      .faq-header h1 { font-size: clamp(34px, 3.55vw, 61px); }
+      .faq-header p { margin-top: 9px; }
+      .faq-search { margin-top: 15px; min-height: 48px; }
+    }
+    @media (min-width: 1350px) {
+      .faq-header { background-position: center, center 15%; }
+    }
+    @media (min-width: 1700px) {
+      .faq-header { background-position: center, center 20%; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
