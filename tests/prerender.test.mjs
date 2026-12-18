@@ -21,7 +21,9 @@ for (const [file, route, heading] of pages) {
       await access('dist/' + match[1])
     }
     if (route === 'career') {
-      assert.match(html, /src="\/assets\/career-impact-poster.webp"/)
+      assert.match(html, /src="\/assets\/career-impact-poster-clean.webp"/)
+      await access('dist/assets/career-impact-clean.mp4')
+      await access('dist/assets/career-impact-poster-clean.webp')
       assert.doesNotMatch(html, /<video\b/)
       assert.match(html, /href="\/assets\/career-[^"]+\.css"/)
     }

@@ -153,6 +153,7 @@ function CareerFilm({ kind }) {
   }
 
   const mediaName = hero ? 'career-impact' : 'career-welding'
+  const poster = asset(hero ? 'career-impact-poster-clean.webp' : mediaName + '-poster.webp')
   const videoLabel = hero ? 'Brutti artisans and recovered pallet wood' : 'Brutti artisan working in the workshop'
   const controlLabel = hero ? 'careers video' : 'workshop video'
 
@@ -160,7 +161,7 @@ function CareerFilm({ kind }) {
     <figure className={hero ? 'career-hero__visual' : 'recruitment__team'} ref={figureRef}>
       {typeof window === 'undefined' ? (
         <img
-          src={asset(mediaName + '-poster.webp')}
+          src={poster}
           alt={videoLabel}
           loading="eager"
           fetchPriority={hero ? 'high' : 'low'}
@@ -170,8 +171,8 @@ function CareerFilm({ kind }) {
       ) : (
         <video
         ref={videoRef}
-        src={readyToLoad && !failed ? asset(hero ? 'career-impact-quick.mp4' : 'career-welding-smooth.mp4') : undefined}
-        poster={asset(mediaName + '-poster.webp')}
+        src={readyToLoad && !failed ? asset(hero ? 'career-impact-clean.mp4' : 'career-welding-smooth.mp4') : undefined}
+        poster={poster}
         muted
         loop
         playsInline
