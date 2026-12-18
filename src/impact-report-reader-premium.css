@@ -289,29 +289,29 @@
   }
 }
 
-/* Final home navbar logo sizing. This stylesheet is loaded last, so these
-   rules cannot be shrunk again by the older hero/navigation overrides. */
+/* Homepage logo: compact, centered in the brand slot and proportional to the navbar. */
 .nav .brand {
   min-width: 156px !important;
   padding-left: 18px !important;
   padding-right: 18px !important;
   overflow: visible !important;
+  justify-content: center !important;
 }
 
 .nav .brand img.brutti-logo-img,
 .nav.nav--scrolled .brand img.brutti-logo-img {
-  width: 140px !important;
-  height: 44px !important;
+  width: 72px !important;
+  height: 41px !important;
   max-width: none !important;
   object-fit: contain !important;
   object-position: center center !important;
-  transform: scale(1.04) !important;
+  transform: none !important;
   transform-origin: center center !important;
 }
 
 .nav .brand:hover img.brutti-logo-img,
 .nav.nav--scrolled .brand:hover img.brutti-logo-img {
-  transform: scale(1.08) !important;
+  transform: scale(1.04) !important;
 }
 
 @media (max-width: 900px) {
@@ -323,7 +323,7 @@
 
   .nav .brand img.brutti-logo-img,
   .nav.nav--scrolled .brand img.brutti-logo-img {
-    width: 112px !important;
+    width: 66px !important;
     height: 38px !important;
   }
 }
@@ -337,8 +337,8 @@
 
   .nav .brand img.brutti-logo-img,
   .nav.nav--scrolled .brand img.brutti-logo-img {
-    width: 96px !important;
-    height: 34px !important;
+    width: 64px !important;
+    height: 37px !important;
   }
 }
 
