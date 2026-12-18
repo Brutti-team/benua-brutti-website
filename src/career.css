@@ -6558,6 +6558,32 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
 .career-page .career-hero__actions--mobile { display: none; }
 @media (max-width: 640px) {
   .career-page .career-hero__actions--desktop { display: none; }
-  .career-page .career-hero__actions--mobile { display: flex; margin-top: 0; }
+  .career-page .career-hero__actions--mobile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: 8px;
+    margin-top: 0;
+  }
+  .career-page__hero .career-hero__actions--mobile > a {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: clamp(10px, 2.8vw, 11px);
+    line-height: 1.2;
+    min-height: 44px;
+    text-align: center;
+  }
+  .career-page__hero .career-hero__actions--mobile > a svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+  }
+  .career-page__hero .career-hero__actions--mobile > a span {
+    min-width: 0;
+    white-space: normal;
+  }
   .career-page .career-hero__layout { row-gap: 20px; }
 }
