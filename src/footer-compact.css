@@ -411,3 +411,64 @@
     font-size: 8px !important;
   }
 }
+
+/* Keep the two footer utility links on a single, full-width row. */
+html body .footer .footer__utility {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  margin-top: 32px;
+  padding-top: 16px;
+}
+
+html body .footer .footer__utility .footer__backtop,
+html body .footer .footer__utility .footer__faq {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: rgba(255,255,255,.54) !important;
+  font-family: inherit !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+html body .footer .footer__utility .footer__backtop {
+  justify-content: flex-end !important;
+}
+
+html body .footer .footer__utility .footer__faq:hover,
+html body .footer .footer__utility .footer__backtop:hover {
+  color: rgba(255,255,255,.95) !important;
+  transform: none !important;
+}
+
+html body .footer .footer__utility .footer__faq:focus-visible {
+  outline: 2px solid rgba(255,255,255,.65);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  html body .footer .footer__utility {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  html body .footer .footer__utility .footer__faq,
+  html body .footer .footer__utility .footer__backtop {
+    min-height: 36px !important;
+    font-size: 12px !important;
+  }
+}

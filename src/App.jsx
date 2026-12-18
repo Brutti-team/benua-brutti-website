@@ -602,9 +602,12 @@ function App() {
                 </div>
               </div>
 
-              <button className="footer__backtop" onClick={() => navigate.current?.('home')}>
-                Back to top <span>↑</span>
-              </button>
+              <div className="footer__utility">
+                <a className="footer__faq" href="/faq/">FAQ</a>
+                <button type="button" className="footer__backtop" onClick={() => navigate.current?.('home')}>
+                  Back to top <span aria-hidden="true">↑</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
