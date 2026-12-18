@@ -75,6 +75,12 @@
     .faq-no-results { padding: 25px 20px; background: #fffdf9; border: 1px solid var(--faq-line); border-radius: 12px; color: #525c53; line-height: 1.6; }
     .faq-no-results button { border: 0; background: none; color: var(--faq-green); font: inherit; font-weight: 600; text-decoration: underline; padding: 0; cursor: pointer; }
     .faq-page .sp-footer { padding: 24px 0; font-size: 13px; }
+    /* Keep the full title on one line on laptop and larger tablet screens. */
+    @media (min-width: 700px) {
+      .faq-hero > div { max-width: none; }
+      .faq-header h1 { max-width: none; font-size: clamp(36px, 4.2vw, 62px); white-space: nowrap; text-shadow: 0 2px 12px rgba(7,28,20,.35); }
+      .faq-header h1 em { display: inline; }
+    }
     @media(max-width: 800px) {
       .faq-header { min-height: 340px; }
       .faq-layout { grid-template-columns: 1fr; grid-template-areas: "topics" "questions" "contact"; grid-template-rows: auto; gap: 24px; padding-block: 26px 40px; }
