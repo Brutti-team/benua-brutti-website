@@ -6665,6 +6665,9 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy > p,
   .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy > p {
     font-style: italic !important;
+    width: 100%;
+    text-align: justify;
+    text-align-last: left;
   }
   .career-page .recruitment__path-showcase .recruitment__path-title-row { gap: 5px; }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row .recruitment__eyebrow,
