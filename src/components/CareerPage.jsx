@@ -233,6 +233,9 @@ function CareerWeldingFilm() {
 
 export default function CareerPage() {
   const [selectedRole, setSelectedRole] = useState(null)
+  const [activeCard, setActiveCard] = useState(0)
+  const swipeStart = useRef(null)
+  const moveCard = direction => setActiveCard(current => (current + direction + 4) % 4)
   const roleDialogRef = useRef(null)
   const roleTriggerRef = useRef(null)
   useEffect(() => {
@@ -405,13 +408,23 @@ export default function CareerPage() {
           <header className="recruitment__heading">
             <div><span className="recruitment__eyebrow">03 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
           </header>
-          <div className="recruitment__roles">
-            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map(title => {
+          <style>{`
+            #openings .career-stack { position: relative; display: grid; grid-template-columns: minmax(0,1fr); width: min(100%, 660px); margin: 24px auto 0; padding: 12px 38px 28px; isolation: isolate; touch-action: pan-y; }
+            #openings .career-stack .recruitment__role { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; position: relative; transform: translateX(calc(var(--stack-offset) * 12px)) translateY(calc(var(--stack-offset) * 9px)) scale(calc(1 - var(--stack-offset) * .055)); transform-origin: center bottom; z-index: calc(5 - var(--stack-offset)); transition: transform .42s cubic-bezier(.22,1,.36,1); box-shadow: 0 10px 28px #123c3126; overflow: hidden; background: #f5f2eb; }
+            #openings .career-stack .recruitment__role[data-active="false"] { cursor: pointer; }
+            #openings .career-stack-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 28px; }
+            #openings .career-stack-controls button { border: 1px solid #175747; color: #175747; background: transparent; border-radius: 999px; min-width: 38px; min-height: 38px; cursor: pointer; }
+            #openings .career-stack-controls button[aria-current="true"] { background: #175747; color: white; }
+            @media(max-width: 600px) { #openings .career-stack { padding: 8px 26px 25px 12px; } #openings .career-stack .recruitment__role { transform: translateX(calc(var(--stack-offset) * 8px)) translateY(calc(var(--stack-offset) * 8px)) scale(calc(1 - var(--stack-offset) * .045)); } }
+            @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; } }
+          `}</style>
+          <div className="recruitment__roles career-stack" role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
+            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => {
               const role = roles.find(item => item.title === title)
               const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
               const Icon = role.icon
               return (
-                <article className="recruitment__role" key={title}>
+                <article className="recruitment__role" key={title} data-active={index === activeCard} style={{ "--stack-offset": (index - activeCard + 4) % 4 }} onClick={() => { if (index !== activeCard) setActiveCard(index) }}>
                   <img src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: '65% 52%', objectFit: 'cover', objectViewBox: 'inset(19% 7% 19% 22%)' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
@@ -420,7 +433,8 @@ export default function CareerPage() {
                       <span><BriefcaseBusiness size={13} aria-hidden="true" />{roleDetails[title].type}</span>
                       <span><MapPin size={13} aria-hidden="true" />KKIP, Sabah</span>
                     </div>
-                    <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" onClick={event => {
+                    <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" tabIndex={index === activeCard ? 0 : -1} onClick={event => {
+                      if (index !== activeCard) return
                       roleTriggerRef.current = event.currentTarget
                       setSelectedRole({ ...role, ...roleDetails[title] })
                     }} aria-label={`View job details for ${title}`}>View job details <ArrowUpRight size={15} aria-hidden="true" /></button>
@@ -428,6 +442,11 @@ export default function CareerPage() {
                 </article>
               )
             })}
+          </div>
+          <div className="career-stack-controls" aria-label="Choose career card">
+            <button type="button" aria-label="Previous role" onClick={() => moveCard(-1)}>←</button>
+            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}>{index + 1}</button>)}
+            <button type="button" aria-label="Next role" onClick={() => moveCard(1)}>→</button>
           </div>
           <div className="recruitment__general">
             <span className="recruitment__icon"><BriefcaseBusiness size={21} aria-hidden="true" /></span>
