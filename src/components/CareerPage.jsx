@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, GraduationCap, Hammer, Mail, Wrench, Users, Sparkles, MapPin, X } from 'lucide-react'
 import '../career.css'
@@ -237,14 +238,8 @@ export default function CareerPage() {
   const dragRef = useRef(null)
   const settleTimer = useRef(null)
   const suppressClick = useRef(false)
-  const [slideDirection, setSlideDirection] = useState(1)
   const [gestureActive, setGestureActive] = useState(false)
-  const [skipEntry, setSkipEntry] = useState(false)
-  const moveCard = (direction, fromDrag = false) => {
-    setSkipEntry(fromDrag)
-    setSlideDirection(direction)
-    setActiveCard(current => (current + direction + 4) % 4)
-  }
+  const moveCard = direction => setActiveCard(current => (current + direction + 4) % 4)
   const roleDialogRef = useRef(null)
   const roleTriggerRef = useRef(null)
   useEffect(() => {
@@ -263,10 +258,10 @@ export default function CareerPage() {
   useEffect(() => {
     if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion) return
     const timer = window.setTimeout(() => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) moveCard(1)
+      if (!document.hidden && !dragRef.current && settleTimer.current === null) startAutomaticSlide()
     }, 4000)
     const resume = () => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) moveCard(1)
+      if (!document.hidden && !dragRef.current && settleTimer.current === null) startAutomaticSlide()
     }
     document.addEventListener('visibilitychange', resume)
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', resume) }
@@ -274,16 +269,41 @@ export default function CareerPage() {
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
   const setCardDrag = (stack, dx) => {
-    const width = Math.max(1, stack.clientWidth)
     stack.style.setProperty('--drag-x', dx + 'px')
-    stack.style.setProperty('--drag-tilt', Math.max(-8, Math.min(8, dx * .035)) + 'deg')
-    stack.style.setProperty('--drag-reveal', String(Math.min(1, Math.abs(dx) / (width * .28))))
+    stack.style.setProperty('--drag-tilt', Math.max(-6, Math.min(6, dx * .028)) + 'deg')
     if (dx !== 0) stack.dataset.dragDirection = dx < 0 ? 'next' : 'previous'
   }
   const clearCardDrag = stack => {
     delete stack.dataset.dragPhase
     delete stack.dataset.dragDirection
-    for (const property of ['--drag-x', '--drag-tilt', '--drag-reveal']) stack.style.removeProperty(property)
+    for (const property of ['--drag-x', '--drag-tilt']) stack.style.removeProperty(property)
+  }
+  // Keep the incoming card fully painted until the outgoing card is offscreen.
+  // Commit the new active index and clean up the temporary drag styles in one
+  // browser task, so Safari never paints an empty stack between them.
+  const settleStack = (stack, shouldAdvance, direction) => {
+    stack.dataset.dragPhase = shouldAdvance ? 'exit' : 'snap'
+    setCardDrag(stack, shouldAdvance ? -direction * (stack.clientWidth + 36) : 0)
+    settleTimer.current = window.setTimeout(() => {
+      stack.dataset.dragPhase = 'commit'
+      flushSync(() => {
+        if (shouldAdvance) moveCard(direction)
+      })
+      clearCardDrag(stack)
+      settleTimer.current = null
+      setGestureActive(false)
+    }, reduceHeadlineMotion ? 0 : 280)
+  }
+  const startAutomaticSlide = () => {
+    const stack = stackRef.current
+    if (!stack || dragRef.current || settleTimer.current !== null) return
+    setGestureActive(true)
+    stack.dataset.dragDirection = 'next'
+    stack.dataset.dragPhase = 'dragging'
+    setCardDrag(stack, 0)
+    // Establish the initial, fully drawn card before beginning its exit.
+    void stack.offsetWidth
+    settleStack(stack, true, 1)
   }
   const onStackPointerDown = event => {
     if (!event.isPrimary || event.button !== 0) return
@@ -311,7 +331,6 @@ export default function CareerPage() {
       if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return
       drag.dragging = true
       suppressClick.current = true
-      setSkipEntry(true)
       stack.dataset.dragPhase = 'dragging'
       stack.setPointerCapture(event.pointerId)
     }
@@ -332,14 +351,7 @@ export default function CareerPage() {
     const threshold = Math.min(90, Math.max(45, stack.clientWidth * .18))
     const shouldAdvance = !cancelled && Math.abs(drag.dx) >= threshold
     const direction = drag.dx < 0 ? 1 : -1
-    stack.dataset.dragPhase = shouldAdvance ? 'exit' : 'snap'
-    setCardDrag(stack, shouldAdvance ? -direction * (stack.clientWidth + 36) : 0)
-    settleTimer.current = window.setTimeout(() => {
-      settleTimer.current = null
-      clearCardDrag(stack)
-      if (shouldAdvance) moveCard(direction, true)
-      setGestureActive(false)
-    }, reduceHeadlineMotion ? 0 : 260)
+    settleStack(stack, shouldAdvance, direction)
   }
   // Keep every card and its content visible even before the viewport observer fires.
   const showcaseEase = [0.22, 1, 0.36, 1]
@@ -503,7 +515,7 @@ export default function CareerPage() {
           </header>
           <style>{`
             #openings .career-stack { position: relative; display: grid; grid-template-columns: minmax(0,1fr); width: min(100%, 660px); margin: 24px auto 0; padding: 12px 38px 28px; isolation: isolate; touch-action: pan-y; }
-            #openings .career-stack .recruitment__role { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; position: relative; transform: translateX(calc(var(--stack-offset) * 12px)) translateY(calc(var(--stack-offset) * 9px)) scale(calc(1 - var(--stack-offset) * .055)); transform-origin: center bottom; z-index: calc(5 - var(--stack-offset)); transition: transform .42s cubic-bezier(.22,1,.36,1); box-shadow: 0 10px 28px #123c3126; overflow: hidden; background: #f5f2eb; }
+            #openings .career-stack .recruitment__role { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; position: relative; transform: translateX(calc(var(--stack-offset) * 12px)) translateY(calc(var(--stack-offset) * 9px)) scale(calc(1 - var(--stack-offset) * .055)); transform-origin: center bottom; z-index: calc(5 - var(--stack-offset)); transition: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 28px #123c3126; overflow: hidden; background: #f5f2eb; }
             #openings .career-stack .recruitment__role[data-active="false"] { cursor: pointer; }
             #openings .career-stack-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 28px; }
             #openings .career-stack-controls button { border: 1px solid #175747; color: #175747; background: transparent; border-radius: 999px; min-width: 38px; min-height: 38px; cursor: pointer; }
@@ -525,17 +537,16 @@ export default function CareerPage() {
             #openings .career-stack-controls button:first-child { left: 0; }
             #openings .career-stack-controls button:last-child { right: 0; }
             #openings .career-stack-controls button:focus-visible { outline: 2px solid #175747; outline-offset: 3px; }
-            #openings .career-stack .recruitment__role[data-active="true"] { animation: career-card-slide .55s cubic-bezier(.22,1,.36,1) both; cursor: grab; user-select: none; -webkit-user-select: none; }
             #openings .career-stack .recruitment__role > img { -webkit-user-drag: none; }
-            @keyframes career-card-slide { from { transform: translateX(calc(var(--slide-direction, 1) * 42px)) scale(.97); opacity: .65; } to { transform: translateX(0) scale(1); opacity: 1; } }
             @media(max-width: 600px) { #openings .career-stack { padding: 0 0 19px; } #openings .career-stack .recruitment__role { transform: translateY(calc(var(--stack-offset) * 7px)) scale(calc(1 - var(--stack-offset) * .035)); } }
-            #openings .career-stack[data-skip-entry="true"] .recruitment__role[data-active="true"] { animation: none; transform: none; }
-            #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { animation: none; transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-tilt, 0deg)); transform-origin: center; will-change: transform; cursor: grabbing; box-shadow: 0 14px 32px #123c3130; }
-            #openings .career-stack[data-drag-phase="dragging"] .recruitment__role[data-active="true"] { transition: none; }
-            #openings .career-stack[data-drag-phase="snap"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .25s ease; }
+            #openings .career-stack .recruitment__role[data-active="true"] { cursor: grab; user-select: none; -webkit-user-select: none; transform: translate3d(0,0,0); opacity: 1; }
+            #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { z-index: 7; transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-tilt, 0deg)); transform-origin: center; will-change: transform; cursor: grabbing; box-shadow: 0 14px 32px #123c3130; }
+            #openings .career-stack[data-drag-phase="snap"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { transition: transform .27s cubic-bezier(.22,1,.36,1), opacity .27s ease; }
             #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { opacity: 0; }
-            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"], #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] { z-index: 4; transform: translateY(0) scale(1); }
-            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"] > *, #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] > * { opacity: var(--drag-reveal, 0); transition: opacity .12s linear; }
+            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"], #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] { z-index: 6; transform: translate3d(0,0,0); background: #f5f2eb; box-shadow: 0 5px 16px #123c3118; }
+            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"] > *, #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] > * { opacity: 1; }
+            #openings .career-stack[data-drag-phase="commit"] .recruitment__role { transition: none !important; }
+            #openings .career-stack[data-drag-phase="commit"] .recruitment__role[data-active="true"] { transform: translate3d(0,0,0); opacity: 1; }
             @media(prefers-reduced-motion: reduce) {
               #openings .career-stack .recruitment__role { transition: none !important; animation: none !important; }
               #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { transform: translate3d(var(--drag-x, 0px), 0, 0); }
@@ -543,8 +554,6 @@ export default function CareerPage() {
           `}</style>
           <div
             ref={stackRef}
-            style={{ "--slide-direction": slideDirection }}
-            data-skip-entry={skipEntry}
             className="recruitment__roles career-stack"
             onPointerEnter={event => { if (event.pointerType === "mouse") setStackPaused(true) }}
             onPointerLeave={event => {
@@ -574,7 +583,7 @@ export default function CareerPage() {
               const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
               const Icon = role.icon
               return (
-                <article className="recruitment__role" key={title} data-active={index === activeCard} data-stack-offset={(index - activeCard + 4) % 4} style={{ "--stack-offset": (index - activeCard + 4) % 4 }} onClick={() => { if (index !== activeCard) { setSkipEntry(false); setActiveCard(index) } }}>
+                <article className="recruitment__role" key={title} data-active={index === activeCard} data-stack-offset={(index - activeCard + 4) % 4} style={{ "--stack-offset": (index - activeCard + 4) % 4 }} onClick={() => { if (index !== activeCard && settleTimer.current === null) setActiveCard(index) }}>
                   <img draggable={false} src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: '65% 52%', objectFit: 'cover', objectViewBox: 'inset(19% 7% 19% 22%)' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
