@@ -269,14 +269,48 @@ export default function CareerPage() {
   }
   const reduceHeadlineMotion = useReducedMotion()
   const stackRef = useRef(null)
-  const stackVisible = useInView(stackRef, { amount: 0.35 })
+  const [stackVisible, setStackVisible] = useState(false)
   const [stackPaused, setStackPaused] = useState(false)
+  const [stackHovered, setStackHovered] = useState(false)
 
-  // Replay the gesture cue whenever the user returns to the opportunities
-  // section, including a back/forward navigation restored from Safari's cache.
+  // Observe the carousel in the reading area of the viewport, not just
+  // whether any edge is visible. Re-arm on exit in either scroll direction.
   useEffect(() => {
-    if (!stackVisible) hintPlayed.current = false
-  }, [stackVisible])
+    const stack = stackRef.current
+    if (!stack) return
+    let observer
+    let inside = false
+    const observe = () => {
+      observer?.disconnect()
+      const inset = Math.round(Math.min(110, window.innerHeight * .13))
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const availableHeight = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height || window.innerHeight)
+          const coverage = entry.isIntersecting ? entry.intersectionRect.height / Math.max(1, availableHeight) : 0
+          if (!inside && coverage >= .55) {
+            inside = true
+            hintPlayed.current = false
+            setStackVisible(true)
+            setHintVisit(visit => visit + 1)
+          } else if (inside && coverage <= .20) {
+            inside = false
+            hintPlayed.current = false
+            setStackVisible(false)
+          }
+        }
+      }, {
+        rootMargin: `-${inset}px 0px -${inset}px 0px`,
+        threshold: [0, .1, .2, .3, .4, .5, .55, .6, .7, .8, .9, 1],
+      })
+      observer.observe(stack)
+    }
+    observe()
+    window.addEventListener('resize', observe)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', observe)
+    }
+  }, [])
   useEffect(() => {
     const restoreVisit = event => {
       if (!event.persisted) return
@@ -288,7 +322,7 @@ export default function CareerPage() {
   }, [])
 
   useEffect(() => {
-    if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion) return
+    if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion || (stackHovered && hintPlayed.current)) return
     let timer
     const schedule = () => {
       window.clearTimeout(timer)
@@ -302,7 +336,7 @@ export default function CareerPage() {
     schedule()
     document.addEventListener('visibilitychange', schedule)
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', schedule) }
-  }, [activeCard, stackVisible, stackPaused, gestureActive, selectedRole, reduceHeadlineMotion, hintVisit])
+  }, [activeCard, stackVisible, stackPaused, stackHovered, gestureActive, selectedRole, reduceHeadlineMotion, hintVisit])
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
   const setCardDrag = (stack, dx) => {
@@ -338,7 +372,7 @@ export default function CareerPage() {
     setCardDrag(stack, 0)
     void stack.offsetWidth
     // A small peek on each visit makes the swipe gesture discoverable.
-    setCardDrag(stack, -Math.min(50, stack.clientWidth * .13))
+    setCardDrag(stack, -Math.min(60, stack.clientWidth * .16))
     settleTimer.current = window.setTimeout(() => {
       stack.dataset.dragPhase = 'hint-return'
       setCardDrag(stack, 0)
@@ -629,10 +663,10 @@ export default function CareerPage() {
           <div
             ref={stackRef}
             className="recruitment__roles career-stack"
-            onPointerEnter={event => { if (event.pointerType === "mouse") setStackPaused(true) }}
+            onPointerEnter={event => { if (event.pointerType === "mouse") setStackHovered(true) }}
             onPointerLeave={event => {
               if (event.pointerType !== "mouse") return
-              setStackPaused(false)
+              setStackHovered(false)
               if (dragRef.current && !dragRef.current.dragging) finishStackDrag(event, true)
             }}
             onFocusCapture={() => setStackPaused(true)}
