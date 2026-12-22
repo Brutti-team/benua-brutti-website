@@ -5,6 +5,7 @@ import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, Graduatio
 import '../career.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
+const CAREER_CARD_ORDER = ['Artisan', 'Machinist', 'Operator', 'Internship Programme']
 
 const roles = [
   {
@@ -239,7 +240,9 @@ export default function CareerPage() {
   const settleTimer = useRef(null)
   const suppressClick = useRef(false)
   const [gestureActive, setGestureActive] = useState(false)
-  const moveCard = direction => setActiveCard(current => (current + direction + 4) % 4)
+  // This is a stack, not a two-way pager: swiping either way removes
+  // the top card and advances to the next role in the fixed cycle.
+  const moveCard = () => setActiveCard(current => (current + 1) % CAREER_CARD_ORDER.length)
   const roleDialogRef = useRef(null)
   const roleTriggerRef = useRef(null)
   const rolePointerActivation = useRef(false)
@@ -269,10 +272,10 @@ export default function CareerPage() {
   useEffect(() => {
     if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion) return
     const timer = window.setTimeout(() => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) startAutomaticSlide()
+      if (!document.hidden && !dragRef.current && settleTimer.current === null) startNextSlide()
     }, 4000)
     const resume = () => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) startAutomaticSlide()
+      if (!document.hidden && !dragRef.current && settleTimer.current === null) startNextSlide()
     }
     document.addEventListener('visibilitychange', resume)
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', resume) }
@@ -282,39 +285,36 @@ export default function CareerPage() {
   const setCardDrag = (stack, dx) => {
     stack.style.setProperty('--drag-x', dx + 'px')
     stack.style.setProperty('--drag-tilt', Math.max(-6, Math.min(6, dx * .028)) + 'deg')
-    if (dx !== 0) stack.dataset.dragDirection = dx < 0 ? 'next' : 'previous'
   }
   const clearCardDrag = stack => {
     delete stack.dataset.dragPhase
-    delete stack.dataset.dragDirection
     for (const property of ['--drag-x', '--drag-tilt']) stack.style.removeProperty(property)
   }
   // Keep the incoming card fully painted until the outgoing card is offscreen.
   // Commit the new active index and clean up the temporary drag styles in one
   // browser task, so Safari never paints an empty stack between them.
-  const settleStack = (stack, shouldAdvance, direction) => {
+  const settleStack = (stack, shouldAdvance, exitDirection) => {
     stack.dataset.dragPhase = shouldAdvance ? 'exit' : 'snap'
-    setCardDrag(stack, shouldAdvance ? -direction * (stack.clientWidth + 36) : 0)
+    setCardDrag(stack, shouldAdvance ? exitDirection * (stack.clientWidth + 36) : 0)
     settleTimer.current = window.setTimeout(() => {
       stack.dataset.dragPhase = 'commit'
       flushSync(() => {
-        if (shouldAdvance) moveCard(direction)
+        if (shouldAdvance) moveCard()
       })
       clearCardDrag(stack)
       settleTimer.current = null
       setGestureActive(false)
     }, reduceHeadlineMotion ? 0 : 280)
   }
-  const startAutomaticSlide = () => {
+  const startNextSlide = () => {
     const stack = stackRef.current
     if (!stack || dragRef.current || settleTimer.current !== null) return
     setGestureActive(true)
-    stack.dataset.dragDirection = 'next'
     stack.dataset.dragPhase = 'dragging'
     setCardDrag(stack, 0)
     // Establish the initial, fully drawn card before beginning its exit.
     void stack.offsetWidth
-    settleStack(stack, true, 1)
+    settleStack(stack, true, -1)
   }
   const onStackPointerDown = event => {
     if (!event.isPrimary || event.button !== 0) return
@@ -361,8 +361,8 @@ export default function CareerPage() {
     if (stack.hasPointerCapture(event.pointerId)) stack.releasePointerCapture(event.pointerId)
     const threshold = Math.min(90, Math.max(45, stack.clientWidth * .18))
     const shouldAdvance = !cancelled && Math.abs(drag.dx) >= threshold
-    const direction = drag.dx < 0 ? 1 : -1
-    settleStack(stack, shouldAdvance, direction)
+    const exitDirection = drag.dx < 0 ? -1 : 1
+    settleStack(stack, shouldAdvance, exitDirection)
   }
   // Keep every card and its content visible even before the viewport observer fires.
   const showcaseEase = [0.22, 1, 0.36, 1]
@@ -556,8 +556,8 @@ export default function CareerPage() {
             #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { z-index: 7; transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-tilt, 0deg)); transform-origin: center; will-change: transform; cursor: grabbing; box-shadow: 0 14px 32px #123c3130; }
             #openings .career-stack[data-drag-phase="snap"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { transition: transform .27s cubic-bezier(.22,1,.36,1), opacity .27s ease; }
             #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { opacity: 0; }
-            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"], #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] { z-index: 6; transform: translate3d(0,0,0); background: #f5f2eb; box-shadow: 0 5px 16px #123c3118; }
-            #openings .career-stack[data-drag-direction="next"] .recruitment__role[data-stack-offset="1"] > *, #openings .career-stack[data-drag-direction="previous"] .recruitment__role[data-stack-offset="3"] > * { opacity: 1; }
+            #openings .career-stack[data-drag-phase] .recruitment__role[data-stack-offset="1"] { z-index: 6; transform: translate3d(0,0,0); background: #f5f2eb; box-shadow: 0 5px 16px #123c3118; }
+            #openings .career-stack[data-drag-phase] .recruitment__role[data-stack-offset="1"] > * { opacity: 1; }
             #openings .career-stack[data-drag-phase="commit"] .recruitment__role { transition: none !important; }
             #openings .career-stack[data-drag-phase="commit"] .recruitment__role[data-active="true"] { transform: translate3d(0,0,0); opacity: 1; }
             @media(prefers-reduced-motion: reduce) {
@@ -591,12 +591,12 @@ export default function CareerPage() {
               }
             }}
           >
-            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => {
+            {CAREER_CARD_ORDER.map((title, index) => {
               const role = roles.find(item => item.title === title)
               const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
               const Icon = role.icon
               return (
-                <article className="recruitment__role" key={title} data-active={index === activeCard} data-stack-offset={(index - activeCard + 4) % 4} style={{ "--stack-offset": (index - activeCard + 4) % 4 }} onClick={() => { if (index !== activeCard && settleTimer.current === null) setActiveCard(index) }}>
+                <article className="recruitment__role" key={title} data-active={index === activeCard} data-stack-offset={(index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length} style={{ "--stack-offset": (index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length }} onClick={() => { if (index !== activeCard && settleTimer.current === null) startNextSlide() }}>
                   <img draggable={false} src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: '65% 52%', objectFit: 'cover', objectViewBox: 'inset(19% 7% 19% 22%)' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
