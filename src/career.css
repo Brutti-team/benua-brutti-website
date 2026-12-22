@@ -1923,35 +1923,57 @@
   }
 
   .career-page__footer {
-    min-height: 180px;
-    padding-left: 20px;
-    padding-right: 20px;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 19px 16px 17px;
+    gap: 15px;
+    text-align: left;
   }
 
   .career-page__footer-brand,
   .career-page__footer-meta {
+    display: grid;
     width: 100%;
-    justify-content: space-between;
+    min-width: 0;
+    align-items: center;
+    justify-content: stretch;
+    column-gap: 12px;
   }
 
   .career-page__footer-brand {
-    gap: 18px;
+    grid-template-columns: auto minmax(0,1fr);
   }
 
   .career-page__footer-logo {
-    width: 68px;
+    width: 65px;
   }
 
   .career-page__footer-brand p {
-    max-width: 190px;
+    max-width: none;
+    margin: 0;
     text-align: right;
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(255,255,255,.74);
   }
 
   .career-page__footer-meta {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px 18px;
+    grid-template-columns: minmax(0,1fr) auto;
+    color: rgba(255,255,255,.67);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .career-page__footer-home {
+    justify-self: end;
+    min-height: 36px;
+    padding: 0 12px !important;
+    white-space: nowrap;
+    font-size: 11px;
+    gap: 6px;
   }
 }
 
