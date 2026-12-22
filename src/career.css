@@ -6470,7 +6470,9 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   align-items: center; gap: 12px; padding: 14px 16px;
   margin-top: 12px; border: 1px solid #d5dfd2; border-radius: 14px;
   background: linear-gradient(110deg,#f8faf5,#e8eee5);
-  box-shadow: 0 4px 14px rgba(18,60,49,.045);
+  border-top-color: #fff;
+  box-shadow: 0 3px 6px rgba(18,60,49,.09), 0 9px 22px rgba(18,60,49,.13), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
 .career-page #openings .recruitment__general > .recruitment__icon {
   display: none;
@@ -6487,10 +6489,26 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   margin: 0; min-height: 40px; padding: 8px 14px; border-radius: 9px;
   background: #175747; color: #fff; font-size: 12px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  box-shadow: none; transition: background-color .18s ease;
+  box-shadow: 0 2px 0 #0e4034, 0 4px 9px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 @media (hover:hover) {
   .career-page #openings .recruitment__general .recruitment__button:hover { background: #103e30; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .career-page #openings .recruitment__general:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 9px rgba(18,60,49,.10), 0 13px 26px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+}
+.career-page #openings .recruitment__general .recruitment__button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0e4034, 0 2px 4px rgba(18,60,49,.12);
+}
+@media (prefers-reduced-motion:reduce) {
+  .career-page #openings .recruitment__general,
+  .career-page #openings .recruitment__general .recruitment__button { transition: none; }
+  .career-page #openings .recruitment__general .recruitment__button:active { transform: none; }
 }
 @media (max-width:640px) {
   .career-page #openings .recruitment__general {
