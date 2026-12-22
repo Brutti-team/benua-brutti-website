@@ -68,9 +68,16 @@ try {
       if(slug==='about'){
         const values=page.locator('.vm-values__toggle')
         assert.equal(await values.getAttribute('aria-expanded'),'false')
-        await values.click()
-        assert.equal(await values.getAttribute('aria-expanded'),'true')
-        await values.click()
+        if(width<=720){
+          assert.equal(await page.locator('#brutti-values-panel').isVisible(),false)
+          await values.click()
+          assert.equal(await values.getAttribute('aria-expanded'),'true')
+          assert.equal(await page.locator('#brutti-values-panel').isVisible(),true)
+          await values.click()
+        }else{
+          assert.equal(await values.isVisible(),false)
+          assert.equal(await page.locator('#brutti-values-panel').isVisible(),true)
+        }
       }
       if(slug==='what-we-build'){
         assert.equal(await page.locator('.wwb-service-media').count(),11)
