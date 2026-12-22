@@ -248,6 +248,19 @@ export default function CareerPage() {
     roleTriggerRef.current?.focus()
   }
   const reduceHeadlineMotion = useReducedMotion()
+  const stackRef = useRef(null)
+  const stackVisible = useInView(stackRef, { amount: 0.35 })
+  const [stackPaused, setStackPaused] = useState(false)
+  useEffect(() => {
+    if (!stackVisible || stackPaused || selectedRole || reduceHeadlineMotion) return
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) setActiveCard(current => (current + 1) % 4)
+      else setActiveCard(current => current)
+    }, 4000)
+    const resume = () => { if (!document.hidden) setActiveCard(current => (current + 1) % 4) }
+    document.addEventListener('visibilitychange', resume)
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', resume) }
+  }, [activeCard, stackVisible, stackPaused, selectedRole, reduceHeadlineMotion])
   // Keep every card and its content visible even before the viewport observer fires.
   const showcaseEase = [0.22, 1, 0.36, 1]
   const showcaseItem = {
@@ -437,7 +450,7 @@ export default function CareerPage() {
             #openings .career-stack-controls button:focus-visible { outline: 2px solid #175747; outline-offset: 3px; }
             @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; } }
           `}</style>
-          <div className="recruitment__roles career-stack" role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
+          <div ref={stackRef} className="recruitment__roles career-stack" onMouseEnter={() => setStackPaused(true)} onMouseLeave={() => setStackPaused(false)} onFocusCapture={() => setStackPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setStackPaused(false) }} role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
             {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => {
               const role = roles.find(item => item.title === title)
               const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
@@ -462,9 +475,8 @@ export default function CareerPage() {
               )
             })}
           </div>
-          <div className="career-stack-controls" aria-label="Choose career card">
+          <div className="career-stack-controls" aria-label="Choose career card" style={{ gap: 16 }}>
             <button type="button" aria-label="Previous role" onClick={() => moveCard(-1)}>←</button>
-            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}><span className="career-stack-indicator" aria-hidden="true" /></button>)}
             <button type="button" aria-label="Next role" onClick={() => moveCard(1)}>→</button>
           </div>
           <div className="recruitment__general">
