@@ -6659,3 +6659,37 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   .career-page .recruitment__path-showcase .recruitment__path-description-full { display: none; }
   .career-page .recruitment__path-showcase .recruitment__path-description-short { display: inline; }
 }
+
+/* Phone-only career cards: italic white copy, single-line titles and centred CTAs. */
+@media (max-width: 640px) {
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-copy > p,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__intern-copy > p {
+    font-style: italic !important;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-title-row { gap: 5px; }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row .recruitment__eyebrow,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row .recruitment__eyebrow,
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row #recruitment-career-path-title,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row #recruitment-intern-title {
+    font-size: clamp(11px, 3.65vw, 21px) !important;
+    line-height: 1.22 !important;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__path-title-row #recruitment-career-path-title,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__path-title-row #recruitment-intern-title {
+    font-style: italic !important;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button,
+  .career-page .recruitment__path-showcase .recruitment__path-grid #internship .recruitment__button {
+    justify-content: center;
+    text-align: center;
+    padding-inline: 24px;
+  }
+  .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button svg {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
