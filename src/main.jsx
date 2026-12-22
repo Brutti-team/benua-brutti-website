@@ -47,8 +47,14 @@ import './mobile-wwb-image-fit.css'
 import './nav-active-indicator.css'
 import './section-scroll.css'
 
+const landingViews = new Set(['home', 'about', 'what-we-build', 'catalogue', 'contact'])
+const loadLanding = () => import('./App.jsx')
 const pageLoaders = {
-  home: () => import('./App.jsx'),
+  home: loadLanding,
+  about: loadLanding,
+  'what-we-build': loadLanding,
+  catalogue: loadLanding,
+  contact: loadLanding,
   journey: () => import('./components/JourneyPage.jsx'),
   career: () => import('./components/CareerPage.jsx'),
   'impact-report': () => import('./components/ImpactReportPage.jsx'),
@@ -76,6 +82,8 @@ function getViewFromLocation() {
   if (path === '/journey') return 'journey'
   if (path === '/impact') return 'impact-report'
   if (path === '/career') return 'career'
+  const landingSection = path.slice(1)
+  if (landingViews.has(landingSection)) return landingSection
   if (window.location.hash === '#journey') return 'journey'
   return 'home'
 }
@@ -135,7 +143,7 @@ function BruttiSite({ initialView, initialPage }) {
   }, [])
 
   useEffect(() => {
-    if (view !== 'home') return
+    if (!landingViews.has(view)) return
     const selectors = [
       '.hero__content > .eyebrow',
       '.hero__content > h1',
@@ -175,7 +183,7 @@ function BruttiSite({ initialView, initialPage }) {
   }, [view])
 
   const Page = view === initialView ? initialPage : lazyPages[view]
-  return <Page />
+  return landingViews.has(view) ? <Page key={view} section={view} /> : <Page />
 }
 
 // Keep the actual prerendered page in the DOM while the current route's

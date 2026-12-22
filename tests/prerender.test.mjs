@@ -77,3 +77,55 @@ test('portfolio cards have near-display-size embedded previews and responsive de
     assert.equal(image.width, 360)
   }
 })
+
+
+const indexedLandingSections = [
+  ['about', /id="about" class="vision-mission section-pad"/, /Karya <em>anak bangsa\.<\/em>/, 'AboutPage'],
+  ['what-we-build', /id="what-we-build"/, /Built beyond <em>furniture\.<\/em>/, 'CollectionPage'],
+  ['catalogue', /id="catalogue-coming-soon"/, /View full catalog/, 'CollectionPage'],
+  ['contact', /id="contact" class="contact section-pad"/, /Chat with Brutti™ Sdn Bhd on WhatsApp/, 'ContactPage'],
+]
+
+test('indexed landing pages reuse the matching homepage section and shared navigation/footer', async () => {
+  const home = await readFile('dist/index.html', 'utf8')
+  for (const [slug, section, heading, schemaType] of indexedLandingSections) {
+    const html = await readFile('dist/' + slug + '/index.html', 'utf8')
+    const url = 'https://brutti.my/' + slug + '/'
+    assert.match(home, section)
+    assert.match(home, heading)
+    assert.match(html, section)
+    assert.match(html, heading)
+    assert.ok(html.includes('data-prerendered="' + slug + '"'))
+    assert.ok(html.includes('class="standalone-section"'))
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'))
+    assert.match(html, /class="nav(?:\s[^"]*)?"/)
+    assert.match(html, /class="footer"/)
+    assert.match(html, /href="\/faq\/"/)
+    assert.match(html, /rel="modulepreload"/)
+    assert.doesNotMatch(html, /class="sp-nav|class="sp-hero|BRUTTI_PRERENDER|id="home" class="hero"|being prepared/)
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]))
+    const graph = schemas.find(schema => Array.isArray(schema['@graph']))['@graph']
+    assert.ok(graph.some(node => node['@type'] === schemaType && node.url === url && node['@id'] === url + '#webpage'), slug)
+    assert.ok(!graph.some(node => node['@id'] === 'https://brutti.my/#webpage'), slug)
+    assert.ok(schemas.some(schema => schema['@type'] === 'BreadcrumbList' && schema.itemListElement.at(-1).item === url), slug)
+    for (const [otherSlug, otherSection] of indexedLandingSections) {
+      if (otherSlug !== slug) assert.doesNotMatch(html, otherSection)
+    }
+    for (const match of html.matchAll(/(?:href|src)="\/(assets\/[^"]+\.(?:js|css))"/g)) await access('dist/' + match[1])
+    for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(image, /\ssrc="[^"]+"/)
+      assert.doesNotMatch(image, /loading="lazy"/)
+      const source = image.match(/\ssrc="([^"]+)"/)[1].replaceAll('&amp;', '&')
+      if (source.startsWith('/assets/')) await access('dist' + decodeURIComponent(new URL(source, url).pathname))
+    }
+    assert.ok(gzipSync(html).length < (slug === 'what-we-build' ? 300_000 : 100_000), slug + ' initial HTML is too large')
+  }
+  const catalogue = await readFile('dist/catalogue/index.html', 'utf8')
+  assert.match(catalogue, /href="https:\/\/catalog\.brutti\.my"/)
+  assert.doesNotMatch(catalogue, /class="career-teaser|id="impact-report"/)
+  const contact = await readFile('dist/contact/index.html', 'utf8')
+  assert.match(contact, /https:\/\/wa\.me\/601136043432/)
+  assert.match(contact, /to=hi@brutti\.my/)
+  assert.match(contact, /to=hr@brutti\.my/)
+  assert.equal((contact.match(/class="location-card__map-link"/g) || []).length, 2)
+})

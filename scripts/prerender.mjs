@@ -8,6 +8,10 @@ import sharp from 'sharp'
 const temp = '.prerender-temp'
 const routes = {
   home: ['dist/index.html', 'src/App.jsx'],
+  about: ['dist/about/index.html', 'src/App.jsx'],
+  'what-we-build': ['dist/what-we-build/index.html', 'src/App.jsx'],
+  catalogue: ['dist/catalogue/index.html', 'src/App.jsx'],
+  contact: ['dist/contact/index.html', 'src/App.jsx'],
   career: ['dist/career/index.html', 'src/components/CareerPage.jsx'],
   journey: ['dist/journey/index.html', 'src/components/JourneyPage.jsx'],
   impact: ['dist/impact/index.html', 'src/components/ImpactReportPage.jsx'],

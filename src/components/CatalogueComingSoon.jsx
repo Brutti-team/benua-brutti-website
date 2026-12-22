@@ -326,7 +326,7 @@ function useCollectionReplay(ref, enterAt = 0.3, exitAt = 0.15) {
   return cycle === 0 ? '' : cycle % 2 === 1 ? ' collection-replay-a' : ' collection-replay-b'
 }
 
-export default function CatalogueComingSoon() {
+export default function CatalogueComingSoon({ includeTeasers = true }) {
   const titleRef = useRef(null)
   const previewRef = useRef(null)
   const titleReplay = useCollectionReplay(titleRef, 0.3, 0.15)
@@ -620,8 +620,10 @@ export default function CatalogueComingSoon() {
           @media(prefers-reduced-motion:reduce) { .brutti-preview-card,.brutti-preview-photo img,.brutti-preview-eye { transition:none; } .brutti-preview-card:hover,.brutti-preview-card:hover .brutti-preview-photo img { transform:none; } }
         `}</style>
       </section>
-      <ImpactReportTeaser />
-      <CareerTeaser />
+      {includeTeasers && <>
+        <ImpactReportTeaser />
+        <CareerTeaser />
+      </>}
     </>
   )
 }

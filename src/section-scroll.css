@@ -16,3 +16,9 @@ html body .nav {
   animation: none !important;
   opacity: 1 !important;
 }
+
+/* The dedicated indexed routes reuse the original homepage sections. Reserve
+   the existing pinned navigation height, exactly as the home hero does. */
+main.standalone-section { padding-top: var(--standalone-nav-height, 58px); }
+@media (max-width: 900px) { main.standalone-section { padding-top: var(--standalone-nav-height, 56px); } }
+@media (max-width: 620px) { main.standalone-section { padding-top: var(--standalone-nav-height, 54px); } }

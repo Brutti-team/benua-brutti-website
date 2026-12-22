@@ -93,6 +93,34 @@ function bruttiStructuredData() {
  */
 const appPages = [
   {
+    slug: "about",
+    title: "About Brutti | Brutti™ Sdn Bhd",
+    description: "Discover Brutti’s vision, mission and values as a Sabah-based custom furniture maker, creating functional pieces from recovered materials.",
+    name: "About Brutti",
+    schemaType: "AboutPage",
+  },
+  {
+    slug: "what-we-build",
+    title: "What We Build | Brutti™ Sdn Bhd",
+    description: "Explore Brutti’s furniture, signage, commercial builds, creative work and digital products in Kota Kinabalu, Sabah.",
+    name: "What We Build",
+    schemaType: "CollectionPage",
+  },
+  {
+    slug: "catalogue",
+    title: "Brutti Catalogue | Custom Furniture in Sabah",
+    description: "Explore Brutti’s live collection of thoughtfully crafted furniture, browse products and visit the full Brutti catalogue.",
+    name: "Catalogue",
+    schemaType: "CollectionPage",
+  },
+  {
+    slug: "contact",
+    title: "Contact Brutti | Brutti™ Sdn Bhd",
+    description: "Contact Brutti in Kota Kinabalu, Sabah, via WhatsApp or email, and find directions to our KKIP workshop and shared showroom.",
+    name: "Contact Brutti",
+    schemaType: "ContactPage",
+  },
+  {
     slug: 'journey',
     title: 'Our Journey | Brutti™ Sdn Bhd',
     description: 'Follow the story of Brutti™ Sdn Bhd, from a backyard DIY idea in Sabah to a team creating custom furniture and giving pallet wood a second life.',
@@ -143,6 +171,18 @@ function bruttiAppPageSeo() {
           `<meta name="twitter:title" content="${page.title}" />`)
         html = replace(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/i,
           `<meta name="twitter:description" content="${page.description}" />`)
+
+        // Reuse the site/organization graph but describe this actual page,
+        // not the homepage duplicated under a different canonical URL.
+        html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (tag, raw) => {
+          let data
+          try { data = JSON.parse(raw) } catch { return tag }
+          if (!Array.isArray(data['@graph'])) return tag
+          data['@graph'] = data['@graph'].map(node => node['@id'] === 'https://brutti.my/#webpage'
+            ? { ...node, '@type': page.schemaType || 'WebPage', '@id': url + '#webpage', url, name: page.title, description: page.description }
+            : node)
+          return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>'
+        })
 
         const breadcrumb = {
           '@context': 'https://schema.org',

@@ -32,21 +32,24 @@ const navItems = [
   { id: 'contact', label: 'contact', href: '/contact/' },
 ]
 
-function Navigation({ navigate }) {
+function Navigation({ navigate, section = 'home' }) {
   const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
+  const [activeSection, setActiveSection] = useState(section)
 
   useEffect(() => {
     const sections = navItems.map(({ id }) => ({ id, element: getLandingSection(id) }))
+    const standalone = section !== 'home' ? document.querySelector('main.standalone-section') : null
+    const navbar = standalone?.querySelector(':scope > .nav')
     let positions = []
     let marker = 0
     let bottom = 0
     let frame = 0
     let scrollFrame = 0
     let lastScrolled = false
-    let lastSection = 'home'
+    let lastSection = section
+    setActiveSection(section)
     let navigating = false
     let cancelScroll
 
@@ -59,7 +62,7 @@ function Navigation({ navigate }) {
         lastScrolled = nextScrolled
         setScrolled(nextScrolled)
       }
-      if (navigating) return
+      if (navigating || section !== 'home') return
       let current = 'home'
       for (const { id, top } of positions) {
         if (top <= y + marker) current = id
@@ -94,6 +97,10 @@ function Navigation({ navigate }) {
 
     const measure = () => {
       frame = 0
+      if (navbar) {
+        const height = Math.ceil(navbar.getBoundingClientRect().height) + 'px'
+        if (standalone.style.getPropertyValue('--standalone-nav-height') !== height) standalone.style.setProperty('--standalone-nav-height', height)
+      }
       const y = window.scrollY
       marker = Math.max(150, Math.min(window.innerHeight * 0.38, 320))
       bottom = document.documentElement.scrollHeight - window.innerHeight - 8
@@ -122,7 +129,7 @@ function Navigation({ navigate }) {
       window.cancelAnimationFrame(frame)
       window.cancelAnimationFrame(scrollFrame)
     }
-  }, [navigate])
+  }, [navigate, section])
 
   const openNavItem = (event, item) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -132,7 +139,7 @@ function Navigation({ navigate }) {
   return (
     <>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-        <button className="brand" onClick={() => navigate.current?.('home')} aria-label="Brutti™ Sdn Bhd home">
+        <button className="brand" onClick={() => { if (!navigate.current?.('home')) window.location.href = '/' }} aria-label="Brutti™ Sdn Bhd home">
           <img
             className="brutti-logo-img"
             src={asset('logo-brutti-white.png')}
@@ -148,7 +155,7 @@ function Navigation({ navigate }) {
               key={item.id}
               href={item.href}
               className={activeSection === item.id ? 'is-current' : undefined}
-              aria-current={activeSection === item.id ? (item.id === 'home' ? 'page' : 'location') : undefined}
+              aria-current={activeSection === item.id ? (section !== 'home' || item.id === 'home' ? 'page' : 'location') : undefined}
               onClick={(event) => openNavItem(event, item)}
             >
               {item.label}
@@ -189,7 +196,8 @@ function Navigation({ navigate }) {
   )
 }
 
-function App() {
+function App({ section = 'home' }) {
+  const isHome = section === 'home'
   const navigate = useRef(null)
   const [valuesOpen, setValuesOpen] = useState(false)
 
@@ -202,11 +210,12 @@ function App() {
     }, { rootMargin: '100px 0px' })
     document.querySelectorAll('.hero, .impact, .catalogue-coming').forEach(section => observer.observe(section))
     return () => observer.disconnect()
-  }, [])
+  }, [section])
 
   return (
-    <main>
-      <Navigation navigate={navigate} />
+    <main className={isHome ? undefined : 'standalone-section'}>
+      <Navigation navigate={navigate} section={section} />
+      {isHome && <>
       <section id="home" className="hero">
         <div className="hero__image-wrap">
           <img
@@ -304,11 +313,13 @@ function App() {
         </div>
       </section>
 
-      <div id="what-we-build">
-        <WhatWeBuild />
-      </div>
+      </>}
 
-      <section id="about" className="vision-mission section-pad">
+      {(isHome || section === 'what-we-build') && <div id="what-we-build">
+        <WhatWeBuild />
+      </div>}
+
+      {(isHome || section === 'about') && <section id="about" className="vision-mission section-pad">
         <div className="page-shell vm-shell">
           <Reveal className="vm-intro">
             <p className="eyebrow">About Brutti</p>
@@ -375,9 +386,9 @@ function App() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </section>}
 
-      <section id="our-journey" className="story section-pad">
+      {isHome && <section id="our-journey" className="story section-pad">
         <div className="page-shell story__grid">
           <div className="story__visual">
             <motion.div
@@ -430,19 +441,22 @@ function App() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </section>}
 
+      {(isHome || section === 'catalogue') && <>
       <section id="catalogue" className="catalogue catalogue--anchor-only" aria-hidden="true" />
 
       <div id="catalogue-coming-soon">
-        <CatalogueComingSoon />
+        <CatalogueComingSoon includeTeasers={isHome} />
       </div>
 
-      <div id="strategic-collaborators">
+      </>}
+
+      {isHome && <div id="strategic-collaborators">
         <Collaborators />
-      </div>
+      </div>}
 
-      <section id="contact" className="contact section-pad">
+      {(isHome || section === 'contact') && <section id="contact" className="contact section-pad">
         <div className="page-shell contact__head">
           <Reveal>
             <p className="eyebrow eyebrow--light">Come visit us</p>
@@ -523,7 +537,7 @@ function App() {
           />
           <div className="showroom__label"><MapPin size={18} /> OUR SHARED SHOWROOM</div>
         </div>
-      </section>
+      </section>}
 
       <footer className="footer">
         <div className="page-shell footer__grid">
@@ -604,7 +618,9 @@ function App() {
 
               <div className="footer__utility">
                 <a className="footer__faq" href="/faq/">FAQ</a>
-                <button type="button" className="footer__backtop" onClick={() => navigate.current?.('home')}>
+                <button type="button" className="footer__backtop" onClick={() => {
+                  if (!navigate.current?.('home')) window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+                }}>
                   Back to top <span aria-hidden="true">↑</span>
                 </button>
               </div>
