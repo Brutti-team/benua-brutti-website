@@ -239,6 +239,7 @@ export default function CareerPage() {
   const dragRef = useRef(null)
   const settleTimer = useRef(null)
   const hintPlayed = useRef(false)
+  const [hintVisit, setHintVisit] = useState(0)
   const suppressClick = useRef(false)
   const [gestureActive, setGestureActive] = useState(false)
   // This is a stack, not a two-way pager: swiping either way removes
@@ -270,6 +271,22 @@ export default function CareerPage() {
   const stackRef = useRef(null)
   const stackVisible = useInView(stackRef, { amount: 0.35 })
   const [stackPaused, setStackPaused] = useState(false)
+
+  // Replay the gesture cue whenever the user returns to the opportunities
+  // section, including a back/forward navigation restored from Safari's cache.
+  useEffect(() => {
+    if (!stackVisible) hintPlayed.current = false
+  }, [stackVisible])
+  useEffect(() => {
+    const restoreVisit = event => {
+      if (!event.persisted) return
+      hintPlayed.current = false
+      setHintVisit(visit => visit + 1)
+    }
+    window.addEventListener('pageshow', restoreVisit)
+    return () => window.removeEventListener('pageshow', restoreVisit)
+  }, [])
+
   useEffect(() => {
     if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion) return
     let timer
@@ -285,7 +302,7 @@ export default function CareerPage() {
     schedule()
     document.addEventListener('visibilitychange', schedule)
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', schedule) }
-  }, [activeCard, stackVisible, stackPaused, gestureActive, selectedRole, reduceHeadlineMotion])
+  }, [activeCard, stackVisible, stackPaused, gestureActive, selectedRole, reduceHeadlineMotion, hintVisit])
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
   const setCardDrag = (stack, dx) => {
@@ -320,7 +337,7 @@ export default function CareerPage() {
     stack.dataset.dragPhase = 'hint'
     setCardDrag(stack, 0)
     void stack.offsetWidth
-    // A small, one-time peek at the next card makes the swipe gesture discoverable.
+    // A small peek on each visit makes the swipe gesture discoverable.
     setCardDrag(stack, -Math.min(50, stack.clientWidth * .13))
     settleTimer.current = window.setTimeout(() => {
       stack.dataset.dragPhase = 'hint-return'
