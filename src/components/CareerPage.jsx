@@ -440,14 +440,14 @@ export default function CareerPage() {
               #openings .career-stack .recruitment__role-copy { padding: 14px 12px; }
               #openings .career-stack .recruitment__role-copy p { line-height: 1.45; }
             }
-            #openings .career-stack-controls { display: contents; }
+            #openings .career-stack { padding-inline: 0; }
             #openings .career-stack-controls button { position: absolute; top: calc(50% - 14px); transform: translateY(-50%); z-index: 10; display: grid; place-items: center; padding: 0; width: 36px; height: 36px; min-width: 36px; min-height: 36px; background: #f5f2eb; box-shadow: 0 2px 8px #123c311a; }
             #openings .career-stack-controls button:first-child { left: 0; }
             #openings .career-stack-controls button:last-child { right: 0; }
             #openings .career-stack-controls button:focus-visible { outline: 2px solid #175747; outline-offset: 3px; }
             #openings .career-stack .recruitment__role[data-active="true"] { animation: career-card-slide .55s cubic-bezier(.22,1,.36,1) both; }
             @keyframes career-card-slide { from { transform: translateX(18px) scale(.97); opacity: .65; } to { transform: translateX(0) scale(1); opacity: 1; } }
-            @media(max-width: 600px) { #openings .career-stack { padding-inline: 32px; } #openings .career-stack-controls button { width: 28px; height: 28px; min-width: 28px; min-height: 28px; } }
+            @media(max-width: 600px) { #openings .career-stack { padding: 0 0 19px; } #openings .career-stack .recruitment__role { transform: translateY(calc(var(--stack-offset) * 7px)) scale(calc(1 - var(--stack-offset) * .035)); } }
             @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; animation: none !important; } }
           `}</style>
           <div ref={stackRef} className="recruitment__roles career-stack" onPointerEnter={event => { if (event.pointerType === "mouse") setStackPaused(true) }} onPointerLeave={event => { if (event.pointerType === "mouse") setStackPaused(false) }} onFocusCapture={() => setStackPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setStackPaused(false) }} role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
@@ -474,10 +474,7 @@ export default function CareerPage() {
                 </article>
               )
             })}
-          <div className="career-stack-controls" aria-label="Choose career card">
-            <button type="button" aria-label="Previous role" onClick={() => moveCard(-1)}>←</button>
-            <button type="button" aria-label="Next role" onClick={() => moveCard(1)}>→</button>
-          </div>
+          
           </div>
           <div className="recruitment__general">
             <span className="recruitment__icon"><BriefcaseBusiness size={21} aria-hidden="true" /></span>
