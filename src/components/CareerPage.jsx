@@ -238,6 +238,7 @@ export default function CareerPage() {
   const [activeCard, setActiveCard] = useState(0)
   const dragRef = useRef(null)
   const settleTimer = useRef(null)
+  const hintPlayed = useRef(false)
   const suppressClick = useRef(false)
   const [gestureActive, setGestureActive] = useState(false)
   // This is a stack, not a two-way pager: swiping either way removes
@@ -271,14 +272,19 @@ export default function CareerPage() {
   const [stackPaused, setStackPaused] = useState(false)
   useEffect(() => {
     if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion) return
-    const timer = window.setTimeout(() => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) startNextSlide()
-    }, 4000)
-    const resume = () => {
-      if (!document.hidden && !dragRef.current && settleTimer.current === null) startNextSlide()
+    let timer
+    const schedule = () => {
+      window.clearTimeout(timer)
+      if (document.hidden) return
+      timer = window.setTimeout(() => {
+        if (document.hidden || dragRef.current || settleTimer.current !== null) return
+        if (!hintPlayed.current) startSwipeHint()
+        else startNextSlide()
+      }, hintPlayed.current ? 4000 : 550)
     }
-    document.addEventListener('visibilitychange', resume)
-    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', resume) }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', schedule) }
   }, [activeCard, stackVisible, stackPaused, gestureActive, selectedRole, reduceHeadlineMotion])
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
@@ -304,26 +310,62 @@ export default function CareerPage() {
       clearCardDrag(stack)
       settleTimer.current = null
       setGestureActive(false)
-    }, reduceHeadlineMotion ? 0 : 280)
+    }, reduceHeadlineMotion ? 0 : 340)
+  }
+  const startSwipeHint = () => {
+    const stack = stackRef.current
+    if (!stack || hintPlayed.current || reduceHeadlineMotion || dragRef.current || settleTimer.current !== null) return
+    hintPlayed.current = true
+    setGestureActive(true)
+    stack.dataset.dragPhase = 'hint'
+    setCardDrag(stack, 0)
+    void stack.offsetWidth
+    // A small, one-time peek at the next card makes the swipe gesture discoverable.
+    setCardDrag(stack, -Math.min(50, stack.clientWidth * .13))
+    settleTimer.current = window.setTimeout(() => {
+      stack.dataset.dragPhase = 'hint-return'
+      setCardDrag(stack, 0)
+      settleTimer.current = window.setTimeout(() => {
+        clearCardDrag(stack)
+        settleTimer.current = null
+        setGestureActive(false)
+      }, 340)
+    }, 440)
   }
   const startNextSlide = () => {
     const stack = stackRef.current
     if (!stack || dragRef.current || settleTimer.current !== null) return
+    hintPlayed.current = true
     setGestureActive(true)
-    stack.dataset.dragPhase = 'dragging'
+    if (reduceHeadlineMotion) {
+      settleStack(stack, true, -1)
+      return
+    }
+    // Reproduce a real swipe: first pull the card aside, then release it
+    // into the same exit transition used by a manual drag.
+    stack.dataset.dragPhase = 'auto-drag'
     setCardDrag(stack, 0)
-    // Establish the initial, fully drawn card before beginning its exit.
     void stack.offsetWidth
-    settleStack(stack, true, -1)
+    setCardDrag(stack, -Math.min(200, stack.clientWidth * .34))
+    settleTimer.current = window.setTimeout(() => settleStack(stack, true, -1), 400)
   }
   const onStackPointerDown = event => {
     if (!event.isPrimary || event.button !== 0) return
+    const stack = event.currentTarget
     if (settleTimer.current !== null) {
-      suppressClick.current = true
-      return
+      if (stack.dataset.dragPhase === 'hint' || stack.dataset.dragPhase === 'hint-return') {
+        window.clearTimeout(settleTimer.current)
+        settleTimer.current = null
+        clearCardDrag(stack)
+        setGestureActive(false)
+      } else {
+        suppressClick.current = true
+        return
+      }
     }
     suppressClick.current = false
     if (!event.target.closest('.recruitment__role[data-active="true"]')) return
+    hintPlayed.current = true
     dragRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dragging: false }
     setGestureActive(true)
   }
@@ -554,7 +596,9 @@ export default function CareerPage() {
             @media(max-width: 600px) { #openings .career-stack { padding: 0 0 19px; } #openings .career-stack .recruitment__role { transform: translateY(calc(var(--stack-offset) * 7px)) scale(calc(1 - var(--stack-offset) * .035)); } }
             #openings .career-stack .recruitment__role[data-active="true"] { cursor: grab; user-select: none; -webkit-user-select: none; transform: translate3d(0,0,0); opacity: 1; }
             #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { z-index: 7; transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-tilt, 0deg)); transform-origin: center; will-change: transform; cursor: grabbing; box-shadow: 0 14px 32px #123c3130; }
-            #openings .career-stack[data-drag-phase="snap"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { transition: transform .27s cubic-bezier(.22,1,.36,1), opacity .27s ease; }
+            #openings .career-stack[data-drag-phase="hint"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="auto-drag"] .recruitment__role[data-active="true"] { transition: transform .38s cubic-bezier(.25,.46,.45,.94); }
+            #openings .career-stack[data-drag-phase="hint-return"] .recruitment__role[data-active="true"], #openings .career-stack[data-drag-phase="snap"] .recruitment__role[data-active="true"] { transition: transform .32s cubic-bezier(.22,1,.36,1); }
+            #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .13s ease .19s; }
             #openings .career-stack[data-drag-phase="exit"] .recruitment__role[data-active="true"] { opacity: 0; }
             #openings .career-stack[data-drag-phase] .recruitment__role[data-stack-offset="1"] { z-index: 6; transform: translate3d(0,0,0); background: #f5f2eb; box-shadow: 0 5px 16px #123c3118; }
             #openings .career-stack[data-drag-phase] .recruitment__role[data-stack-offset="1"] > * { opacity: 1; }
