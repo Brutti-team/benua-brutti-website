@@ -427,6 +427,14 @@ export default function CareerPage() {
               #openings .career-stack .recruitment__role-copy { padding: 14px 12px; }
               #openings .career-stack .recruitment__role-copy p { line-height: 1.45; }
             }
+            #openings .career-stack-controls { gap: 5px; }
+            #openings .career-stack-controls button { display: grid; place-items: center; padding: 0; }
+            #openings .career-stack-controls button:nth-child(n+2):nth-child(-n+5) { border: 0; background: transparent; width: 28px; min-width: 28px; height: 36px; }
+            #openings .career-stack-indicator { display: block; width: 9px; height: 6px; border-radius: 999px; background: #17574755; transition: width .25s ease, background .25s ease; }
+            #openings .career-stack-controls button[aria-current="true"] .career-stack-indicator { width: 23px; background: #175747; }
+            #openings .career-stack-controls button:first-child { margin-right: 8px; }
+            #openings .career-stack-controls button:last-child { margin-left: 8px; }
+            #openings .career-stack-controls button:focus-visible { outline: 2px solid #175747; outline-offset: 3px; }
             @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; } }
           `}</style>
           <div className="recruitment__roles career-stack" role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
@@ -456,7 +464,7 @@ export default function CareerPage() {
           </div>
           <div className="career-stack-controls" aria-label="Choose career card">
             <button type="button" aria-label="Previous role" onClick={() => moveCard(-1)}>←</button>
-            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}>{index + 1}</button>)}
+            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}><span className="career-stack-indicator" aria-hidden="true" /></button>)}
             <button type="button" aria-label="Next role" onClick={() => moveCard(1)}>→</button>
           </div>
           <div className="recruitment__general">
