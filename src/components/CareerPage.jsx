@@ -416,6 +416,17 @@ export default function CareerPage() {
             #openings .career-stack-controls button { border: 1px solid #175747; color: #175747; background: transparent; border-radius: 999px; min-width: 38px; min-height: 38px; cursor: pointer; }
             #openings .career-stack-controls button[aria-current="true"] { background: #175747; color: white; }
             @media(max-width: 600px) { #openings .career-stack { padding: 8px 26px 25px 12px; } #openings .career-stack .recruitment__role { transform: translateX(calc(var(--stack-offset) * 8px)) translateY(calc(var(--stack-offset) * 8px)) scale(calc(1 - var(--stack-offset) * .045)); } }
+            #openings .career-stack .recruitment__role[data-active="false"] { background: #e4e9e0; box-shadow: 0 2px 6px #123c3110; }
+            #openings .career-stack .recruitment__role[data-active="false"] > * { opacity: 0; pointer-events: none; }
+            #openings .career-stack .recruitment__role[data-active="true"] { box-shadow: 0 5px 16px #123c3118; }
+            @media(max-width: 600px) {
+              #openings .career-stack { padding: 0 7px 30px; margin-top: 12px; }
+              #openings .career-stack .recruitment__role { transform: translateY(calc(var(--stack-offset) * 12px)) scale(calc(1 - var(--stack-offset) * .045)); border-radius: 16px; }
+              #openings .career-stack-controls { gap: 9px; margin: 8px auto 24px; }
+              #openings .career-stack-controls button { min-width: 34px; min-height: 34px; width: 34px; height: 34px; padding: 0; font-size: 13px; }
+              #openings .career-stack .recruitment__role-copy { padding: 14px 12px; }
+              #openings .career-stack .recruitment__role-copy p { line-height: 1.45; }
+            }
             @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; } }
           `}</style>
           <div className="recruitment__roles career-stack" role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
