@@ -409,13 +409,25 @@ export default function CareerPage() {
             <div><span className="recruitment__eyebrow">03 / Career opportunities</span><h2 id="recruitment-roles-title">Find your place <em>at Brutti.</em></h2></div>
           </header>
           <style>{`
-            #openings .career-stack { position: relative; display: grid; grid-template-columns: minmax(0,1fr); width: min(100%, 660px); margin: 24px auto 0; padding: 12px 38px 28px; isolation: isolate; touch-action: pan-y; }
-            #openings .career-stack .recruitment__role { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; position: relative; transform: translateX(calc(var(--stack-offset) * 12px)) translateY(calc(var(--stack-offset) * 9px)) scale(calc(1 - var(--stack-offset) * .055)); transform-origin: center bottom; z-index: calc(5 - var(--stack-offset)); transition: transform .42s cubic-bezier(.22,1,.36,1); box-shadow: 0 10px 28px #123c3126; overflow: hidden; background: #f5f2eb; }
-            #openings .career-stack .recruitment__role[data-active="false"] { cursor: pointer; }
-            #openings .career-stack-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 28px; }
-            #openings .career-stack-controls button { border: 1px solid #175747; color: #175747; background: transparent; border-radius: 999px; min-width: 38px; min-height: 38px; cursor: pointer; }
-            #openings .career-stack-controls button[aria-current="true"] { background: #175747; color: white; }
-            @media(max-width: 600px) { #openings .career-stack { padding: 8px 26px 25px 12px; } #openings .career-stack .recruitment__role { transform: translateX(calc(var(--stack-offset) * 8px)) translateY(calc(var(--stack-offset) * 8px)) scale(calc(1 - var(--stack-offset) * .045)); } }
+            #openings .career-stack { position: relative; display: grid; grid-template-columns: minmax(0,1fr); width: min(100%, 760px); margin: 20px auto 0; padding: 0 16px 30px; isolation: isolate; touch-action: pan-y; }
+            #openings .career-stack .recruitment__role { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; position: relative; transform: translateY(calc(var(--stack-offset) * 15px)) scale(calc(1 - var(--stack-offset) * .065)); transform-origin: center bottom; z-index: calc(5 - var(--stack-offset)); transition: transform .42s cubic-bezier(.22,1,.36,1); box-shadow: 0 5px 16px #123c3112; overflow: hidden; background: #f5f2eb; border-radius: 18px; }
+            #openings .career-stack .recruitment__role[data-active="false"] { cursor: pointer; background: #dce5dc; }
+            #openings .career-stack .recruitment__role[data-active="false"] > * { visibility: hidden; }
+            #openings .career-stack-controls { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 8px auto 26px; }
+            #openings .career-stack-controls button { border: 0; color: #175747; background: transparent; border-radius: 999px; width: 32px; height: 36px; min-width: 0; min-height: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+            #openings .career-stack-controls button:first-child, #openings .career-stack-controls button:last-child { border: 1px solid #17574755; width: 38px; height: 38px; margin: 0 8px; }
+            #openings .career-stack-controls button[aria-current="true"] { color: #175747; }
+            #openings .career-stack-controls button .career-dot { width: 7px; height: 7px; background: #17574755; border-radius: 99px; transition: width .25s; }
+            #openings .career-stack-controls button[aria-current="true"] .career-dot { width: 22px; background: #175747; }
+            @media(max-width: 600px) {
+              #openings .career-stack { padding: 0 3px 28px; margin-top: 16px; }
+              #openings .career-stack .recruitment__role { display: flex; flex-direction: column; gap: 0; height: auto; min-height: 0; }
+              #openings .career-stack .recruitment__role > img { width: 100%; height: 185px; min-height: 0; max-height: none; object-fit: cover; border-radius: 0; }
+              #openings .career-stack .recruitment__role-copy { padding: 16px 18px; width: 100%; box-sizing: border-box; }
+              #openings .career-stack .recruitment__role-copy h3 { margin: 7px 0; font-size: 23px; }
+              #openings .career-stack .recruitment__role-copy p { font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
+              #openings .career-stack .recruitment__role-detail-button { margin-top: 12px; }
+            }
             @media(prefers-reduced-motion: reduce) { #openings .career-stack .recruitment__role { transition: none; } }
           `}</style>
           <div className="recruitment__roles career-stack" role="region" aria-label="Career opportunities carousel" onTouchStart={event => { swipeStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { const start = swipeStart.current; swipeStart.current = null; if (!start) return; const dx = event.changedTouches[0].clientX - start.x; const dy = event.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1) }}>
@@ -445,7 +457,7 @@ export default function CareerPage() {
           </div>
           <div className="career-stack-controls" aria-label="Choose career card">
             <button type="button" aria-label="Previous role" onClick={() => moveCard(-1)}>←</button>
-            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}>{index + 1}</button>)}
+            {['Artisan', 'Machinist', 'Operator', 'Internship Programme'].map((title, index) => <button type="button" key={title} aria-label={title} aria-current={index === activeCard ? 'true' : undefined} onClick={() => setActiveCard(index)}><span className="career-dot" aria-hidden="true" /></button>)}
             <button type="button" aria-label="Next role" onClick={() => moveCard(1)}>→</button>
           </div>
           <div className="recruitment__general">
