@@ -6652,3 +6652,10 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
   }
   .career-page .recruitment__path-showcase .recruitment__path-grid .recruitment__button svg { flex: 0 0 14px; width: 14px; height: 14px; }
 }
+
+/* Keep the full career path description on desktop and concise copy on phones. */
+.career-page .recruitment__path-showcase .recruitment__path-description-short { display: none; }
+@media (max-width: 640px) {
+  .career-page .recruitment__path-showcase .recruitment__path-description-full { display: none; }
+  .career-page .recruitment__path-showcase .recruitment__path-description-short { display: inline; }
+}

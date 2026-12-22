@@ -373,7 +373,10 @@ export default function CareerPage() {
                   <h2 id="recruitment-career-path-title">Career Opportunities</h2>
                 </motion.div>
                 <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Build your career <em>with Brutti.</em></motion.div>
-                <motion.p variants={showcaseItem}>Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</motion.p>
+                <motion.p variants={showcaseItem}>
+                  <span className="recruitment__path-description-full">Explore hands-on opportunities in craftsmanship, machining and workshop operations. Find a role that matches your skills and interests.</span>
+                  <span className="recruitment__path-description-short">Explore hands-on roles in craftsmanship, machining and workshop operations.</span>
+                </motion.p>
                 <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href="#openings">Explore opportunities <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
@@ -388,7 +391,10 @@ export default function CareerPage() {
                   <h2 id="recruitment-intern-title">Internship Programme</h2>
                 </motion.div>
                 <motion.div className="recruitment__path-subtitle" variants={showcaseItem}>Learn by doing. <em>Grow through experience.</em></motion.div>
-                <motion.p variants={showcaseItem}>Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</motion.p>
+                <motion.p variants={showcaseItem}>
+                  <span className="recruitment__path-description-full">Put your learning into practice through real projects, workshop operations and cross-team collaboration, depending on project availability.</span>
+                  <span className="recruitment__path-description-short">Learn through available workshop projects and team collaboration.</span>
+                </motion.p>
                 <motion.a className="recruitment__button recruitment__button--cream" variants={showcaseButton} href={careerEmailHref('Career Application - Internship')} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">Apply for internship <ArrowUpRight size={16} aria-hidden="true" /></motion.a>
               </div>
             </motion.section>
