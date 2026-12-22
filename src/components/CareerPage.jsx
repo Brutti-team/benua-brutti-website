@@ -242,6 +242,7 @@ export default function CareerPage() {
   const moveCard = direction => setActiveCard(current => (current + direction + 4) % 4)
   const roleDialogRef = useRef(null)
   const roleTriggerRef = useRef(null)
+  const rolePointerActivation = useRef(false)
   useEffect(() => {
     const dialog = roleDialogRef.current
     if (selectedRole && dialog && !dialog.open) dialog.showModal()
@@ -249,7 +250,17 @@ export default function CareerPage() {
   const closeRoleDetails = () => roleDialogRef.current?.close()
   const onRoleDialogClose = () => {
     setSelectedRole(null)
-    roleTriggerRef.current?.focus()
+    const trigger = roleTriggerRef.current
+    if (rolePointerActivation.current) {
+      // Safari can restore keyboard-style focus after dismissing a dialog.
+      // Clear pointer focus, while retaining normal keyboard focus restoration.
+      trigger?.blur()
+      setStackPaused(false)
+    } else {
+      trigger?.focus({ preventScroll: true })
+    }
+    trigger?.removeAttribute('data-pointer-activation')
+    rolePointerActivation.current = false
   }
   const reduceHeadlineMotion = useReducedMotion()
   const stackRef = useRef(null)
@@ -538,6 +549,8 @@ export default function CareerPage() {
             #openings .career-stack-controls button:last-child { right: 0; }
             #openings .career-stack-controls button:focus-visible { outline: 2px solid #175747; outline-offset: 3px; }
             #openings .career-stack .recruitment__role > img { -webkit-user-drag: none; }
+            #openings .career-stack .recruitment__role-detail-button { -webkit-tap-highlight-color: transparent; }
+            #openings .career-stack .recruitment__role-detail-button[data-pointer-activation="true"]:focus { outline: none; }
             @media(max-width: 600px) { #openings .career-stack { padding: 0 0 19px; } #openings .career-stack .recruitment__role { transform: translateY(calc(var(--stack-offset) * 7px)) scale(calc(1 - var(--stack-offset) * .035)); } }
             #openings .career-stack .recruitment__role[data-active="true"] { cursor: grab; user-select: none; -webkit-user-select: none; transform: translate3d(0,0,0); opacity: 1; }
             #openings .career-stack[data-drag-phase] .recruitment__role[data-active="true"] { z-index: 7; transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-tilt, 0deg)); transform-origin: center; will-change: transform; cursor: grabbing; box-shadow: 0 14px 32px #123c3130; }
@@ -595,6 +608,9 @@ export default function CareerPage() {
                     <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" tabIndex={index === activeCard ? 0 : -1} onClick={event => {
                       if (index !== activeCard) return
                       roleTriggerRef.current = event.currentTarget
+                      rolePointerActivation.current = event.detail !== 0
+                      if (rolePointerActivation.current) event.currentTarget.setAttribute('data-pointer-activation', 'true')
+                      else event.currentTarget.removeAttribute('data-pointer-activation')
                       setSelectedRole({ ...role, ...roleDetails[title] })
                     }} aria-label={`View job details for ${title}`}>View job details <ArrowUpRight size={15} aria-hidden="true" /></button>
                   </div>
@@ -608,7 +624,12 @@ export default function CareerPage() {
             <div><h3>Don't see your role?</h3><p>Send a general application for future opportunities.</p></div>
             <a className="recruitment__button" href={careerEmailHref('Career Application - General Application')} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer">General application <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
-          <dialog ref={roleDialogRef} className="recruitment__role-dialog" aria-labelledby="recruitment-role-dialog-title" onClose={onRoleDialogClose} onClick={event => {
+          <dialog ref={roleDialogRef} className="recruitment__role-dialog" aria-labelledby="recruitment-role-dialog-title" onClose={onRoleDialogClose} onKeyDownCapture={event => {
+            if (event.key === 'Tab' || event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+              rolePointerActivation.current = false
+              roleTriggerRef.current?.removeAttribute('data-pointer-activation')
+            }
+          }} onClick={event => {
             if (event.target === event.currentTarget) closeRoleDetails()
           }}>
             {selectedRole && (
