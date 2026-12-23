@@ -219,7 +219,7 @@ jobs:
         run: npm run build
 
       - name: Verify prerendered page routes
-        run: node --test tests/prerender.test.mjs tests/section-scroll.test.mjs
+        run: node --test tests/prerender.test.mjs tests/section-scroll.test.mjs tests/aeo-content.test.mjs
 
       # Brutti Catalog is a separate, reviewed GitHub repository. Assemble
       # only its static /admin/, /catalog/, and /catalog-assets/ paths.

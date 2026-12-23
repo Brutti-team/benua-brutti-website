@@ -58,7 +58,7 @@ function ServiceCard({ item, index, onOpen, active }) {
           src={import.meta.env.DEV ? item.image : workThumbnail(item.image, 360)}
           width={1414}
           height={2000}
-          alt={`Brutti™ Sdn Bhd ${item.title}`}
+          alt={`Brutti™ Sdn Bhd — ${item.title} project portfolio in Sabah`}
           loading="eager"
           decoding="async"
           fetchPriority="auto"
@@ -185,7 +185,7 @@ function GalleryLightbox({ index, onClose, onChange }) {
             <motion.img
               key={item.title}
               src={item.image}
-              alt={`Brutti™ Sdn Bhd ${item.title}`}
+              alt={`Brutti™ Sdn Bhd — ${item.title} project portfolio in Sabah`}
               loading="eager"
               decoding="async"
               fetchPriority="high"
@@ -374,7 +374,7 @@ export default function WhatWeBuild() {
             <h2 id="what-we-build-title">Built beyond <em>furniture.</em></h2>
           </div>
           <p className="wwb-intro">
-            From furniture and signage to commercial builds and digital products, Brutti™ Sdn Bhd turns practical ideas into things people can use.
+            From furniture and signage to commercial builds and digital products, Brutti™ Sdn Bhd turns practical ideas into things people can use. <a href="/projects/" style={{color:"inherit",textDecoration:"underline"}}>Explore project examples.</a>
           </p>
         </div>
 

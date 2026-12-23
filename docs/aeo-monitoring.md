@@ -1,0 +1,8 @@
+# Brutti AEO maintenance
+- Source of truth: published Supabase Catalog records. Do not invent descriptions, prices, dimensions, testimonials, client names, or stock status.
+- Search Console: submit https://brutti.my/sitemap.xml and https://catalog.brutti.my/sitemap.xml to their verified Google property. Inspect representative home, category, product, FAQ and project URLs after deployment; actual indexing and citations are not guaranteed.
+- Cloudflare: verify Google's normal fetch and OpenAI's OAI-SearchBot can request public product pages with HTTP 200; if a WAF challenge occurs, review the specific rule and verified bot/IP evidence. Do not broadly disable WAF, exempt the admin domain, or change Supabase RLS. Crawl settings allow public content; indexing admin remains forbidden.
+- GA4: use the existing consent-based Catalog property, acquisition/referrals and the event-scoped ai_referral custom dimension (register it in GA4). Interpret only observed referrals and consented traffic; AI mentions without clicks are not measurable by GA4.
+- Monthly manual visibility sampling: repeat prompts for custom furniture in Sabah, bunk beds, kitchen counters, kiosks and furniture made using recovered pallet wood; record date, tool, prompt, cited source URL and factual errors. Use the same prompt set each time and do not treat samples as ranking guarantees.
+- Published project examples reflect the existing portfolio and public FAQ. Add detailed client/project case studies only after receiving approved facts and imagery.
+- Product descriptions: review blank or very short fields with the product owner. No placeholder claims or auto-generated descriptions have been inserted.

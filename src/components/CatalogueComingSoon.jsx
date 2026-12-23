@@ -147,7 +147,7 @@ function QuickView({ product, category, onClose }) {
         <div className="brutti-quick-info">
           <button type="button" autoFocus className="brutti-quick-close" aria-label="Close quick view" onClick={onClose}><X size={20} /></button>
           <span className="brutti-quick-kicker">Quick view</span>
-          <span className="brutti-quick-category">{category}</span>
+          <a className="brutti-quick-category" href={catalogUrl + "/category/" + encodeURIComponent(product.category_id)} style={{textDecoration:"inherit"}}>{category}</a>
           <h2 id="brutti-quick-view-title">{product.name}</h2>
           <span className="brutti-preview-availability" data-availability={product.availability}>{availabilityLabels[product.availability] || ''}</span>
           {description && <p className="brutti-quick-description">{description}</p>}

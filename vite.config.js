@@ -12,6 +12,8 @@ const sitePages = [
   ['Career', '/career/'],
   ['Catalogue', '/catalogue/'],
   ['Contact', '/contact/'],
+  ['Project portfolio', '/projects/'],
+  ['FAQ', '/faq/'],
 ]
 
 function bruttiStructuredData() {

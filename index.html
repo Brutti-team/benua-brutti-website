@@ -71,7 +71,7 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": ["Organization", "LocalBusiness"],
             "@id": "https://brutti.my/#organization",
             "name": "Brutti™ Sdn Bhd",
             "alternateName": ["Brutti", "Brutti™"],
@@ -90,6 +90,11 @@
               "addressRegion": "Sabah",
               "postalCode": "88450",
               "addressCountry": "MY"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Brutti Catalog",
+              "url": "https://catalog.brutti.my/"
             },
             "sameAs": [
               "https://www.instagram.com/brutti.my",
@@ -126,7 +131,10 @@
               "https://brutti.my/impact/",
               "https://brutti.my/career/",
               "https://brutti.my/catalogue/",
-              "https://brutti.my/contact/"
+              "https://brutti.my/contact/",
+              "https://brutti.my/faq/",
+              "https://brutti.my/projects/",
+              "https://catalog.brutti.my/"
             ]
           },
           {
