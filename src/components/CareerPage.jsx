@@ -773,7 +773,7 @@ export default function CareerPage() {
                   <section><h3>Role overview</h3><p>{selectedRole.description}</p></section>
                   <section><h3>{selectedRole.type === 'Internship' ? 'Learning opportunities' : 'Areas of work'}</h3><ul>{selectedRole.focus.map(item => <li key={item}>{item}</li>)}</ul></section>
                   <section><h3>What to include in your application</h3><p>{selectedRole.skills} Attach your CV or portfolio if relevant.</p></section>
-                  <p className="recruitment__role-dialog-note">Contact HR to confirm current vacancies, requirements and employment or placement details.</p>
+                  <p className="recruitment__role-dialog-note">Contact HR to confirm current vacancies, requirements and employment or placement details. <a href={'/career/roles/' + (selectedRole.title === 'Internship Programme' ? 'internship' : selectedRole.title.toLowerCase()) + '/'} style={{color:"inherit",textDecoration:"underline"}}>Read full role information.</a></p>
                 </div>
                 <footer className="recruitment__role-dialog-footer">
                   <a className="recruitment__button" href={roleEmailHref(selectedRole.title)} onClick={openCareerEmail} target="_blank" rel="noopener noreferrer"><Mail size={17} aria-hidden="true" />Apply / enquire by email <ArrowUpRight size={15} aria-hidden="true" /></a>

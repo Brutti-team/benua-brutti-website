@@ -374,7 +374,7 @@ export default function WhatWeBuild() {
             <h2 id="what-we-build-title">Built beyond <em>furniture.</em></h2>
           </div>
           <p className="wwb-intro">
-            From furniture and signage to commercial builds and digital products, Brutti™ Sdn Bhd turns practical ideas into things people can use. <a href="/projects/" style={{color:"inherit",textDecoration:"underline"}}>Explore project examples.</a>
+            From furniture and signage to commercial builds and digital products, Brutti™ Sdn Bhd turns practical ideas into things people can use. <a href="/projects/" style={{color:"inherit",textDecoration:"underline"}}>Explore project examples.</a> <a href="/guides/" style={{color:"inherit",textDecoration:"underline"}}>Furniture guides.</a>
           </p>
         </div>
 

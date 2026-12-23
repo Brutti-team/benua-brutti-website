@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://brutti.my/what-we-build/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://brutti.my/career/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -54,6 +54,38 @@
   </url>
   <url>
     <loc>https://brutti.my/projects/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/guides/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/custom-furniture-sabah/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/workshop/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/career/roles/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/career/roles/artisan/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/career/roles/machinist/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/career/roles/operator/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://brutti.my/career/roles/internship/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,22 @@
+/* Shared responsive layout for the existing Brutti static-page family. */
+.aeo-main{padding:clamp(30px,5vw,74px) 0 60px}
+.aeo-main .aeo-crumb{font-size:13px;color:var(--sp-muted);margin-bottom:24px}
+.aeo-main a:not(.aeo-button){text-decoration:underline;text-underline-offset:3px;color:var(--sp-green)}
+.aeo-main h1{font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.07;margin:0 0 18px;color:var(--sp-green-deep)}
+.aeo-main h2{font-weight:500;letter-spacing:-.025em;color:var(--sp-green);font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 12px}
+.aeo-main h3{color:var(--sp-green);font-size:19px;margin:0 0 9px}
+.aeo-main p,.aeo-main li,.aeo-main address{font-size:16px;line-height:1.72;color:#48584f}
+.aeo-main .aeo-lead{font-size:clamp(16px,2vw,19px);max-width:790px;margin:0 0 30px}
+.aeo-main section{margin:0 0 32px;scroll-margin-top:100px}
+.aeo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:18px;margin:25px 0}
+.aeo-card{background:#fff;border:1px solid #dce3dc;border-radius:14px;padding:24px;min-width:0}
+.aeo-card p:last-child{margin-bottom:0}
+.aeo-card img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#f1ede4;border-radius:9px;margin:0 0 18px}
+.aeo-jump{display:flex;flex-wrap:wrap;gap:12px 20px;margin:22px 0 36px}
+.aeo-text{max-width:850px;border-top:1px solid var(--sp-line);padding-top:26px}
+.aeo-main ul,.aeo-main ol{padding-left:22px}
+.aeo-button{display:inline-flex;align-items:center;padding:13px 20px;margin:10px 8px 8px 0;border-radius:8px;background:var(--sp-green);color:white!important;font-weight:600;font-size:14px}
+.aeo-video{width:min(100%,850px);display:block;aspect-ratio:16/9;background:#153f32;border-radius:13px;object-fit:contain}
+.aeo-note{padding:16px 20px;background:#edf1ea;border-radius:10px;border:1px solid #dce3dc}
+.aeo-main address{font-style:normal}
+@media(max-width:600px){.aeo-main{padding-top:28px}.aeo-card{padding:18px}.aeo-main p,.aeo-main li,.aeo-main address{font-size:15px}.aeo-grid{gap:12px}.aeo-main section{margin-bottom:27px}}

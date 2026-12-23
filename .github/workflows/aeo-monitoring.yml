@@ -1,0 +1,66 @@
+name: Brutti AEO monitoring
+on:
+  workflow_run:
+    workflows: ["Deploy Benua Brutti website"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "20 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      submit_indexnow:
+        description: "Submit the previously approved changed URLs after live verification"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Audit live public pages
+        run: node scripts/aeo-audit.mjs
+      - name: Save visibility dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: brutti-aeo-dashboard
+          path: aeo-report/
+          retention-days: 30
+  indexnow:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.submit_indexnow)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check whether this release approves a changed URL batch
+        id: batch
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] || git diff --name-only HEAD^ HEAD | grep -Fxq content/indexnow-release.json; then
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Submit verified changed public URLs only
+        if: steps.batch.outputs.send == 'true'
+        run: node scripts/indexnow.mjs --submit
+      - name: Store IndexNow submission status
+        if: steps.batch.outputs.send == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: brutti-indexnow-result
+          path: aeo-indexnow/result.json
+          retention-days: 30
