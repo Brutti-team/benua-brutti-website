@@ -6486,59 +6486,91 @@ body:has(.recruitment__role-dialog[open]) { overflow: hidden; }
 }
 
 
-/* Careers — compact general application callout */
-.career-page #openings .recruitment__general {
-  display: grid; grid-template-columns: minmax(0,1fr) auto;
-  align-items: center; gap: 12px; padding: 14px 16px;
-  margin-top: 12px; border: 1px solid #d5dfd2; border-radius: 14px;
-  background: linear-gradient(110deg,#f8faf5,#e8eee5);
-  border-top-color: #fff;
-  box-shadow: 0 3px 6px rgba(18,60,49,.09), 0 9px 22px rgba(18,60,49,.13), inset 0 1px 0 rgba(255,255,255,.9);
-  transition: transform .22s ease, box-shadow .22s ease;
-}
-.career-page #openings .recruitment__general > .recruitment__icon {
-  display: none;
-}
-.career-page #openings .recruitment__general h3 {
-  font-family: 'DM Sans',system-ui,sans-serif !important;
-  font-size: 17px !important; font-weight: 650; letter-spacing: -.035em;
-  line-height: 1.25; margin: 0; color: #123c31;
-}
-.career-page #openings .recruitment__general p {
-  font-size: 12px; line-height: 1.45; margin: 3px 0 0; color: #58665d;
-}
-.career-page #openings .recruitment__general .recruitment__button {
-  margin: 0; min-height: 40px; padding: 8px 14px; border-radius: 9px;
-  background: #175747; color: #fff; font-size: 12px;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  box-shadow: 0 2px 0 #0e4034, 0 4px 9px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.12);
-  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
-}
-@media (hover:hover) {
-  .career-page #openings .recruitment__general .recruitment__button:hover { background: #103e30; }
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .career-page #openings .recruitment__general:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 9px rgba(18,60,49,.10), 0 13px 26px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.9);
-  }
-}
-.career-page #openings .recruitment__general .recruitment__button:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 #0e4034, 0 2px 4px rgba(18,60,49,.12);
-}
-@media (prefers-reduced-motion:reduce) {
-  .career-page #openings .recruitment__general,
-  .career-page #openings .recruitment__general .recruitment__button { transition: none; }
-  .career-page #openings .recruitment__general .recruitment__button:active { transform: none; }
-}
-@media (max-width:640px) {
+/* Careers — restore the pre-carousel desktop callout; keep the current compact phone treatment. */
+@media (min-width:768px) {
   .career-page #openings .recruitment__general {
-    grid-template-columns: minmax(0,1fr); gap: 9px; padding: 11px 13px;
+    display: grid; grid-template-columns: 48px minmax(0,1fr) auto;
+    align-items: center; gap: 16px; padding: 20px 24px;
+    margin-top: 20px; border: 1px solid #d5dfd2; border-radius: 16px;
+    background: linear-gradient(110deg,#f8faf5,#e8eee5);
+    box-shadow: 0 4px 14px rgba(18,60,49,.045);
   }
-  .career-page #openings .recruitment__general h3 { font-size: 16px !important; }
-  .career-page #openings .recruitment__general p { font-size: 12px; }
-  .career-page #openings .recruitment__general .recruitment__button { grid-column: 1 / -1; width: 100%; box-sizing: border-box; }
+  .career-page #openings .recruitment__general > .recruitment__icon {
+    width: 48px; height: 48px; display: grid; place-items: center;
+    border-radius: 12px; background: #dce9dd; color: #175747; flex-shrink: 0;
+  }
+  .career-page #openings .recruitment__general h3 {
+    font-family: 'DM Sans',system-ui,sans-serif !important;
+    font-size: 20px !important; font-weight: 650; letter-spacing: -.035em;
+    line-height: 1.25; margin: 0; color: #123c31;
+  }
+  .career-page #openings .recruitment__general p {
+    font-size: 13px; line-height: 1.5; margin: 5px 0 0; color: #58665d;
+  }
+  .career-page #openings .recruitment__general .recruitment__button {
+    margin: 0; min-height: 44px; padding: 11px 18px; border-radius: 10px;
+    background: #175747; color: #fff; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    box-shadow: none; transition: background-color .18s ease;
+  }
+  @media (hover:hover) {
+    .career-page #openings .recruitment__general .recruitment__button:hover { background: #103e30; }
+  }
+}
+@media (max-width:767px) {
+  .career-page #openings .recruitment__general {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    align-items: center; gap: 12px; padding: 14px 16px;
+    margin-top: 12px; border: 1px solid #d5dfd2; border-radius: 14px;
+    background: linear-gradient(110deg,#f8faf5,#e8eee5);
+    border-top-color: #fff;
+    box-shadow: 0 3px 6px rgba(18,60,49,.09), 0 9px 22px rgba(18,60,49,.13), inset 0 1px 0 rgba(255,255,255,.9);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .career-page #openings .recruitment__general > .recruitment__icon {
+    display: none;
+  }
+  .career-page #openings .recruitment__general h3 {
+    font-family: 'DM Sans',system-ui,sans-serif !important;
+    font-size: 17px !important; font-weight: 650; letter-spacing: -.035em;
+    line-height: 1.25; margin: 0; color: #123c31;
+  }
+  .career-page #openings .recruitment__general p {
+    font-size: 12px; line-height: 1.45; margin: 3px 0 0; color: #58665d;
+  }
+  .career-page #openings .recruitment__general .recruitment__button {
+    margin: 0; min-height: 40px; padding: 8px 14px; border-radius: 9px;
+    background: #175747; color: #fff; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 2px 0 #0e4034, 0 4px 9px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.12);
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  @media (hover:hover) {
+    .career-page #openings .recruitment__general .recruitment__button:hover { background: #103e30; }
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .career-page #openings .recruitment__general:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 9px rgba(18,60,49,.10), 0 13px 26px rgba(18,60,49,.15), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+  }
+  .career-page #openings .recruitment__general .recruitment__button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #0e4034, 0 2px 4px rgba(18,60,49,.12);
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .career-page #openings .recruitment__general,
+    .career-page #openings .recruitment__general .recruitment__button { transition: none; }
+    .career-page #openings .recruitment__general .recruitment__button:active { transform: none; }
+  }
+  @media (max-width:640px) {
+    .career-page #openings .recruitment__general {
+      grid-template-columns: minmax(0,1fr); gap: 9px; padding: 11px 13px;
+    }
+    .career-page #openings .recruitment__general h3 { font-size: 16px !important; }
+    .career-page #openings .recruitment__general p { font-size: 12px; }
+    .career-page #openings .recruitment__general .recruitment__button { grid-column: 1 / -1; width: 100%; box-sizing: border-box; }
+  }
 }
 
 

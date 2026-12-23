@@ -5,6 +5,7 @@ import { Pause, Play, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Cog, Graduatio
 import '../career.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`
+const MOBILE_CAREER_QUERY = '(max-width: 767px)'
 const CAREER_CARD_ORDER = ['Artisan', 'Machinist', 'Operator', 'Internship Programme']
 
 const roles = [
@@ -235,6 +236,7 @@ function CareerWeldingFilm() {
 
 export default function CareerPage() {
   const [selectedRole, setSelectedRole] = useState(null)
+  const [mobileStack, setMobileStack] = useState(() => typeof window !== 'undefined' && window.matchMedia(MOBILE_CAREER_QUERY).matches)
   const [activeCard, setActiveCard] = useState(0)
   const dragRef = useRef(null)
   const settleTimer = useRef(null)
@@ -273,11 +275,35 @@ export default function CareerPage() {
   const [stackPaused, setStackPaused] = useState(false)
   const [stackHovered, setStackHovered] = useState(false)
 
+  // Keep the original desktop grid and enable stack gestures only on phones.
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_CAREER_QUERY)
+    const update = () => {
+      if (!query.matches) {
+        window.clearTimeout(settleTimer.current)
+        settleTimer.current = null
+        if (stackRef.current) clearCardDrag(stackRef.current)
+        dragRef.current = null
+        suppressClick.current = false
+        hintPlayed.current = false
+        setStackVisible(false)
+        setStackPaused(false)
+        setStackHovered(false)
+        setGestureActive(false)
+        setActiveCard(0)
+      }
+      setMobileStack(query.matches)
+    }
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
   // Observe the carousel in the reading area of the viewport, not just
   // whether any edge is visible. Re-arm on exit in either scroll direction.
   useEffect(() => {
     const stack = stackRef.current
-    if (!stack) return
+    if (!mobileStack || !stack) return
     let observer
     let inside = false
     const observe = () => {
@@ -310,8 +336,9 @@ export default function CareerPage() {
       observer?.disconnect()
       window.removeEventListener('resize', observe)
     }
-  }, [])
+  }, [mobileStack])
   useEffect(() => {
+    if (!mobileStack) return
     const restoreVisit = event => {
       if (!event.persisted) return
       hintPlayed.current = false
@@ -319,10 +346,10 @@ export default function CareerPage() {
     }
     window.addEventListener('pageshow', restoreVisit)
     return () => window.removeEventListener('pageshow', restoreVisit)
-  }, [])
+  }, [mobileStack])
 
   useEffect(() => {
-    if (!stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion || (stackHovered && hintPlayed.current)) return
+    if (!mobileStack || !stackVisible || stackPaused || gestureActive || selectedRole || reduceHeadlineMotion || (stackHovered && hintPlayed.current)) return
     let timer
     const schedule = () => {
       window.clearTimeout(timer)
@@ -336,7 +363,7 @@ export default function CareerPage() {
     schedule()
     document.addEventListener('visibilitychange', schedule)
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', schedule) }
-  }, [activeCard, stackVisible, stackPaused, stackHovered, gestureActive, selectedRole, reduceHeadlineMotion, hintVisit])
+  }, [mobileStack, activeCard, stackVisible, stackPaused, stackHovered, gestureActive, selectedRole, reduceHeadlineMotion, hintVisit])
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
   const setCardDrag = (stack, dx) => {
@@ -661,37 +688,39 @@ export default function CareerPage() {
             }
           `}</style>
           <div
-            ref={stackRef}
-            className="recruitment__roles career-stack"
-            onPointerEnter={event => { if (event.pointerType === "mouse") setStackHovered(true) }}
-            onPointerLeave={event => {
-              if (event.pointerType !== "mouse") return
-              setStackHovered(false)
-              if (dragRef.current && !dragRef.current.dragging) finishStackDrag(event, true)
-            }}
-            onFocusCapture={() => setStackPaused(true)}
-            onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setStackPaused(false) }}
-            role="region"
-            aria-label="Career opportunities carousel"
-            onPointerDown={onStackPointerDown}
-            onPointerMove={onStackPointerMove}
-            onPointerUp={finishStackDrag}
-            onPointerCancel={event => finishStackDrag(event, true)}
-            onLostPointerCapture={event => { if (event.target === event.currentTarget) finishStackDrag(event, true) }}
-            onDragStart={event => event.preventDefault()}
-            onClickCapture={event => {
-              if (suppressClick.current && event.detail !== 0) {
-                event.preventDefault()
-                event.stopPropagation()
-              }
-            }}
+            ref={mobileStack ? stackRef : undefined}
+            className={mobileStack ? 'recruitment__roles career-stack' : 'recruitment__roles'}
+            {...(mobileStack ? {
+              onPointerEnter: event => { if (event.pointerType === 'mouse') setStackHovered(true) },
+              onPointerLeave: event => {
+                if (event.pointerType !== 'mouse') return
+                setStackHovered(false)
+                if (dragRef.current && !dragRef.current.dragging) finishStackDrag(event, true)
+              },
+              onFocusCapture: () => setStackPaused(true),
+              onBlurCapture: event => { if (!event.currentTarget.contains(event.relatedTarget)) setStackPaused(false) },
+              role: 'region',
+              'aria-label': 'Career opportunities carousel',
+              onPointerDown: onStackPointerDown,
+              onPointerMove: onStackPointerMove,
+              onPointerUp: finishStackDrag,
+              onPointerCancel: event => finishStackDrag(event, true),
+              onLostPointerCapture: event => { if (event.target === event.currentTarget) finishStackDrag(event, true) },
+              onDragStart: event => event.preventDefault(),
+              onClickCapture: event => {
+                if (suppressClick.current && event.detail !== 0) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                }
+              },
+            } : {})}
           >
             {CAREER_CARD_ORDER.map((title, index) => {
               const role = roles.find(item => item.title === title)
               const photos = { Artisan: 'artisan-new.webp', Machinist: 'machinist-work.webp', Operator: 'operator-new.webp', 'Internship Programme': 'internship-sanding-closeup.webp' }
               const Icon = role.icon
               return (
-                <article className="recruitment__role" key={title} data-active={index === activeCard} data-stack-offset={(index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length} style={{ "--stack-offset": (index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length }} onClick={() => { if (index !== activeCard && settleTimer.current === null) startNextSlide() }}>
+                <article className="recruitment__role" key={title} data-active={mobileStack ? index === activeCard : undefined} data-stack-offset={mobileStack ? (index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length : undefined} style={mobileStack ? { "--stack-offset": (index - activeCard + CAREER_CARD_ORDER.length) % CAREER_CARD_ORDER.length } : undefined} onClick={mobileStack ? () => { if (index !== activeCard && settleTimer.current === null) startNextSlide() } : undefined}>
                   <img draggable={false} src={asset('career-roles/' + photos[title])} style={title === 'Artisan' ? { objectPosition: '65% 52%', objectFit: 'cover', objectViewBox: 'inset(19% 7% 19% 22%)' } : undefined} alt="" loading="eager" fetchPriority="low" decoding="async" />
                   <div className="recruitment__role-copy">
                     <span className="recruitment__role-tag"><Icon size={13} aria-hidden="true" />{role.tag}</span>
@@ -700,8 +729,8 @@ export default function CareerPage() {
                       <span><BriefcaseBusiness size={13} aria-hidden="true" />{roleDetails[title].type}</span>
                       <span><MapPin size={13} aria-hidden="true" />KKIP, Sabah</span>
                     </div>
-                    <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" tabIndex={index === activeCard ? 0 : -1} onClick={event => {
-                      if (index !== activeCard) return
+                    <button type="button" className="recruitment__role-detail-button" aria-haspopup="dialog" tabIndex={mobileStack && index !== activeCard ? -1 : 0} onClick={event => {
+                      if (mobileStack && index !== activeCard) return
                       roleTriggerRef.current = event.currentTarget
                       rolePointerActivation.current = event.detail !== 0
                       if (rolePointerActivation.current) event.currentTarget.setAttribute('data-pointer-activation', 'true')
