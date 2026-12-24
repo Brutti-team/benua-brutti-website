@@ -52,3 +52,20 @@ test('dashboard measures public checks; unknown AI metrics are never shown as ze
  const site=await auditSite('brutti.my',fetcher);assert.equal(site.listed,1);assert.equal(site.rows[0].canonical,true);assert.equal(site.rows[0].schema[0],'WebPage');
  const html=dashboard({generatedAt:'2026-12-23T05:00:00Z',sites:[site]});assert.match(html,/Not connected/);assert.match(html,/Not measured/);assert.match(html,/no data, not zero/);
 });
+
+test('catalog audit flags fallback sitemap and missing or conflicting product schema',async()=>{
+ const root='https://catalog.brutti.my/';
+ const product=root+'product/example';
+ const old=sample(product).replace('{"@type":"WebPage"}','{"@type":"Product","offers":{"@type":"Offer","price":797}}');
+ const fixed=inspectPage(old,product);
+ assert.match(fixed.schemaIssues.join(' '),/Fixed-price offer/);
+ assert.match(fixed.schemaIssues.join(' '),/minPrice/);
+ const corrected=old.replace('"price":797','"priceSpecification":{"minPrice":797,"priceCurrency":"MYR"}');
+ assert.deepEqual(inspectPage(corrected,product).schemaIssues,[]);
+ assert.deepEqual(inspectPage(sample(root),root).schemaIssues,['Missing CollectionPage']);
+ const fetcher=async url=>new Response(url.endsWith('sitemap.xml')?'<urlset><loc>'+root+'</loc></urlset>':url.endsWith('robots.txt')?'User-agent: OAI-SearchBot\nAllow: /':sample(root));
+ const site=await auditSite('catalog.brutti.my',fetcher);
+ assert.equal(site.productUrls,0);assert.equal(site.categoryUrls,0);
+ assert.match(site.sitemapWarnings.join(' '),/static fallback/);
+ assert.match(dashboard({sites:[site],generatedAt:'2026-12-24'}),/Missing CollectionPage/);
+});

@@ -6,3 +6,5 @@
 - Monthly manual visibility sampling: repeat prompts for custom furniture in Sabah, bunk beds, kitchen counters, kiosks and furniture made using recovered pallet wood; record date, tool, prompt, cited source URL and factual errors. Use the same prompt set each time and do not treat samples as ranking guarantees.
 - Published project examples reflect the existing portfolio and public FAQ. Add detailed client/project case studies only after receiving approved facts and imagery.
 - Product descriptions: review blank or very short fields with the product owner. No placeholder claims or auto-generated descriptions have been inserted.
+
+- Phase 3: monitoring distinguishes an empty/root-only Catalog sitemap from a product/category directory. It reports missing route-specific schema, malformed JSON-LD and conflicting fixed-price offers separately from HTTP accessibility. This is diagnostic only; continue to confirm indexing and actual AI referrals independently. No automatic sitemap submission changes.

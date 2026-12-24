@@ -1,0 +1,26 @@
+name: Validate Brutti AEO changes
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/aeo-*.mjs'
+      - 'scripts/indexnow.mjs'
+      - 'scripts/generate-career-roles.mjs'
+      - 'tests/aeo-*.test.mjs'
+      - 'content/**'
+      - 'public/**'
+      - 'index.html'
+      - 'src/components/WhatWeBuild.jsx'
+      - '.github/workflows/aeo-validation.yml'
+permissions:
+  contents: read
+jobs:
+  aeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run AEO content and audit checks (no deployment or URL submissions)
+        run: node --test tests/aeo-content.test.mjs tests/aeo-phase2.test.mjs
